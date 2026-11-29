@@ -61,6 +61,10 @@ systemctl restart romarr
 
 Installing into the system Python, or into a different venv, is invisible to ROMarr.
 
+### Discord integration in ROMarr
+
+Pass a plugin slug to the optional ROMarr Discord bot to search one enabled source. The ROMarr Chat Agent can also search ROM Hub and use the results in a Discord reply. ROMarr manages Discord access, game requests, and GG Requestz and import activity. [Set up the Discord integration](https://github.com/BlizzHacker/romarr/blob/main/docs/DISCORD.md).
+
 ## 🚀 Quick start
 
 You need **Python 3.12+**.
