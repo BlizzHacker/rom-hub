@@ -21,19 +21,14 @@ place. It runs beside **RomM**, **Gaseous** or **Retrom** and never changes them
 
 ## 🎮 The family: pick what you need
 
-Three projects that work alone and work better together.
+Use the tools that fit your setup. Each project has a distinct role:
 
-| | What it does | Start here if you want… |
+| Project | What it does | Try it |
 |---|---|---|
-| **[Yarr.It](https://yarrit.com)** | One friendly front door for your whole media library: search, stream, play in the browser and on your TV. | a place to *use* your library |
-| **[ROMarr](https://github.com/BlizzHacker/romarr)** | The *arr for games. Ask for a game, and it finds it, downloads it and files it into your library, just like Radarr does for movies. | your library to *fill itself* |
-| **ROM Hub** *(you are here)* | The plugin engine. Each plugin adds a new source of games, box art or metadata to ROMarr and your library. | *more sources* than anyone ships by default |
-
-```
-Yarr.It ──▶ ROMarr ──▶ ROM Hub plugins ──▶ RomM / Gaseous / Retrom
- (watch &     (request &   (new sources,         (your existing
-  play)        fetch)       art, metadata)        library server)
-```
+| **ROM Hub** | Adds sources for games, mods, art, and metadata. | [Browse plugins](catalog) |
+| **ROMarr** | Handles game requests, verifies files, and imports them into a folder library or an existing library server. | [ROMarr releases](https://github.com/BlizzHacker/romarr/releases) |
+| **Cartridge** | Plays the games you keep in your own library on supported devices. | [Cartridge Windows release](https://github.com/BlizzHacker/romarr/releases/tag/v1.8.0) |
+| **Yarr.It** | Lets you publish a catalog of selected play, streaming, and download links on your own domain. Connect ROMarr privately for owner requests. | [Live Yarr.It game catalog](https://yarrit.com/games.html) |
 
 **Most people should start with ROMarr.** Its *Hub* tab installs and manages
 these plugins for you, no command line needed. Use ROM Hub directly when you
