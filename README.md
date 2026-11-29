@@ -28,7 +28,7 @@ Use the tools that fit your setup. Each project has a distinct role:
 | **ROM Hub** | Adds sources for games, mods, art, and metadata. | [Browse plugins](catalog) |
 | **ROMarr** | Handles game requests, verifies files, and imports them into a folder library or an existing library server. | [ROMarr releases](https://github.com/BlizzHacker/romarr/releases) |
 | **Cartridge** | Plays the games you keep in your own library on supported devices. | [Cartridge Windows release](https://github.com/BlizzHacker/romarr/releases/tag/v1.8.0) |
-| **Yarr.It** | Lets you publish a catalog of selected play, streaming, and download links on your own domain. Connect ROMarr privately for owner requests. | [Live Yarr.It game catalog](https://yarrit.com/games.html) |
+| **Yarr.It** | Lets you publish a catalog of selected play, streaming, and download links on your own domain. Connect ROMarr privately for owner requests. | [Live Yarr.It game catalog and install guide](https://yarrit.com/games.html) |
 
 **Most people should start with ROMarr.** Its *Hub* tab installs and manages
 these plugins for you, no command line needed. Use ROM Hub directly when you
