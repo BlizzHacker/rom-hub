@@ -223,3 +223,40 @@ jobs:
           test "${{ needs.package.result }}" = success
           test "${{ needs.linux.result }}" = success
           test "${{ needs.windows.result }}" = success
+
+  # Safe Dependabot updates merge themselves, but only from inside this run
+  # and only after `ci` (every job above) succeeded, so nothing lands red.
+  # Non-major security fixes and patch bumps qualify; minor and major version
+  # updates wait for a human. No pull-request code runs in this job.
+  dependabot-automerge:
+    name: dependabot auto-merge
+    needs: [ci]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'BlizzHacker/rom-hub'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read the update's metadata
+        id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Merge if safe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          GHSA: ${{ steps.meta.outputs.ghsa-id }}
+        run: |
+          if [ -n "$GHSA" ] && [ "$UPDATE_TYPE" != "version-update:semver-major" ]; then
+            echo "Security update $GHSA ($UPDATE_TYPE): merging."
+          elif [ "$UPDATE_TYPE" = "version-update:semver-patch" ]; then
+            echo "Patch update: merging."
+          else
+            echo "$UPDATE_TYPE needs a human review; leaving it open."
+            exit 0
+          fi
+          gh pr merge --squash --delete-branch "$PR_URL"
