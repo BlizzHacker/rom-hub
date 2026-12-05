@@ -100,6 +100,12 @@ def run_plugin(stdin, stdout) -> None:
                 )
                 # Confine BEFORE any plugin code can be imported by _load().
                 result: Any = {"ok": True, **_sandbox_state()}
+            elif method == "sync":
+                if ctx is None:
+                    raise RuntimeError("init must be called before sync")
+                if "sync" not in instances:
+                    instances["sync"] = _load(entrypoints["sync"], ctx)
+                result = instances["sync"].sync()
             elif method == "search":
                 if ctx is None:
                     raise RuntimeError("init must be called before search")

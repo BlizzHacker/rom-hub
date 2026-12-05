@@ -95,6 +95,13 @@ class HttpClient:
         return HttpResponse(status_code=result["status_code"], text=result["text"])
 
 
+    def _progress(self, done: int, total: int, message: str) -> None:
+        call_id = self._next_id()
+        self._channel.send({"kind": "call", "id": call_id, "method": "progress",
+                            "params": {"done": done, "total": total, "message": message}})
+        self._channel.await_result(call_id)
+
+
 class DataAssetUnavailable(Exception):
     """A declared data asset is not among the ones the host resolved."""
 
@@ -108,6 +115,12 @@ class PluginContext:
     #: declares none -- and empty is not something to work around: a
     #: capability that needs an asset it was not given should say so.
     data_assets: dict[str, str] = field(default_factory=dict)
+
+    def progress(self, done: int, total: int, message: str = "") -> None:
+        """Report progress from an installed plugin's sync operation."""
+        report = getattr(self.http, "_progress", None)
+        if callable(report):
+            report(done, total, message)
 
     def data_asset(self, name: str) -> str:
         """The verified path for one declared asset, or a legible refusal.

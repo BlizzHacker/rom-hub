@@ -224,6 +224,7 @@ class PluginProcess:
         self._proc: subprocess.Popen | None = None
         self._counter = 0
         self._timed_out = False
+        self._on_progress = None
         self._dead = False
         self._stderr_tail: collections.deque[str] = collections.deque(
             maxlen=STDERR_TAIL_LINES
@@ -448,38 +449,15 @@ class PluginProcess:
         call_id = msg.get("id")
         try:
             method = msg["method"]
-            if method not in ("http.get", "http.post"):
-                raise self._fail(f"unsupported host method {method!r}")
             params = msg.get("params") or {}
-            url = params["url"]
-            # The enforcement point. Nothing below runs for a blocked URL.
-            check_url(url, self.network_policy)
-            req_headers = params.get("headers")
-            safe_headers = validate_headers(req_headers) if req_headers else None
-            fetch_options = {}
-            if isinstance(self.network_policy, NetworkPolicy) and isinstance(self.fetcher, HttpxFetcher):
-                fetch_options["allow_solver"] = False
-            if method == "http.get":
-                if safe_headers:
-                    fetch_options["headers"] = safe_headers
-                status, text = self.fetcher.get(url, params.get("params") or {}, **fetch_options)
+            if method == "progress":
+                self._report_progress(params)
+                result = {}
+            elif method in ("http.get", "http.post"):
+                result = self._serve_http_call(method, params)
             else:
-                post_fn = getattr(self.fetcher, "post", None)
-                if post_fn is None:
-                    raise self._fail("configured fetcher does not support http.post")
-                status, text = post_fn(
-                    url,
-                    params=params.get("params") or None,
-                    json=params.get("json"),
-                    data=params.get("data"),
-                    headers=safe_headers,
-                    **fetch_options,
-                )
-            reply = {
-                "kind": "result",
-                "id": call_id,
-                "result": {"status_code": status, "text": text},
-            }
+                raise self._fail(f"unsupported host method {method!r}")
+            reply = {"kind": "result", "id": call_id, "result": result}
         except (PolicyViolation, PluginCallError) as exc:
             reply = {"kind": "error", "id": call_id, "error": {"message": str(exc)}}
         except Exception as exc:  # noqa: BLE001
@@ -493,6 +471,73 @@ class PluginProcess:
         except (BrokenPipeError, OSError, ValueError):
             return False
         return True
+
+    def _serve_http_call(self, method: str, params: dict) -> dict:
+        """Apply the existing network policy to one plugin HTTP operation."""
+        url = params["url"]
+        # The enforcement point. Nothing below runs for a blocked URL.
+        check_url(url, self.network_policy)
+        req_headers = params.get("headers")
+        safe_headers = validate_headers(req_headers) if req_headers else None
+        fetch_options = {}
+        if isinstance(self.network_policy, NetworkPolicy) and isinstance(self.fetcher, HttpxFetcher):
+            fetch_options["allow_solver"] = False
+        if method == "http.get":
+            if safe_headers:
+                fetch_options["headers"] = safe_headers
+            status, text = self.fetcher.get(url, params.get("params") or {}, **fetch_options)
+        else:
+            post_fn = getattr(self.fetcher, "post", None)
+            if post_fn is None:
+                raise self._fail("configured fetcher does not support http.post")
+            status, text = post_fn(
+                url,
+                params=params.get("params") or None,
+                json=params.get("json"),
+                data=params.get("data"),
+                headers=safe_headers,
+                **fetch_options,
+            )
+        return {"status_code": status, "text": text}
+
+    def _report_progress(self, params: dict) -> None:
+        """Validate and redact a bounded, non-network progress message."""
+        done, total = params.get("done"), params.get("total")
+        message = params.get("message")
+        if (type(done) is not int or type(total) is not int
+                or not 0 <= done <= total <= 1_000_000 or not isinstance(message, str)):
+            raise self._fail("invalid sync progress")
+        if self._on_progress is not None:
+            self._on_progress(done, total, self._scrub(message)[:300])
+
+    def sync(self, on_progress=None) -> dict:
+        """Run the declared sync once under the normal broker watchdog."""
+        if "sync" not in self.manifest.capabilities:
+            raise self._fail("plugin does not declare sync")
+        self._on_progress = on_progress
+        try:
+            result = self._call("sync", {})
+        finally:
+            self._on_progress = None
+        if not isinstance(result, dict):
+            raise self._fail("sync must return an object")
+
+        def redact(value):
+            if isinstance(value, str):
+                return self._scrub(value)
+            if isinstance(value, dict):
+                scrubbed = {}
+                for key, item in value.items():
+                    safe_key = self._scrub(key)
+                    if safe_key in scrubbed:
+                        raise self._fail("sync result contains duplicate keys after redaction")
+                    scrubbed[safe_key] = redact(item)
+                return scrubbed
+            if isinstance(value, list):
+                return [redact(item) for item in value]
+            return value
+
+        return redact(result)
 
     def search(
         self, query: str, platform: str | None, limit: int

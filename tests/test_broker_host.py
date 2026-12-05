@@ -280,3 +280,38 @@ def test_a_stale_timeout_verdict_does_not_relabel_the_next_failure(plugin_dir):
     proc._timed_out = True  # residue from an earlier call's deadline
     with pytest.raises(PluginCallError, match="invalid JSON"):
         proc._call("search", {})
+
+
+def test_sync_progress_uses_the_broker_and_redacts_results(plugin_dir):
+    with (plugin_dir / "fake_plugin.py").open("a", encoding="utf-8") as plugin:
+        plugin.write(textwrap.dedent('''
+
+            class Sync:
+                def __init__(self, ctx):
+                    self.ctx = ctx
+
+                def sync(self):
+                    value = self.ctx.config["key"]
+                    self.ctx.progress(0, 1, "Starting " + value)
+                    response = self.ctx.http.get("https://allowed.example/index")
+                    self.ctx.progress(1, 1, "Read source")
+                    return {"ok": True, "text": response.text, "key": value}
+        '''))
+    manifest = parse_manifest(MANIFEST.replace("[permissions]", 'sync = "fake_plugin:Sync"\n\n[permissions]'))
+    fetcher = RecordingFetcher()
+    updates = []
+    with PluginProcess(plugin_dir, manifest, {}, fetcher, allow_unsandboxed=True,
+                       secrets={"key": "fixture-secret-value"}) as process:
+        result = process.sync(on_progress=lambda *args: updates.append(args))
+    assert updates == [(0, 1, "Starting ***"), (1, 1, "Read source")]
+    assert result == {"ok": True, "text": "payload", "key": "***"}
+    assert fetcher.calls == ["https://allowed.example/index"]
+
+
+def test_sync_rejects_keys_that_collide_after_redaction(plugin_dir, monkeypatch):
+    manifest = parse_manifest(MANIFEST.replace("[permissions]", 'sync = "fake_plugin:Sync"\n\n[permissions]'))
+    process = PluginProcess(plugin_dir, manifest, {}, RecordingFetcher(),
+                            secrets={"key": "fixture-secret-value"})
+    monkeypatch.setattr(process, "_call", lambda *_: {"fixture-secret-value": 1, "***": 2})
+    with pytest.raises(PluginCallError, match="duplicate keys after redaction"):
+        process.sync()

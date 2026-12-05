@@ -1464,6 +1464,33 @@ def _require_capability(plugin, capability: str) -> str | None:
     return None
 
 
+
+def _cmd_plugin_sync(args) -> int:
+    """Run one plugin sync and write progress and the final result as JSON lines."""
+    from .dispatcher import sync_plugin
+
+    root = default_root()
+    plugin = Registry(root).get(args.plugin)
+    refusal = _require_capability(plugin, "sync")
+    if refusal:
+        print(f"error: {refusal}", file=sys.stderr)
+        return EXIT_ERROR
+    assets = prepare_assets(plugin, root)
+    secrets = prepare_secrets(plugin, root)
+    fetcher = _plugin_fetcher(plugin)
+
+    def progress(done, total, message):
+        print(json.dumps({"progress": {"done": done, "total": total, "message": message}}), flush=True)
+
+    try:
+        result = sync_plugin(plugin, fetcher, allow_unsandboxed=allow_unsandboxed(),
+                             secrets=secrets, data_assets=assets, on_progress=progress)
+    finally:
+        fetcher.close()
+    print(json.dumps({"result": result}), flush=True)
+    return EXIT_OK if result.get("ok") is not False else EXIT_ERROR
+
+
 def _cmd_enrich(args) -> int:
     plugin = Registry(default_root()).get(args.plugin)
     refusal = _require_capability(plugin, "metadata")
@@ -3041,6 +3068,10 @@ def build_parser() -> argparse.ArgumentParser:
     enable = psub.add_parser("enable")
     enable.add_argument("slug")
     enable.set_defaults(func=_cmd_plugin_enable)
+
+    sync = psub.add_parser("sync", help="refresh a plugin source and report progress")
+    sync.add_argument("plugin")
+    sync.set_defaults(func=_cmd_plugin_sync)
 
     disable = psub.add_parser("disable")
     disable.add_argument("slug")

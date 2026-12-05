@@ -244,7 +244,7 @@ def test_catalog_cannot_widen_permissions():
     from rom_hub.broker.host import PluginProcess
     import inspect
 
-    source = inspect.getsource(PluginProcess._serve_plugin_call)
+    source = inspect.getsource(PluginProcess._serve_http_call)
     assert "check_url(url, self.network_policy)" in source
     assert "network_policy(manifest)" in inspect.getsource(PluginProcess.__init__)
     assert "catalog" not in source.lower()

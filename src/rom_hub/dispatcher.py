@@ -120,6 +120,16 @@ def _default_factory(
     )
 
 
+def sync_plugin(plugin, fetcher, *, timeout: float = 180, allow_unsandboxed: bool = False,
+                secrets=None, data_assets=None, on_progress=None) -> dict:
+    """Sync an enabled plugin with the same broker policies as search."""
+    if not plugin.enabled or "sync" not in plugin.manifest.capabilities:
+        raise ValueError("enable a plugin that declares sync")
+    with _default_factory(plugin, fetcher, timeout, allow_unsandboxed,
+                          data_assets=data_assets, secrets=secrets) as process:
+        return process.sync(on_progress=on_progress)
+
+
 def search_all(
     plugins,
     fetcher,

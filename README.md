@@ -169,3 +169,9 @@ If one of these is useful to you, a ⭐ on GitHub is the easiest way to help.
 Found a bug or have an idea? [Open an issue](https://github.com/BlizzHacker/rom-hub/issues).
 ROM Hub is an independent, unofficial project and is not affiliated with RomM,
 Gaseous or Retrom. MIT licensed.
+
+Plugins can declare an optional `sync` capability for refreshing a configured source.
+The entry point implements `sync()` and returns a JSON object. Use
+`ctx.progress(done, total, message)` to report progress to the host.
+`rom-hub plugin sync <slug>` emits JSON progress lines and then a result.
+The normal plugin network policy and timeout apply.
