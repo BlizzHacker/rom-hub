@@ -118,8 +118,9 @@ class PluginContext:
 
     def progress(self, done: int, total: int, message: str = "") -> None:
         """Report progress from an installed plugin's sync operation."""
-        if self.http is not None:
-            self.http._progress(done, total, message)
+        report = getattr(self.http, "_progress", None)
+        if callable(report):
+            report(done, total, message)
 
     def data_asset(self, name: str) -> str:
         """The verified path for one declared asset, or a legible refusal.
