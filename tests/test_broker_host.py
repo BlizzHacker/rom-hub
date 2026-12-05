@@ -306,3 +306,12 @@ def test_sync_progress_uses_the_broker_and_redacts_results(plugin_dir):
     assert updates == [(0, 1, "Starting ***"), (1, 1, "Read source")]
     assert result == {"ok": True, "text": "payload", "key": "***"}
     assert fetcher.calls == ["https://allowed.example/index"]
+
+
+def test_sync_rejects_keys_that_collide_after_redaction(plugin_dir, monkeypatch):
+    manifest = parse_manifest(MANIFEST.replace("[permissions]", 'sync = "fake_plugin:Sync"\n\n[permissions]'))
+    process = PluginProcess(plugin_dir, manifest, {}, RecordingFetcher(),
+                            secrets={"key": "fixture-secret-value"})
+    monkeypatch.setattr(process, "_call", lambda *_: {"fixture-secret-value": 1, "***": 2})
+    with pytest.raises(PluginCallError, match="duplicate keys after redaction"):
+        process.sync()

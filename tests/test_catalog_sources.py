@@ -619,7 +619,7 @@ def test_a_remote_catalog_cannot_widen_an_installed_plugins_reach(tmp_path):
     # socket does not know this module exists.
     import inspect
 
-    source = inspect.getsource(PluginProcess._serve_plugin_call)
+    source = inspect.getsource(PluginProcess._serve_http_call)
     assert "check_url(url, self.network_policy)" in source
     assert "catalog" not in source.lower()
 

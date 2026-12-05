@@ -283,7 +283,7 @@ UNGATED_CAPABILITIES = frozenset({SCAN})
 #: 15,165 of them are catalogued is a fact about the source, and it must be
 #: obtainable before an operator has decided what to import it into.
 BACKEND_INDEPENDENT_CAPABILITIES = frozenset(
-    {"search", "stream", "cores", "assets", "census", "torrent"}
+    {"search", "stream", "cores", "assets", "census", "torrent", "sync"}
 )
 
 #: One line each, for `rom-hub backend info`. A capability list is only

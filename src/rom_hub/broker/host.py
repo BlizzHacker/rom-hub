@@ -454,7 +454,7 @@ class PluginProcess:
                 self._report_progress(params)
                 result = {}
             elif method in ("http.get", "http.post"):
-                result = self._http(method, params)
+                result = self._serve_http_call(method, params)
             else:
                 raise self._fail(f"unsupported host method {method!r}")
             reply = {"kind": "result", "id": call_id, "result": result}
@@ -472,7 +472,7 @@ class PluginProcess:
             return False
         return True
 
-    def _http(self, method: str, params: dict) -> dict:
+    def _serve_http_call(self, method: str, params: dict) -> dict:
         """Apply the existing network policy to one plugin HTTP operation."""
         url = params["url"]
         # The enforcement point. Nothing below runs for a blocked URL.
@@ -526,7 +526,13 @@ class PluginProcess:
             if isinstance(value, str):
                 return self._scrub(value)
             if isinstance(value, dict):
-                return {self._scrub(key): redact(item) for key, item in value.items()}
+                scrubbed = {}
+                for key, item in value.items():
+                    safe_key = self._scrub(key)
+                    if safe_key in scrubbed:
+                        raise self._fail("sync result contains duplicate keys after redaction")
+                    scrubbed[safe_key] = redact(item)
+                return scrubbed
             if isinstance(value, list):
                 return [redact(item) for item in value]
             return value
