@@ -27,6 +27,7 @@ KNOWN_CAPABILITIES = frozenset(
         # part of it. See `rom_hub.census` and `rom_hub_sdk.CensusProvider`.
         "census",
         "torrent",
+        "sync",
     }
 )
 RESERVED_CAPABILITIES = frozenset({"peer", "netplay"})
