@@ -1,7 +1,12 @@
 name: Catalog plugin submission
-description: Nominate an open-source, freeware, metadata, or tooling plugin for the bundled catalog
+description: Submit a plugin from any Git host (or request self-hosted forge hosting on git.romarr.app)
 labels: ["catalog"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Plugin submitters succeed from **any** Git host (GitHub, GitLab, Codeberg, Gitea, Forgejo, `git.romarr.app`, `git.moveweight.com`, or `git.blizzhackers.net`).
+        Need hosting on `git.romarr.app` or ran into a private Git link? Contact the maintainer directly at **[romarr.app/#plugin-contact](https://romarr.app/#plugin-contact)**, email **[me@romarr.app](mailto:me@romarr.app)**, or ask on **[Discord](https://discord.gg/ywNFceuAd)**.
   - type: input
     id: slug
     attributes:
@@ -12,20 +17,20 @@ body:
   - type: input
     id: repo
     attributes:
-      label: Repository URL (self-hosted forge preferred)
-      placeholder: "https://git.romarr.app/romarr/rom-hub-my-plugin"
+      label: Repository URL (any public Git host, or write 'need hosting on git.romarr.app')
+      placeholder: "https://git.romarr.app/romarr/rom-hub-my-plugin or https://github.com/you/rom-hub-my-plugin"
     validations:
       required: true
   - type: input
     id: ref
     attributes:
-      label: Pinned release tag
+      label: Pinned release tag or commit SHA
       placeholder: "v0.1.0"
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
-      label: Capabilities, declared network hosts, and license
+      label: Capabilities, declared network hosts, license, and hosting preference
     validations:
       required: true

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Direct Maintainer Contact (romarr.app)
+    url: https://romarr.app/#plugin-contact
+    about: Hit a private Git link or want help hosting/submitting a plugin? Reach the maintainer directly (me@romarr.app).
   - name: Discord Community
     url: https://discord.gg/ywNFceuAd
     about: Ask questions and discuss plugins with the ROMarr & ROM Hub community.

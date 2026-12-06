@@ -81,6 +81,14 @@ Browse the full clean plugin directory in **[docs/PLUGINS.md](docs/PLUGINS.md)**
 
 ---
 
+## Submitting a Plugin & Direct Contact
+
+Plugin submitters can host their plugin on **any** public Git forge (GitHub, GitLab, Codeberg, Gitea, Forgejo, or self-hosted) and submit it via the **[Catalog Plugin Submission form](https://github.com/BlizzHacker/rom-hub/issues/new?template=plugin_submission.yml)**.
+
+If you encounter a private Git repository, want your plugin mirrored/hosted on `git.romarr.app`, or want to reach the maintainer directly, visit **[romarr.app/#plugin-contact](https://romarr.app/#plugin-contact)**, email **[me@romarr.app](mailto:me@romarr.app)**, or join **[Discord](https://discord.gg/ywNFceuAd)**.
+
+---
+
 ## Build a Plugin in 5 Minutes
 
 A plugin is a small Python package with a `manifest.toml` declaring its capabilities and network hosts, plus a provider class built with `rom_hub_sdk`.
