@@ -28,3 +28,6 @@ junit-*.xml
 # Local scratch for showcase captures before they are promoted to docs/
 .shots/
 .hubenv
+
+!docs/plugins/
+!docs/plugins/**
