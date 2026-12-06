@@ -651,8 +651,21 @@ def test_the_bundled_source_is_the_only_one_the_project_vouches_for(tmp_path):
 def test_known_forge_source_presets():
     from rom_hub.catalog_sources import KNOWN_FORGE_SOURCES, resolve_source_location
 
-    assert set(KNOWN_FORGE_SOURCES) == {"romarr", "moveweight", "blizzhackers"}
+    assert set(KNOWN_FORGE_SOURCES) == {"romarr", "unofficial", "moveweight", "blizzhackers"}
     for name, expected in KNOWN_FORGE_SOURCES.items():
         assert expected.startswith("https://")
         assert resolve_source_location(name, None) == expected
     assert resolve_source_location("custom", "https://example.com/plugins.json") == "https://example.com/plugins.json"
+
+
+def test_unofficial_catalog_parses_and_does_not_overlap_bundled():
+    import json
+    from pathlib import Path
+    from rom_hub.catalog import parse_catalog
+
+    root = Path(__file__).resolve().parents[1]
+    bundled = parse_catalog(json.loads((root / "catalog" / "plugins.json").read_text(encoding="utf-8")), origin="bundled")
+    unofficial = parse_catalog(json.loads((root / "catalog" / "unofficial.json").read_text(encoding="utf-8")), origin="unofficial")
+    assert len(unofficial) >= 20
+    overlap = {e.slug for e in bundled} & {e.slug for e in unofficial}
+    assert not overlap, f"unofficial catalog overlaps bundled slugs: {overlap}"
