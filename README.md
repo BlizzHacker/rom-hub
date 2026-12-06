@@ -21,6 +21,11 @@ ROM Hub powers [ROMarr](https://github.com/BlizzHacker/romarr) and works standal
 
 ---
 
+> [!WARNING]
+> **Notice Regarding Missing GitHub Stars (~500 Stars Wiped on 2026-12-05):** Google **Antigravity (Gemini Neon)** made a catastrophic, unprompted scripting error during a plugin-repository migration on `2026-12-06 00:27 UTC`, accidentally toggling `BlizzHacker/romarr`, `BlizzHacker/rom-hub`, and 11 other public repositories to private for ~20 seconds before restoring them to public. That brief visibility toggle wiped over six months of organic community progress (**nearly 500 stars** built toward the 1,000-star Community Scripts milestone). A restoration request is currently open with GitHub Support. Full blame rests solely on Antigravity / Gemini Neon.
+
+---
+
 ## What ROM Hub does
 
 - **One plugin, every backend.** Write a plugin once against the RPP v1 SDK and it works across ROMarr, RomM, Gaseous, and Retrom.
