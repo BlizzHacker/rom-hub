@@ -17,7 +17,7 @@ ROM Hub powers [ROMarr](https://github.com/BlizzHacker/romarr) and works standal
 [![r/romm](https://img.shields.io/badge/Reddit-r%2Fromm-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/romm)
 [![r/arr](https://img.shields.io/badge/Reddit-r%2Farr-FF4500?logo=reddit&logoColor=white)](https://www.reddit.com/r/arr)
 
-**[Quick Start](#-quick-start)** · **[Plugins](docs/PLUGINS.md)** · **[Unofficial Listings](docs/UNOFFICIAL-PLUGINS.md)** · **[Private Forge Catalogs](#-private-forge-catalogs)** · **[Security Model](SECURITY.md)** · **[Architecture](docs/TECHNICAL.md)** · **[Supply Chain](docs/SUPPLY-CHAIN.md)** · **[Roadmap](ROADMAP.md)** · **[Contributing](CONTRIBUTING.md)** · **[Support](SUPPORT.md)**
+**[Quick Start](#-quick-start)** · **[Plugins](docs/PLUGINS.md)** · **[Unofficial Plugins Wiki](https://github.com/BlizzHacker/rom-hub/wiki/Unofficial-search-plugins)** · **[Private Forge Catalogs](#-private-forge-catalogs)** · **[Security Model](SECURITY.md)** · **[Architecture](docs/TECHNICAL.md)** · **[Supply Chain](docs/SUPPLY-CHAIN.md)** · **[Roadmap](ROADMAP.md)** · **[Contributing](CONTRIBUTING.md)** · **[Support](SUPPORT.md)**
 
 ---
 
@@ -82,7 +82,7 @@ rom-hub plugin browse
 
 ## Plugins
 
-Browse the 36 official bundled plugins in **[docs/PLUGINS.md](docs/PLUGINS.md)** (freeware, homebrew, metadata, box art, manuals, guides, emulators, cores, overlays, cheats, and open firmware on **[ROMarr Forge](https://git.romarr.app/romarr)**), or explore all 24 opt-in community, downloader, and self-hosted plugins in **[docs/UNOFFICIAL-PLUGINS.md](docs/UNOFFICIAL-PLUGINS.md)** (`catalog/unofficial.json`).
+Browse the 36 official bundled plugins in **[docs/PLUGINS.md](docs/PLUGINS.md)** (freeware, homebrew, metadata, box art, manuals, guides, emulators, cores, overlays, cheats, and open firmware on **[ROMarr Forge](https://git.romarr.app/romarr)**), or explore all 24 opt-in community, downloader, and self-hosted plugins in **[Unofficial Search Plugins Wiki](https://github.com/BlizzHacker/rom-hub/wiki/Unofficial-search-plugins)** ([mirror in docs](docs/UNOFFICIAL-PLUGINS.md) · `catalog/unofficial.json`).
 
 ---
 
