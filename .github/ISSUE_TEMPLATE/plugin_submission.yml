@@ -1,0 +1,31 @@
+name: Catalog plugin submission
+description: Nominate an open-source, freeware, metadata, or tooling plugin for the bundled catalog
+labels: ["catalog"]
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: Plugin slug
+      placeholder: "e.g. my-plugin"
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL (self-hosted forge preferred)
+      placeholder: "https://git.romarr.app/romarr/rom-hub-my-plugin"
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Pinned release tag
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Capabilities, declared network hosts, and license
+    validations:
+      required: true

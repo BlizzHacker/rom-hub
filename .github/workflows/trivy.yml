@@ -1,0 +1,37 @@
+name: trivy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  schedule:
+    - cron: "11 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fs-scan:
+    name: Trivy repository scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy"
+          docker run --rm -v "$PWD:/src:ro" -v "$RUNNER_TEMP/trivy:/out"             ghcr.io/aquasecurity/trivy:0.62.1 fs --quiet --scanners vuln,secret,misconfig             --severity HIGH,CRITICAL --ignore-unfixed             --format sarif --output /out/trivy.sarif /src
+
+      - name: Upload SARIF
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: ${{ runner.temp }}/trivy/trivy.sarif
+          category: trivy-fs

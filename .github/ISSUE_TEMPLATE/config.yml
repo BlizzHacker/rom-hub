@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord Community
+    url: https://discord.gg/ywNFceuAd
+    about: Ask questions and discuss plugins with the ROMarr & ROM Hub community.
+  - name: ROMarr Forge (Plugin Repositories)
+    url: https://git.romarr.app/romarr
+    about: Browse self-hosted ROM Hub plugin repositories.
+  - name: Security Advisories
+    url: https://github.com/BlizzHacker/rom-hub/security/advisories/new
+    about: Privately report security vulnerabilities.

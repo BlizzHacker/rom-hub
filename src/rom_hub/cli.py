@@ -50,6 +50,7 @@ from .catalog_sources import (
     BUNDLED_CATALOG,
     MergedCatalog,
     add_source,
+    resolve_source_location,
     human_age,
     load_all,
     read_sources,
@@ -2611,7 +2612,8 @@ def _cmd_catalog_list(args) -> int:
 
 def _cmd_catalog_add(args) -> int:
     root = default_root()
-    source = add_source(root, args.name, args.location)
+    location = resolve_source_location(args.name, args.location)
+    source = add_source(root, args.name, location)
     print(f"added catalog source {source.describe()}")
     if source.remote:
         print(
@@ -3576,7 +3578,10 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     catalog_add.add_argument(
-        "location", help="an https:// URL, or a path to a plugins.json file"
+        "location",
+        nargs="?",
+        default=None,
+        help="an https:// URL, a path to a plugins.json file, or omit for a built-in forge preset (romarr, moveweight, blizzhackers)",
     )
     catalog_add.set_defaults(func=_cmd_catalog_add)
 
