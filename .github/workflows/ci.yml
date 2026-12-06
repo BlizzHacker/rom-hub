@@ -56,4 +56,4 @@ jobs:
           PY
 
       - name: Run unit tests
-        run: pytest -q -k "not live_e2e"
+        run: python -m pytest -q -k "not live_e2e"

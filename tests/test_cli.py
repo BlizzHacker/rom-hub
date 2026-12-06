@@ -1290,7 +1290,7 @@ def test_platforms_names_the_plugins_that_import_to_each(capsys):
     }
     assert "libretro-content" in lines["dc"]
     assert "demozoo" in lines["dc"]
-    assert "nointro-archive" in lines["nes"]
+    assert "archive-org" in lines["nes"]
 
 
 def test_platforms_lists_no_platform_twice(capsys):
