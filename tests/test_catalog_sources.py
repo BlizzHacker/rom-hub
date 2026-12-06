@@ -646,3 +646,13 @@ def test_the_bundled_source_is_the_only_one_the_project_vouches_for(tmp_path):
     assert vouched == {True}
     assert not merged.find("neighbourhood-roms").source.bundled
     assert bundled_source().bundled
+
+
+def test_known_forge_source_presets():
+    from rom_hub.catalog_sources import KNOWN_FORGE_SOURCES, resolve_source_location
+
+    assert set(KNOWN_FORGE_SOURCES) == {"romarr", "moveweight", "blizzhackers"}
+    for name, expected in KNOWN_FORGE_SOURCES.items():
+        assert expected.startswith("https://")
+        assert resolve_source_location(name, None) == expected
+    assert resolve_source_location("custom", "https://example.com/plugins.json") == "https://example.com/plugins.json"

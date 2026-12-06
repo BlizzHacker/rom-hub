@@ -1,0 +1,15 @@
+# ROM Hub maintainers
+*                                   @BlizzHacker
+
+# Security boundary: broker, sandbox, network policy, secret store
+/src/rom_hub/broker/                @BlizzHacker
+/src/rom_hub/sandbox.py             @BlizzHacker
+/src/rom_hub/netpolicy.py           @BlizzHacker
+/src/rom_hub/secrets.py             @BlizzHacker
+/src/rom_hub/catalog_sources.py     @BlizzHacker
+/SECURITY.md                        @BlizzHacker
+
+# Build, release, and supply-chain configuration
+/.github/                           @BlizzHacker
+/.coderabbit.yaml                   @BlizzHacker
+/pyproject.toml                     @BlizzHacker

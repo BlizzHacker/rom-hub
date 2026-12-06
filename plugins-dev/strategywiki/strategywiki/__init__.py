@@ -1,1 +1,0 @@
-"""StrategyWiki Walkthroughs plugin."""

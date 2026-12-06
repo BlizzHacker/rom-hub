@@ -130,6 +130,29 @@ MAX_CATALOG_BYTES = 8 * 1024 * 1024
 #: `ROM_HUB_CATALOG_TTL` (seconds) to change it; `0` refetches every time.
 DEFAULT_TTL_SECONDS = 6 * 60 * 60
 
+#: Named self-hosted forge catalog presets so operators can run
+#: ``rom-hub catalog add romarr``, ``rom-hub catalog add moveweight``, or
+#: ``rom-hub catalog add blizzhackers`` without memorizing raw JSON URLs.
+KNOWN_FORGE_SOURCES: dict[str, str] = {
+    "romarr": "https://git.romarr.app/romarr/rom-hub/raw/branch/master/catalog/plugins.json",
+    "moveweight": "https://git.moveweight.com/BlizzHacker/rom-hub-catalog/raw/branch/main/plugins.json",
+    "blizzhackers": "https://git.blizzhackers.net/moveweight/rom-hub-catalog/raw/branch/main/plugins.json",
+}
+
+
+def resolve_source_location(name: str, location: str | None) -> str:
+    """Resolve an explicit URL/path or a named forge preset (romarr, moveweight, blizzhackers)."""
+    if location is not None and str(location).strip():
+        return str(location).strip()
+    key = name.strip().lower()
+    if key in KNOWN_FORGE_SOURCES:
+        return KNOWN_FORGE_SOURCES[key]
+    known = ", ".join(sorted(KNOWN_FORGE_SOURCES))
+    raise CatalogError(
+        f"no location given for {name!r}; pass an https:// URL, a local path, "
+        f"or use a built-in forge preset ({known})"
+    )
+
 #: A catalog fetch is a small JSON file, not a ROM.
 FETCH_TIMEOUT = 30.0
 

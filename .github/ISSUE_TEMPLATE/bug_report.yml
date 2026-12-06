@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a bug in the ROM Hub engine, CLI, broker, or backend adapter
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ROM Hub version & Python version
+      placeholder: "e.g. rom-hub 0.1.0, Python 3.12, Debian 12"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps & sanitized logs
+      description: Never include API keys, passwords, or cookies.
+      render: shell
+    validations:
+      required: true

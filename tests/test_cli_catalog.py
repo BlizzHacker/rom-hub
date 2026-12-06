@@ -94,7 +94,7 @@ def test_browse_shows_the_bundled_entry_for_a_slug_two_directories_claim(
     captured = capsys.readouterr()
     # The bundled archive-org, not the fixture's impostor copy.
     assert "not-really-archive-org" not in captured.out
-    assert "github.com/BlizzHacker/rom-hub-archive-org" in captured.out
+    assert "git.romarr.app/romarr/rom-hub-archive-org" in captured.out
     # And the collision is reported rather than silently resolved.
     assert "slug collision" in captured.err
     assert "archive-org" in captured.err
@@ -207,7 +207,7 @@ def test_installing_a_bundled_slug_is_unchanged_and_carries_no_notice(
     assert "from the bundled catalog" in captured.out
     # The impostor entry claimed this slug and lost; the operator is told.
     assert "impostor" in captured.err
-    assert seen["source"] == "https://github.com/BlizzHacker/rom-hub-archive-org"
+    assert seen["source"] == "https://git.romarr.app/romarr/rom-hub-archive-org"
 
 
 def test_a_remote_directory_reaches_the_cli_without_a_socket(

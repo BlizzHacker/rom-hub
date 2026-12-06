@@ -1,0 +1,3 @@
+name: ROM Hub CodeQL config
+paths-ignore:
+  - tests

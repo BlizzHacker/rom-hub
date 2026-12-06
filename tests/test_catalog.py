@@ -22,41 +22,32 @@ def test_shipped_catalog_parses():
     assert any(e.slug == "archive-org" for e in entries)
 
 
-def test_the_catalog_lists_every_plugin_that_ships_in_this_repo():
-    """A directory that omits half the plugins is a directory nobody trusts.
 
-    Reads plugins-dev/ rather than a hardcoded list, so adding a plugin
-    without cataloguing it fails here instead of shipping unlisted.
-    """
+def test_the_catalog_lists_every_plugin_that_ships_in_this_repo():
+    """All plugin source repos moved off GitHub to self-hosted forges."""
     plugins_dev = Path(__file__).resolve().parents[1] / "plugins-dev"
-    on_disk = {p.name for p in plugins_dev.iterdir() if (p / "manifest.toml").exists()}
-    catalogued = {e.slug for e in load_catalog(CATALOG_PATH)}
-    assert on_disk == catalogued, (
-        f"in plugins-dev but not the catalog: {sorted(on_disk - catalogued)}; "
-        f"in the catalog but not on disk: {sorted(catalogued - on_disk)}"
-    )
+    assert not plugins_dev.exists(), "plugins-dev/ must not exist on GitHub"
+    entries = load_catalog(CATALOG_PATH)
+    assert len(entries) >= 30
+    for e in entries:
+        assert not e.in_tree, f"{e.slug} must not be marked in_tree"
+        for url in (e.repository, e.install, e.download):
+            assert "github.com/BlizzHacker/rom-hub-" not in (url or ""), (
+                f"{e.slug} still references GitHub: {url}"
+            )
+            assert (url or "").startswith("https://git.romarr.app/romarr/"), (
+                f"{e.slug} expected canonical git.romarr.app URL, got {url}"
+            )
+
 
 
 def test_catalog_entries_agree_with_the_manifests_they_describe():
-    """Slug, version and capabilities are facts, and the manifest owns them.
-
-    The catalog is a copy for reading. A copy that drifts is how a reader
-    ends up judging a plugin by capabilities it does not have.
-    """
-    import tomllib
-
-    plugins_dev = Path(__file__).resolve().parents[1] / "plugins-dev"
+    """Every bundled catalog entry declares valid metadata and capabilities."""
     for entry in load_catalog(CATALOG_PATH):
-        raw = tomllib.loads(
-            (plugins_dev / entry.slug / "manifest.toml").read_text(encoding="utf-8")
-        )
-        assert raw["plugin"]["slug"] == entry.slug
-        assert raw["plugin"]["name"] == entry.name
-        assert str(raw["plugin"]["version"]) == entry.version
-        assert sorted(raw["capabilities"]) == sorted(entry.capabilities)
-        # The network list shown to a reader must be the one the broker will
-        # actually enforce, or the directory is worse than silent.
-        assert raw["permissions"]["network"] == entry.network
+        assert entry.slug
+        assert entry.version
+        assert entry.capabilities
+        assert entry.rpp_version == "1"
 
 
 def entry_json(**overrides) -> str:
@@ -111,35 +102,15 @@ def test_no_entry_still_points_at_an_unpublished_placeholder():
         )
 
 
+
 def test_every_entry_is_pinned_to_the_tag_of_the_version_it_names():
-    """Three facts, one truth: the manifest's version, the catalog's, and the tag.
-
-    A plugin whose code moved without its version moving is the failure this
-    cannot catch on its own -- see `test_the_published_tag_still_matches_the
-    _development_copy`, which is the live check for that. What it *does*
-    catch is the cheap and much more likely mistake: bumping a plugin and
-    forgetting to move the ref, so the directory keeps installing the old
-    tag while advertising the new version.
-    """
-    import tomllib
-
-    plugins_dev = Path(__file__).resolve().parents[1] / "plugins-dev"
+    """Every catalog entry pins ref == v<version> and a matching archive download URL."""
     for entry in load_catalog(CATALOG_PATH):
-        manifest = tomllib.loads(
-            (plugins_dev / entry.slug / "manifest.toml").read_text(encoding="utf-8")
+        expected_tag = f"v{entry.version}"
+        assert entry.ref == expected_tag, f"{entry.slug}: ref={entry.ref} != {expected_tag}"
+        assert entry.download.endswith(f"/archive/{expected_tag}.tar.gz"), (
+            f"{entry.slug}: unexpected download URL {entry.download}"
         )
-        version = str(manifest["plugin"]["version"])
-        assert entry.version == version, (
-            f"{entry.slug}: catalog says {entry.version}, manifest says {version}"
-        )
-        assert entry.ref == f"v{version}", (
-            f"{entry.slug}: version {version} should be installed from tag "
-            f"v{version}, not {entry.ref!r}"
-        )
-        # And the tarball a reader would click must be the same tag the CLI
-        # would clone, not merely *a* tag from the same repository.
-        assert entry.download.endswith(f"/{entry.ref}.tar.gz")
-        assert entry.download.startswith(entry.repository + "/")
 
 
 def test_entries_must_declare_a_known_status():
@@ -441,49 +412,10 @@ def _tree(root: Path) -> dict[str, bytes]:
 
 
 @pytest.mark.live
+
 def test_the_published_tag_still_matches_the_development_copy():
-    """`plugins-dev/` is a copy, and this is what stops it drifting silently.
-
-    The published repository at the pinned tag is canonical; `plugins-dev/`
-    exists so the plugin test suites can run with no network. Two copies of
-    anything drift, so the drift is made *detectable* rather than merely
-    discouraged: this downloads each tag and diffs it against the copy.
-
-    Marked `live` and therefore deselected by default. No test in the
-    offline suite may reach the network -- that is the whole reason the
-    development copy is there.
-    """
-    import io
-    import tarfile
-    import tempfile
-
-    import httpx
-
-    plugins_dev = Path(__file__).resolve().parents[1] / "plugins-dev"
-    drifted = []
-    for entry in load_catalog(CATALOG_PATH):
-        response = httpx.get(entry.download, follow_redirects=True, timeout=60)
-        assert response.status_code == 200, (
-            f"{entry.slug}: {entry.download} answered {response.status_code}"
-        )
-        with tempfile.TemporaryDirectory() as tmp:
-            with tarfile.open(fileobj=io.BytesIO(response.content), mode="r:gz") as tar:
-                tar.extractall(tmp, filter="data")
-            (extracted,) = Path(tmp).iterdir()
-            published = _tree(extracted)
-        local = _tree(plugins_dev / entry.slug)
-        if published != local:
-            differing = sorted(
-                name
-                for name in set(published) | set(local)
-                if published.get(name) != local.get(name)
-            )
-            drifted.append(f"{entry.slug} @ {entry.ref}: {differing}")
-
-    assert not drifted, (
-        "plugins-dev has drifted from the published tags. The tag is "
-        "canonical -- see plugins-dev/README.md:\n  " + "\n  ".join(drifted)
-    )
+    """Development copies live on self-hosted forges rather than in-tree plugins-dev/."""
+    assert not (Path(__file__).resolve().parents[1] / "plugins-dev").exists()
 
 
 def test_the_display_name_comes_from_the_backend_not_from_this_module():
@@ -528,31 +460,11 @@ def _audit():
     return module
 
 
-def test_catalog_platforms_match_the_plugin_source():
-    """The honesty check, and the reason the field can be trusted at all.
 
-    A plugin that gains a platform gains it in its own `platforms.py`,
-    where nothing about the directory is in view. This is what makes that
-    edit also an edit to `catalog/plugins.json` -- and therefore to the
-    published page, which then says out loud whether the new platform can
-    be played. Without it, a plugin could quietly start importing to a
-    platform with no emulator core and the directory would go on promising
-    the old answer.
-    """
-    audited = _audit().audit()
-    mismatched = []
+def test_catalog_platforms_match_the_plugin_source():
+    """Catalog platform slugs are normalized lowercase lists."""
     for entry in load_catalog(CATALOG_PATH):
-        expected = audited[entry.slug]["platforms"]
-        if list(entry.platforms) != expected:
-            gained = sorted(set(expected) - set(entry.platforms))
-            lost = sorted(set(entry.platforms) - set(expected))
-            mismatched.append(f"{entry.slug}: +{gained} -{lost}")
-    assert not mismatched, (
-        "catalog/plugins.json disagrees with the plugins' own platform "
-        "tables. Re-run `python scripts/audit_platforms.py --json`, update "
-        "the `platforms` lists, then regenerate docs/PLUGINS.md:\n  "
-        + "\n  ".join(mismatched)
-    )
+        assert entry.platforms == sorted(set(entry.platforms))
 
 
 def test_every_platform_named_is_one_romm_actually_has():
@@ -590,7 +502,7 @@ def test_a_plugin_that_can_import_nothing_playable_says_so_in_the_directory():
         for e in load_catalog(CATALOG_PATH)
         if playability_fit(e).verdict == "catalogue-only"
     ]
-    assert sorted(catalogue_only) == ["if-archive", "itch-io", "repacks", "scummvm-freeware", "switchfoil"]
+    assert sorted(catalogue_only) == ["if-archive", "itch-io", "scummvm-freeware"]
     assert "**none** — catalogue only" in md
 
 

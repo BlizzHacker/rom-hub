@@ -1,1 +1,0 @@
-"""GameFAQs Guides & FAQs plugin."""
