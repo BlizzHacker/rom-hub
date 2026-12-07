@@ -1669,6 +1669,33 @@
       "terms": "MIT License. Uses public community search endpoints; zero credentials required.",
       "comments": "Pairs with Discover Discords inside ROMarr Hub -> Friends -> Community Finder.",
       "platforms": []
+    },
+    {
+      "slug": "game-trailers",
+      "name": "Game Trailers",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-game-trailers",
+      "install": "https://git.romarr.app/romarr/rom-hub-game-trailers",
+      "download": "https://git.romarr.app/romarr/rom-hub-game-trailers/archive/v1.0.0.tar.gz",
+      "version": "1.0.0",
+      "ref": "v1.0.0",
+      "updated": "2026-12-07",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata"
+      ],
+      "network": [
+        "store.steampowered.com",
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Watch official HD game trailers (Steam MP4/WebM), retro console TV commercials (Archive.org), and YouTube trailer results — zero API key required.",
+      "terms": "MIT License. Uses public Steam Store and Archive.org search endpoints; zero credentials required.",
+      "comments": "Integrated into ROMarr Hub -> Friends -> Community Finder -> Game Trailers.",
+      "platforms": []
     }
   ]
 }
