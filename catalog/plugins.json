@@ -1629,16 +1629,14 @@
         "metadata"
       ],
       "network": [],
-      "status": "verified",
+      "status": "ok",
       "search_only": false,
       "key_required": false,
       "in_tree": false,
       "description": "Find useful Discord communities for any specific game, platform, emulator, netplay lobby, speedrunning, or modding hub.",
       "terms": "MIT License. Offline curated community directory; zero credentials required.",
       "comments": "Pairs directly with ROMarr Netplay & Friends Invitations to attach relevant game/netplay Discords.",
-      "platforms": [
-        "all"
-      ]
+      "platforms": []
     }
   ]
 }
