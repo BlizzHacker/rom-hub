@@ -175,6 +175,7 @@ and neither can this directory change it for you.
 | ✔ [eXo2romm (eXoDOS to RomM Repackager)](https://git.romarr.app/romarr/rom-hub-exo2romm) | derkommutator / BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-exo2romm)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-exo2romm/archive/v0.1.0.tar.gz) | `cores` | Gaseous · Retrom · RomM | n/a (imports nothing) | — | `api.github.com`, `github.com`, `raw.githubusercontent.com` |
 | ✔ [Game Communities](https://git.romarr.app/romarr/rom-hub-game-communities) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-communities)) | 1.0.0 | 2026-12-07 | [`v1.0.0` tarball](https://git.romarr.app/romarr/rom-hub-game-communities/archive/v1.0.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `www.pcgamingwiki.com`, `strategywiki.org`, `store.steampowered.com`, `www.speedrun.com` |
 | ✔ [Game Manuals & Strategy Guides (Archive.org)](https://git.romarr.app/romarr/rom-hub-game-manuals) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-manuals)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-game-manuals/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `archive.org`, `*.archive.org` |
+| ✔ [Game Trailers](https://git.romarr.app/romarr/rom-hub-game-trailers) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-trailers)) | 1.0.0 | 2026-12-07 | [`v1.0.0` tarball](https://git.romarr.app/romarr/rom-hub-game-trailers/archive/v1.0.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `store.steampowered.com`, `archive.org` |
 | ✔ [GameBanana Mods, Skins & Tools](https://git.romarr.app/romarr/rom-hub-gamebanana) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamebanana)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-gamebanana/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `gamebanana.com`, `*.gamebanana.com` |
 | ❗ [GameFAQs Guides & FAQs](https://git.romarr.app/romarr/rom-hub-gamefaqs) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamefaqs)) | 0.1.1 | 2026-12-06 | [`v0.1.1` tarball](https://git.romarr.app/romarr/rom-hub-gamefaqs/archive/v0.1.1.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `gamefaqs.gamespot.com` |
 | ✔ [gamesgamesgamesgamesgames (Video Game Lexicons, HappyView & Cartridge Studio)](https://git.romarr.app/romarr/rom-hub-gamesgames) | gamesgamesgamesgamesgames / BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamesgames)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-gamesgames/archive/v0.1.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `api.github.com`, `raw.githubusercontent.com`, `bsky.social` |
@@ -340,6 +341,20 @@ Searches Internet Archive for scanned official game manuals and player's guides,
 **Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
 
 **Network requested.** `archive.org`, `*.archive.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ Game Trailers — `game-trailers`
+
+Watch official HD game trailers (Steam MP4/WebM), retro console TV commercials (Archive.org), and YouTube trailer results — zero API key required.
+
+**Source terms.** MIT License. Uses public Steam Store and Archive.org search endpoints; zero credentials required.
+
+**Comments.** Integrated into ROMarr Hub -> Friends -> Community Finder -> Game Trailers.
+
+**Playability.** This plugin files no ROMs and maps no platform, so there is nothing here that can be unplayable.
+
+**Backends.** Fully usable against Retrom, RomM. *Gaseous:* `metadata` cannot run — the backend does not write metadata, so the Hub refuses up front rather than doing the work and discarding it.
+
+**Network requested.** `store.steampowered.com`, `archive.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ✔ GameBanana Mods, Skins & Tools — `gamebanana`
 
