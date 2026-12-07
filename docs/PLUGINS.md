@@ -171,6 +171,7 @@ and neither can this directory change it for you.
 | ✔ [Compressatorium (batch decompression)](https://git.romarr.app/romarr/rom-hub-compressatorium) | BlizzHacker (Compressatorium by pacnpal) ([repo](https://git.romarr.app/romarr/rom-hub-compressatorium)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-compressatorium/archive/v0.1.0.tar.gz) | `cores` | Gaseous · Retrom · RomM | — | — | `api.github.com`, `raw.githubusercontent.com` |
 | ✔ [CurseForge Mods & Addons](https://git.romarr.app/romarr/rom-hub-curseforge) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-curseforge)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-curseforge/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `api.curseforge.com`, `www.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net`, `*.forgecdn.net` |
 | ❗ [Demozoo (demoscene)](https://git.romarr.app/romarr/rom-hub-demozoo) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-demozoo)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-demozoo/archive/v0.2.1.tar.gz) | `importer`, `metadata`, `search` | Gaseous! · Retrom* · RomM | 27 of 46, 2 need netplay | **API key required** (kept out of the Hub's plain config as a `secret`; `rom-hub plugin secret list` says what that protects on your host) | `demozoo.org`, `media.demozoo.org`, `files.scene.org`, `archive.scene.org`, `fujiology.org` |
+| ✔ [Discover Discords](https://git.romarr.app/romarr/rom-hub-discover-discords) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-discover-discords)) | 1.0.0 | 2026-12-07 | [`v1.0.0` tarball](https://git.romarr.app/romarr/rom-hub-discover-discords/archive/v1.0.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | _none_ |
 | ✔ [eXo2romm (eXoDOS to RomM Repackager)](https://git.romarr.app/romarr/rom-hub-exo2romm) | derkommutator / BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-exo2romm)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-exo2romm/archive/v0.1.0.tar.gz) | `cores` | Gaseous · Retrom · RomM | n/a (imports nothing) | — | `api.github.com`, `github.com`, `raw.githubusercontent.com` |
 | ✔ [Game Manuals & Strategy Guides (Archive.org)](https://git.romarr.app/romarr/rom-hub-game-manuals) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-manuals)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-game-manuals/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `archive.org`, `*.archive.org` |
 | ✔ [GameBanana Mods, Skins & Tools](https://git.romarr.app/romarr/rom-hub-gamebanana) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamebanana)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-gamebanana/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `gamebanana.com`, `*.gamebanana.com` |
@@ -282,6 +283,20 @@ Searches and browses Demozoo's 386,682 demoscene productions, imports the ones t
 **Backends.** Fully usable against RomM. *Gaseous:* `metadata` cannot run — the backend does not write metadata, so the Hub refuses up front rather than doing the work and discarding it; `importer` runs without collections — the operation completes and the skip is reported; `search` is unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search` is unaffected.
 
 **Network requested.** `demozoo.org`, `media.demozoo.org`, `files.scene.org`, `archive.scene.org`, `fujiology.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ Discover Discords — `discover-discords`
+
+Find useful Discord communities for any specific game, platform, emulator, netplay lobby, speedrunning, or modding hub.
+
+**Source terms.** MIT License. Offline curated community directory; zero credentials required.
+
+**Comments.** Pairs directly with ROMarr Netplay & Friends Invitations to attach relevant game/netplay Discords.
+
+**Playability.** This plugin files no ROMs and maps no platform, so there is nothing here that can be unplayable.
+
+**Backends.** Fully usable against Retrom, RomM. *Gaseous:* `metadata` cannot run — the backend does not write metadata, so the Hub refuses up front rather than doing the work and discarding it.
+
+**Network requested.** _none_ — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ✔ eXo2romm (eXoDOS to RomM Repackager) — `exo2romm`
 

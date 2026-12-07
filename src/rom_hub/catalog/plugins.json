@@ -1613,6 +1613,30 @@
       "terms": "YouTube public search, oEmbed, and caption metadata; optional Data API v3 key supported for higher quota.",
       "comments": "Supports keyless search, stream URLs, and downloading tutorial metadata, thumbnails, and timedtext transcripts.",
       "platforms": []
+    },
+    {
+      "slug": "discover-discords",
+      "name": "Discover Discords",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-discover-discords",
+      "install": "https://git.romarr.app/romarr/rom-hub-discover-discords",
+      "download": "https://git.romarr.app/romarr/rom-hub-discover-discords/archive/v1.0.0.tar.gz",
+      "version": "1.0.0",
+      "ref": "v1.0.0",
+      "updated": "2026-12-07",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata"
+      ],
+      "network": [],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Find useful Discord communities for any specific game, platform, emulator, netplay lobby, speedrunning, or modding hub.",
+      "terms": "MIT License. Offline curated community directory; zero credentials required.",
+      "comments": "Pairs directly with ROMarr Netplay & Friends Invitations to attach relevant game/netplay Discords.",
+      "platforms": []
     }
   ]
 }
