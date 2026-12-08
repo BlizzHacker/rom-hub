@@ -1703,9 +1703,9 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-recomplauncher",
       "install": "https://git.romarr.app/romarr/rom-hub-recomplauncher",
-      "download": "https://git.romarr.app/romarr/rom-hub-recomplauncher/archive/v1.0.1.tar.gz",
-      "version": "1.0.1",
-      "ref": "v1.0.1",
+      "download": "https://git.romarr.app/romarr/rom-hub-recomplauncher/archive/v1.1.0.tar.gz",
+      "version": "1.1.0",
+      "ref": "v1.1.0",
       "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
@@ -1718,7 +1718,7 @@
       "search_only": false,
       "key_required": false,
       "in_tree": false,
-      "description": "Identify PC recompilations and their required base ROMs. Adds the game, file formats and IDs to RomM metadata. Community idea credited to u/thespieler11.",
+      "description": "Identify PC recompilations and their required base ROMs. The included CLI can sync saved, favorite, and installed recomps to ROMarr Wanted. Community idea credited to u/thespieler11.",
       "terms": "MIT License. Uses the public recomplauncher.com PC catalog; zero credentials required. Bring your own game copies.",
       "comments": "Uses the public PC catalogue when available and falls back to a bundled catalogue snapshot if the response is unavailable.",
       "platforms": []
