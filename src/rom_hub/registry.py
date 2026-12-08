@@ -105,6 +105,50 @@ def _rmtree(path: Path, ignore_errors: bool = False) -> None:
     shutil.rmtree(path, ignore_errors=ignore_errors, onexc=_retry_writable)
 
 
+def _defaults(manifest) -> dict:
+    """Every config key the manifest gives a default for, with that default."""
+    return {
+        key: spec["default"]
+        for key, spec in manifest.config_schema.items()
+        if "default" in spec
+    }
+
+
+def _installed_defaults(target: Path) -> dict:
+    """Defaults of the version installed at `target` now, or {} if none.
+
+    Read before the new tree replaces it: the old manifest is the only record
+    of what a saved value looked like when nobody had changed it.
+    """
+    try:
+        return _defaults(load_manifest(target / "manifest.toml"))
+    except (ManifestError, OSError):
+        return {}
+
+
+def _upgraded_config(saved: dict | None, old_defaults: dict, new_defaults: dict) -> dict:
+    """The settings to carry into a newly installed version of a plugin.
+
+    install() used to keep the saved dict as it was, and the first install
+    saved every default, so a default the operator never touched stayed at
+    its first-install value through every upgrade: homebrew kept
+    `max_pages = 3` after the manifest moved to 20, and nointro-archive kept a
+    twelve-directory list after it grew to twenty-five. A saved value that
+    still equals the previous version's default is a default, not a choice,
+    and takes the new one. Anything else is the operator's and is kept, even
+    for a key the new version no longer declares, so a plugin that renames a
+    setting can still read the old one once to migrate it.
+    """
+    if saved is None:
+        return dict(new_defaults)
+    config = dict(new_defaults)
+    for key, value in saved.items():
+        if key in old_defaults and value == old_defaults[key]:
+            continue
+        config[key] = value
+    return config
+
+
 def _git(args: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     # protocol.ext.allow=never is belt-and-braces: _checked_source already
     # refuses 'ext::', but a redirect or an insteadOf rule could reintroduce it.
@@ -223,6 +267,7 @@ class Registry:
             # confusing "cannot read manifest". Now a failed copy leaves the
             # previous install untouched, and the gap is one rename wide.
             target = self.plugins_dir / manifest.slug
+            previous_defaults = _installed_defaults(target)
             incoming = target.with_name(target.name + ".incoming")
             if incoming.exists():
                 _rmtree(incoming)
@@ -237,14 +282,12 @@ class Registry:
 
         state = self._read_state()
         entry = state.get(manifest.slug, {})
-        defaults = {
-            key: spec["default"]
-            for key, spec in manifest.config_schema.items()
-            if "default" in spec
-        }
+        config = _upgraded_config(
+            entry.get("config"), previous_defaults, _defaults(manifest)
+        )
         state[manifest.slug] = {
             "enabled": entry.get("enabled", True),
-            "config": entry.get("config", defaults),
+            "config": config,
             "source": source,
             "ref": ref,
             "commit": commit,
