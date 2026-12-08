@@ -1,6 +1,6 @@
 {
   "catalog_version": "1",
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "plugins": [
     {
       "slug": "aminet",
@@ -475,10 +475,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-hasheous",
       "install": "https://git.romarr.app/romarr/rom-hub-hasheous",
-      "download": "https://git.romarr.app/romarr/rom-hub-hasheous/archive/v0.2.1.tar.gz",
-      "version": "0.2.1",
-      "ref": "v0.2.1",
-      "updated": "2026-12-06",
+      "download": "https://git.romarr.app/romarr/rom-hub-hasheous/archive/v0.2.2.tar.gz",
+      "version": "0.2.2",
+      "ref": "v0.2.2",
+      "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
         "metadata"
@@ -1703,14 +1703,13 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-recomplauncher",
       "install": "https://git.romarr.app/romarr/rom-hub-recomplauncher",
-      "download": "https://git.romarr.app/romarr/rom-hub-recomplauncher/archive/v1.0.0.tar.gz",
-      "version": "1.0.0",
-      "ref": "v1.0.0",
-      "updated": "2026-12-07",
+      "download": "https://git.romarr.app/romarr/rom-hub-recomplauncher/archive/v1.0.1.tar.gz",
+      "version": "1.0.1",
+      "ref": "v1.0.1",
+      "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
-        "metadata",
-        "importer"
+        "metadata"
       ],
       "network": [
         "recomplauncher.com"
@@ -1719,9 +1718,9 @@
       "search_only": false,
       "key_required": false,
       "in_tree": false,
-      "description": "Connect ROMarr with RecompLauncher (2,445+ PC recomps): inspect required base ROMs, formats & serial IDs, queue missing base games in ROMarr Wanted, and auto-hardlink verified ROMs into RecompLauncher Easy Setup folders. Idea credit: u/thespieler11.",
+      "description": "Identify PC recompilations and their required base ROMs. Adds the game, file formats and IDs to RomM metadata. Community idea credited to u/thespieler11.",
       "terms": "MIT License. Uses the public recomplauncher.com PC catalog; zero credentials required. Bring your own game copies.",
-      "comments": "Built for elripalda/RecompLauncher (recomplauncher.com). Community idea credited to u/thespieler11 on Reddit.",
+      "comments": "Uses the public PC catalogue when available and falls back to a bundled catalogue snapshot if the response is unavailable.",
       "platforms": []
     }
   ]

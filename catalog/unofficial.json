@@ -63,10 +63,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.moveweight.com/BlizzHacker/rom-hub-downloaders",
       "install": "https://git.moveweight.com/BlizzHacker/rom-hub-downloaders",
-      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-downloaders/archive/v0.1.0.tar.gz",
-      "version": "0.1.0",
-      "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-downloaders/archive/v0.1.1.tar.gz",
+      "version": "0.1.1",
+      "ref": "v0.1.1",
+      "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
         "cores"
@@ -170,10 +170,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.moveweight.com/BlizzHacker/rom-hub-hosters",
       "install": "https://git.moveweight.com/BlizzHacker/rom-hub-hosters",
-      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-hosters/archive/v0.1.0.tar.gz",
-      "version": "0.1.0",
-      "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-hosters/archive/v0.1.1.tar.gz",
+      "version": "0.1.1",
+      "ref": "v0.1.1",
+      "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
         "cores"
@@ -201,10 +201,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.moveweight.com/BlizzHacker/rom-hub-indexers",
       "install": "https://git.moveweight.com/BlizzHacker/rom-hub-indexers",
-      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-indexers/archive/v0.1.0.tar.gz",
-      "version": "0.1.0",
-      "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-indexers/archive/v0.1.1.tar.gz",
+      "version": "0.1.1",
+      "ref": "v0.1.1",
+      "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
         "cores"
@@ -313,7 +313,7 @@
       "key_required": false,
       "in_tree": false,
       "description": "Censuses all 71 `identifier:nointro*` items on Archive.org -- 31,366 declared files, every one accounted for -- and serves search and import from the catalogue it built. `rom-hub census build nointro-archive`.",
-      "terms": "Plainly: these are copyrighted commercial console ROMs, and this plugin does not launder that. No-Intro sets are checksum-verified dumps of retail cartridges; the copyright belongs to the publishers, most of whom have never licensed redistribution. Whether you may download one depends on where you live and on whether you own the original media \u2014 in the United States the archival exemption courts have recognised does not extend to downloading a copy of something you do not own. The plugin circumvents no access control, paywall, login or robots directive, and `https://archive.org/download/` is a public unauthenticated listing the Archive's robots.txt does not disallow. If you want only material that is unambiguously free to redistribute, use `homebrew` instead.",
+      "terms": "Plainly: these are copyrighted commercial console ROMs, and this plugin does not launder that. No-Intro sets are checksum-verified dumps of retail cartridges; the copyright belongs to the publishers, most of whom have never licensed redistribution. Whether you may download one depends on where you live and on whether you own the original media — in the United States the archival exemption courts have recognised does not extend to downloading a copy of something you do not own. The plugin circumvents no access control, paywall, login or robots directive, and `https://archive.org/download/` is a public unauthenticated listing the Archive's robots.txt does not disallow. If you want only material that is unambiguously free to redistribute, use `homebrew` instead.",
       "comments": "Formerly myrient. Myrient (myrient.erista.me) shut down on 31 March 2026 and now answers HTTP 200 with the same 2,334-byte notice for every path -- including paths it never served -- so status codes cannot detect it. The plugin therefore checks that a page actually parsed as an index, which is the only thing standing between a dead source and an HTML page filed as a ROM. Its Myrient index parser and Wayback-captured fixture are retained in case a mirror reproduces that layout. MiNERVA is a separate source. Its robots.txt disallows /api/, /browse/ and /rom/; the minerva-archive plugin calls only /v1/api/rom/search, which is outside the /api/ path prefix, and never fetches browse or ROM detail pages.",
       "platforms": [
         "amiga",
@@ -627,10 +627,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.moveweight.com/BlizzHacker/rom-hub-usenet",
       "install": "https://git.moveweight.com/BlizzHacker/rom-hub-usenet",
-      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-usenet/archive/v0.1.0.tar.gz",
-      "version": "0.1.0",
-      "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "download": "https://git.moveweight.com/BlizzHacker/rom-hub-usenet/archive/v0.1.1.tar.gz",
+      "version": "0.1.1",
+      "ref": "v0.1.1",
+      "updated": "2026-12-08",
       "rpp_version": "1",
       "capabilities": [
         "cores"
