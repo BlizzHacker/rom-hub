@@ -1,25 +1,21 @@
-# Cdromance (`cdromance`)
+# CDRomance (`cdromance`)
 
-> **Community / Unofficial** · Capabilities: `search`
+> **Not installable** · documentation record
 
-cdromance plugin hosted on git.moveweight.com.
+This repository has no `manifest.toml`, so ROMarr and `rom-hub plugin install`
+cannot install it, and it is not listed in any ROM Hub catalogue.
 
-## Install
+## Why
 
-### Inside ROMarr
-1. Open **Hub → Plugins** in ROMarr (or connect the official/community forge catalog in **Setup Guide → Step 4**).
-2. Search for **`cdromance`** and click **Install**.
+Every path on `cdromance.org`, `robots.txt` included, answers with a Cloudflare managed challenge, so a plain HTTPS client gets no content to read.
 
-### Via ROM Hub CLI
-```bash
-rom-hub plugin install https://git.moveweight.com/BlizzHacker/rom-hub-cdromance
-```
+## What to use instead
+
+Pages you open yourself in Brave or Chromium are covered by the ROMarr Capture browser extension: see its [installation instructions](https://git.romarr.app/romarr/romarr-browser-extension/src/branch/main/README.md).
 
 ## Metadata
 - **Slug:** `cdromance`
-- **Catalog Tier:** Community / Unofficial
-- **Repository:** https://git.moveweight.com/BlizzHacker/rom-hub-cdromance
-- **Capabilities:** `search`
+- **Repository:** https://git.moveweight.com/BlizzHacker/rom-hub-cdromance (documentation only)
 
 ---
 [← Back to All ROM Hub Plugins](README.md) · [ROMarr](https://github.com/BlizzHacker/romarr) · [ROM Hub](https://github.com/BlizzHacker/rom-hub)

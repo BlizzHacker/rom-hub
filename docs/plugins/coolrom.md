@@ -1,25 +1,21 @@
-# Coolrom (`coolrom`)
+# CoolROM (`coolrom`)
 
-> **Community / Unofficial** · Capabilities: `search`
+> **Not installable** · documentation record
 
-coolrom plugin hosted on git.moveweight.com.
+This repository has no `manifest.toml`, so ROMarr and `rom-hub plugin install`
+cannot install it, and it is not listed in any ROM Hub catalogue.
 
-## Install
+## Why
 
-### Inside ROMarr
-1. Open **Hub → Plugins** in ROMarr (or connect the official/community forge catalog in **Setup Guide → Step 4**).
-2. Search for **`coolrom`** and click **Install**.
+No standalone provider has been written. `coolrom.com`'s `robots.txt` disallows several named crawler agents; the generic group is allowed with a crawl delay, so a provider is not ruled out, only unwritten.
 
-### Via ROM Hub CLI
-```bash
-rom-hub plugin install https://git.moveweight.com/BlizzHacker/rom-hub-coolrom
-```
+## What to use instead
+
+Pages you open yourself in Brave or Chromium are covered by the ROMarr Capture browser extension: see its [installation instructions](https://git.romarr.app/romarr/romarr-browser-extension/src/branch/main/README.md).
 
 ## Metadata
 - **Slug:** `coolrom`
-- **Catalog Tier:** Community / Unofficial
-- **Repository:** https://git.moveweight.com/BlizzHacker/rom-hub-coolrom
-- **Capabilities:** `search`
+- **Repository:** https://git.moveweight.com/BlizzHacker/rom-hub-coolrom (documentation only)
 
 ---
 [← Back to All ROM Hub Plugins](README.md) · [ROMarr](https://github.com/BlizzHacker/romarr) · [ROM Hub](https://github.com/BlizzHacker/rom-hub)

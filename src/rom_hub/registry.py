@@ -122,7 +122,7 @@ def _installed_defaults(target: Path) -> dict:
     """
     try:
         return _defaults(load_manifest(target / "manifest.toml"))
-    except (ManifestError, OSError):
+    except (ManifestError, OSError, UnicodeError):
         return {}
 
 
@@ -137,7 +137,10 @@ def _upgraded_config(saved: dict | None, old_defaults: dict, new_defaults: dict)
     still equals the previous version's default is a default, not a choice,
     and takes the new one. Anything else is the operator's and is kept, even
     for a key the new version no longer declares, so a plugin that renames a
-    setting can still read the old one once to migrate it.
+    setting can still read the operator's old value once to migrate it. An
+    untouched default of a removed key is dropped: it is a value the plugin
+    shipped itself, so there is nothing of the operator's in it to migrate,
+    and a plugin reading a key it no longer declares has to use `.get()`.
     """
     if saved is None:
         return dict(new_defaults)

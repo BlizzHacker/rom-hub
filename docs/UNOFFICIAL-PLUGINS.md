@@ -64,8 +64,9 @@ Install any plugin below after running `rom-hub catalog add unofficial` (or dire
 CDRomance, CoolROM and Gamulator keep their repositories as records of why no
 standalone plugin can serve them, and are no longer listed above because an
 install of any of them fails: none ships a `manifest.toml`. CDRomance answers
-every path with a Cloudflare managed challenge, CoolROM's `robots.txt` refuses
-automated clients, and Gamulator's domain no longer resolves. CDRomance and
+every path with a Cloudflare managed challenge, CoolROM has no standalone provider
+yet (its `robots.txt` blocks several named crawlers, not every client), and
+Gamulator's domain no longer resolves. CDRomance and
 CoolROM pages you open yourself are covered by the ROMarr Capture browser
 extension. See [cdromance](plugins/cdromance.md), [coolrom](plugins/coolrom.md)
 and [gamulator](plugins/gamulator.md).

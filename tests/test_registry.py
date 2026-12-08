@@ -351,3 +351,13 @@ def test_a_reinstall_of_the_same_version_changes_nothing(tmp_path, source_repo):
     reg.set_config("demo", {"depth": 9})
 
     assert reg.install(str(source_repo)).config == {"depth": 9}
+
+
+def test_an_unreadable_installed_manifest_does_not_block_an_upgrade(tmp_path, source_repo):
+    reg = Registry(tmp_path / "hub")
+    plugin = reg.install(str(source_repo))
+    (plugin.path / "manifest.toml").write_bytes(b"\xff\xfe not utf-8")
+    _commit_manifest(source_repo, _with_config('depth = { type = "int", default = 20 }\n'))
+
+    # No old defaults to compare with, so the saved value is kept as the operator's.
+    assert reg.install(str(source_repo)).config == {"depth": 3}
