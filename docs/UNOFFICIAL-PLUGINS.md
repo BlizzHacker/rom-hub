@@ -12,7 +12,7 @@ For the **36 official bundled plugins** (open-source, freeware, homebrew, metada
 Add the full unofficial index or individual self-hosted forge catalogs with a single CLI command:
 
 ```bash
-# Add all 24 unofficial listings at once
+# Add all 21 unofficial listings at once
 rom-hub catalog add unofficial
 
 # Or add specific self-hosted forge catalogs
@@ -25,13 +25,13 @@ rom-hub plugin browse
 
 | Preset | Catalog Feed URL | Hosted Forge | Plugins |
 |---|---|---|---:|
-| `unofficial` | `https://git.romarr.app/romarr/rom-hub/raw/branch/master/catalog/unofficial.json` | Multi-forge index | 24 |
+| `unofficial` | `https://git.romarr.app/romarr/rom-hub/raw/branch/master/catalog/unofficial.json` | Multi-forge index | 21 |
 | `moveweight` | `https://git.moveweight.com/BlizzHacker/rom-hub-catalog/raw/branch/main/plugins.json` | [git.moveweight.com](https://git.moveweight.com/BlizzHacker) | 20 |
 | `blizzhackers` | `https://git.blizzhackers.net/moveweight/rom-hub-catalog/raw/branch/main/plugins.json` | [git.blizzhackers.net](https://git.blizzhackers.net/moveweight) | 1 (`vimm-net` mirror) |
 
 ---
 
-## Complete Unofficial Plugin Index (24 Plugins)
+## Complete Unofficial Plugin Index (21 Plugins)
 
 Install any plugin below after running `rom-hub catalog add unofficial` (or directly via `rom-hub plugin install <repository-url> --ref <tag>`):
 
@@ -39,12 +39,9 @@ Install any plugin below after running `rom-hub catalog add unofficial` (or dire
 |---|---|---|---|---|---|
 | **`arcade-punks`** | [Arcade Punks (retro builds over Usenet)](https://git.moveweight.com/BlizzHacker/rom-hub-arcade-punks) | `0.1.0` (`v0.1.0`) | `search`, `stream` | `git.moveweight.com` | arcade-punks plugin hosted on git.moveweight.com. |
 | **`c-bios`** | [C-BIOS (MSX)](https://git.romarr.app/romarr/rom-hub-c-bios) | `0.1.0` (`v0.1.0`) | `firmware` | `git.romarr.app` | C-BIOS (MSX) community plugin hosted on git.romarr.app. |
-| **`cdromance`** | [Cdromance](https://git.moveweight.com/BlizzHacker/rom-hub-cdromance) | `0.1.0` (`v0.1.0`) | `search` | `git.moveweight.com` | cdromance plugin hosted on git.moveweight.com. |
-| **`coolrom`** | [Coolrom](https://git.moveweight.com/BlizzHacker/rom-hub-coolrom) | `0.1.0` (`v0.1.0`) | `search` | `git.moveweight.com` | coolrom plugin hosted on git.moveweight.com. |
 | **`downloaders`** | [Download Clients](https://git.moveweight.com/BlizzHacker/rom-hub-downloaders) | `0.1.0` (`v0.1.0`) | `cores` | `git.moveweight.com` | External download client adapters (qBittorrent, Transmission, Deluge, NZBGet, SABnzbd, aria2, JDownloader) separated from ROMarr into a standalone ROM Hub plugin. |
 | **`emuparadise`** | [EmuParadise](https://git.moveweight.com/BlizzHacker/rom-hub-emuparadise) | `0.1.0` (`v0.1.0`) | `search` | `git.moveweight.com` | emuparadise plugin hosted on git.moveweight.com. |
 | **`emutos`** | [EmuTOS (Atari ST)](https://git.romarr.app/romarr/rom-hub-emutos) | `0.1.0` (`v0.1.0`) | `firmware` | `git.romarr.app` | EmuTOS (Atari ST) community plugin hosted on git.romarr.app. |
-| **`gamulator`** | [Gamulator](https://git.moveweight.com/BlizzHacker/rom-hub-gamulator) | `0.1.0` (`v0.1.0`) | `search` | `git.moveweight.com` | gamulator plugin hosted on git.moveweight.com. |
 | **`ggn`** | [GazelleGames.net (GGn)](https://git.moveweight.com/BlizzHacker/rom-hub-ggn) | `0.1.2` (`v0.1.2`) | `search`, `torrent` | `git.moveweight.com` | ggn plugin hosted on git.moveweight.com. |
 | **`hosters`** | [File Hosters & Debrid](https://git.moveweight.com/BlizzHacker/rom-hub-hosters) | `0.1.0` (`v0.1.0`) | `cores` | `git.moveweight.com` | File-host and debrid downloader routes (Real-Debrid, AllDebrid, Rapidgator, 1fichier, Pixeldrain, MultiUp) separated from ROMarr into a standalone ROM Hub plugin. |
 | **`indexers`** | [Indexers (Prowlarr & Hydra)](https://git.moveweight.com/BlizzHacker/rom-hub-indexers) | `0.1.0` (`v0.1.0`) | `cores` | `git.moveweight.com` | Prowlarr Torznab/Newznab and Hydra Launcher source indexers separated from ROMarr into a standalone ROM Hub plugin. |
@@ -61,6 +58,18 @@ Install any plugin below after running `rom-hub catalog add unofficial` (or dire
 | **`usenet`** | [Usenet (NNTP/NZB)](https://git.moveweight.com/BlizzHacker/rom-hub-usenet) | `0.1.0` (`v0.1.0`) | `cores` | `git.moveweight.com` | Pure-Python standalone Usenet (NNTP / NZB / yEnc) download engine separated from ROMarr into a standalone ROM Hub plugin. |
 | **`vimm-net`** | [Vimm.net](https://git.moveweight.com/BlizzHacker/rom-hub-vimm) | `0.2.7` (`v0.2.7`) | `importer`, `search`, `stream` | `git.moveweight.com` | vimm plugin hosted on git.moveweight.com. |
 | **`webmulator`** | [Webmulator](https://git.romarr.app/romarr/rom-hub-webmulator) | `0.1.0` (`v0.1.0`) | `search`, `stream` | `git.romarr.app` | Webmulator community plugin hosted on git.romarr.app. |
+
+### Documented, not installable
+
+CDRomance, CoolROM and Gamulator keep their repositories as records of why no
+standalone plugin can serve them, and are no longer listed above because an
+install of any of them fails: none ships a `manifest.toml`. CDRomance answers
+every path with a Cloudflare managed challenge, CoolROM has no standalone provider
+yet (its `robots.txt` blocks several named crawlers, not every client), and
+Gamulator's domain no longer resolves. CDRomance and
+CoolROM pages you open yourself are covered by the ROMarr Capture browser
+extension. See [cdromance](plugins/cdromance.md), [coolrom](plugins/coolrom.md)
+and [gamulator](plugins/gamulator.md).
 
 ---
 
