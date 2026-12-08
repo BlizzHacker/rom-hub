@@ -1,25 +1,17 @@
 # Gamulator (`gamulator`)
 
-> **Community / Unofficial** · Capabilities: `search`
+> **Not installable** · documentation record
 
-gamulator plugin hosted on git.moveweight.com.
+This repository has no `manifest.toml`, so ROMarr and `rom-hub plugin install`
+cannot install it, and it is not listed in any ROM Hub catalogue.
 
-## Install
+## Why
 
-### Inside ROMarr
-1. Open **Hub → Plugins** in ROMarr (or connect the official/community forge catalog in **Setup Guide → Step 4**).
-2. Search for **`gamulator`** and click **Install**.
-
-### Via ROM Hub CLI
-```bash
-rom-hub plugin install https://git.moveweight.com/BlizzHacker/rom-hub-gamulator
-```
+`gamulator.com` does not resolve and `www.gamulator.com` answers only from Cloudflare's edge, so there is no origin server to talk to.
 
 ## Metadata
 - **Slug:** `gamulator`
-- **Catalog Tier:** Community / Unofficial
-- **Repository:** https://git.moveweight.com/BlizzHacker/rom-hub-gamulator
-- **Capabilities:** `search`
+- **Repository:** https://git.moveweight.com/BlizzHacker/rom-hub-gamulator (documentation only)
 
 ---
 [← Back to All ROM Hub Plugins](README.md) · [ROMarr](https://github.com/BlizzHacker/romarr) · [ROM Hub](https://github.com/BlizzHacker/rom-hub)
