@@ -83,3 +83,38 @@ jobs:
           name: plugins-${{ matrix.os }}-${{ matrix.python }}
           path: plugins-${{ matrix.os }}-${{ matrix.python }}.json
           if-no-files-found: ignore
+
+  android:
+    # ROMarr's Android app has no git and cannot start a second Python, so it
+    # fetches each pinned release as the forge's archive and runs every plugin
+    # on a thread of the app's own interpreter (rom_hub.broker.inprocess).
+    # This runs the whole catalogue that way, all in one process.
+    name: Android mode (no git, in-process) / py3.13
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Install and load every catalogue plugin the way Android does
+        run: python scripts/check_catalog_plugins.py --android --json plugins-android.json
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugins-android
+          path: plugins-android.json
+          if-no-files-found: ignore
