@@ -19,7 +19,13 @@ it first, on whichever system runs it:
   some reach their upstream service.
 
     python scripts/check_catalog_plugins.py [--catalog catalog/plugins.json]
-        [--only slug,slug] [--summary path.md]
+        [--only slug,slug] [--summary path.md] [--android]
+
+`--android` checks the way ROMarr's Android app runs plugins: no git (each
+release is fetched as the forge's archive of the pinned tag), no second
+interpreter (every plugin runs on a thread of this one), and every plugin
+loaded into the same process one after another, so two plugins that share a
+module name must each still get their own.
 
 Exit status is the number of plugins with a gated failure.
 """
@@ -65,7 +71,28 @@ def tail(text: str, lines: int = 3) -> str:
     return " | ".join(rows[-lines:])
 
 
-def check_plugin(entry: dict, registry: Registry, linux: bool) -> dict:
+def load_in_process(plugin_dir: Path, entrypoint: str) -> str:
+    """Import an entrypoint the way the in-process host does, in this process.
+
+    Every plugin loads into this one interpreter, one after another, so this
+    also proves each gets its own module even where an earlier plugin
+    already imported one by the same name.
+    """
+    import importlib  # noqa: PLC0415
+
+    from rom_hub.broker.inprocess import ImportScope  # noqa: PLC0415
+
+    with ImportScope(plugin_dir).active():
+        module, _, name = entrypoint.partition(":")
+        loaded = importlib.import_module(module)
+        where = getattr(loaded, "__file__", None)
+        if where and not Path(where).resolve().is_relative_to(plugin_dir.resolve()):
+            raise ImportError(f"{module} came from {where}, not this plugin")
+        obj = getattr(loaded, name) if name else loaded
+        return getattr(obj, "__name__", type(obj).__name__)
+
+
+def check_plugin(entry: dict, registry: Registry, linux: bool, android: bool = False) -> dict:
     slug = entry["slug"]
     report = {"slug": slug, "ref": entry.get("ref"), "checks": [], "own_tests": "none"}
 
@@ -106,17 +133,29 @@ def check_plugin(entry: dict, registry: Registry, linux: bool) -> dict:
 
     try:
         with PluginProcess(plugin.path, manifest, dict(plugin.config or {}), NoNetwork(),
-                           timeout=60, allow_unsandboxed=not linux) as proc:
+                           timeout=60, allow_unsandboxed=android or not linux) as proc:
             confined, why = proc.sandboxed, proc.sandbox_reason
     except Exception as err:  # noqa: BLE001
         record("starts and answers the host's handshake", False, f"{err.__class__.__name__}: {err}")
     else:
-        if linux:
+        if android:
+            record("starts inside the app and answers the host's handshake", not confined, why)
+        elif linux:
             record("starts confined by seccomp", confined, why)
         else:
             record("starts and answers the host's handshake", True, f"unconfined here: {why}")
 
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    if android:
+        for capability, entrypoint in sorted(manifest.capabilities.items()):
+            try:
+                load_in_process(plugin.path, entrypoint)
+            except BaseException as err:  # noqa: BLE001 - a plugin's import is its own
+                record(f"{capability} loads in the app ({entrypoint})", False,
+                       f"{err.__class__.__name__}: {err}")
+            else:
+                record(f"{capability} loads in the app ({entrypoint})", True)
+        return report
     for capability, entrypoint in sorted(manifest.capabilities.items()):
         done = subprocess.run(  # noqa: S603
             [sys.executable, "-c", IMPORT_PROBE, str(plugin.path), entrypoint],
@@ -143,24 +182,30 @@ def main() -> int:
     parser.add_argument("--only", default="", help="comma-separated slugs")
     parser.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY", ""))
     parser.add_argument("--json", default="", help="write the full report here")
+    parser.add_argument("--android", action="store_true",
+                        help="no git and no second interpreter, as on Android")
     args = parser.parse_args()
+    if args.android:
+        os.environ["ROM_HUB_IN_PROCESS"] = "1"
+        os.environ["ROM_HUB_NO_GIT"] = "1"
 
     entries = json.loads(Path(args.catalog).read_text(encoding="utf-8"))["plugins"]
     only = {s.strip() for s in args.only.split(",") if s.strip()}
     if only:
         entries = [e for e in entries if e["slug"] in only]
     linux = sys.platform.startswith("linux")
-    print(f"{len(entries)} plugins on {sys.platform} / Python {sys.version.split()[0]}", flush=True)
+    where = "Android mode (no git, in-process)" if args.android else sys.platform
+    print(f"{len(entries)} plugins on {where} / Python {sys.version.split()[0]}", flush=True)
 
     reports = []
     with tempfile.TemporaryDirectory(prefix="rom hub catalogue ") as home:
         os.environ["ROM_HUB_HOME"] = home
         registry = Registry(Path(home))
         for entry in entries:
-            reports.append(check_plugin(entry, registry, linux))
+            reports.append(check_plugin(entry, registry, linux, args.android))
 
     failed = [r for r in reports if not all(c["ok"] for c in r["checks"])]
-    lines = [f"### Catalogue plugins on {sys.platform} / Python {sys.version.split()[0]}", "",
+    lines = [f"### Catalogue plugins on {where} / Python {sys.version.split()[0]}", "",
              "| Plugin | Release | Result | Plugin's own tests |", "|---|---|---|---|"]
     for r in reports:
         bad = [c for c in r["checks"] if not c["ok"]]
