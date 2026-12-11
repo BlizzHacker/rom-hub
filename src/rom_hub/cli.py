@@ -796,6 +796,120 @@ def _cmd_plugin_list(args) -> int:
     return 0
 
 
+def _plugin_card_for(slug: str) -> dict:
+    """The shared card (rom_hub.plugin_card) for one plugin, installed or listed."""
+    from . import plugin_card
+
+    entry = None
+    try:
+        for item in merged_catalog().entries:
+            if item.entry.slug == slug:
+                entry = item.entry
+                break
+    except CatalogError:
+        entry = None
+    plugin = None
+    try:
+        plugin = Registry(default_root()).get(slug)
+    except RegistryError:
+        plugin = None
+    if plugin is None and entry is None:
+        raise RegistryError(f"no plugin {slug!r} is installed or listed in a catalog")
+    readme = ""
+    secrets_set: set[str] = set()
+    if plugin is not None:
+        try:
+            readme = (Path(plugin.path) / "README.md").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            readme = ""
+        try:
+            store = secrets.open_store(default_root())
+            for key in secrets.secret_fields(plugin.manifest):
+                try:
+                    if store.get(slug, key):
+                        secrets_set.add(key)
+                except SecretError:
+                    pass
+        except Exception:  # noqa: BLE001 - an unreadable store reads as "not set"
+            pass
+    return plugin_card.build(
+        slug=slug,
+        manifest=getattr(plugin, "manifest", None),
+        entry=entry,
+        readme=readme,
+        config=dict(getattr(plugin, "config", None) or {}),
+        installed=plugin is not None,
+        enabled=bool(getattr(plugin, "enabled", False)),
+        secrets_set=secrets_set,
+    )
+
+
+def _cmd_plugin_info(args) -> int:
+    """One plugin as ROMarr's plugin page shows it: same words, same fields.
+
+    Works for an installed plugin and for one that is only listed, so it is
+    also the way to read about a plugin before installing it.
+    """
+    try:
+        card = _plugin_card_for(args.slug)
+    except RegistryError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_ERROR
+    if getattr(args, "json", False):
+        print(json.dumps(card, indent=2, sort_keys=True, default=str))
+        return EXIT_OK
+    state = ("enabled" if card["enabled"] else "disabled") if card["installed"] else "not installed"
+    version = card["version"] or card["catalogue_version"] or "?"
+    print(f"{card['name']} ({card['slug']}) {version}, {state}")
+    if card["update_available"]:
+        print(f"  update available: {card['version']} -> {card['catalogue_version']} "
+              f"(rom-hub plugin install {card['slug']})")
+    if card["summary"]:
+        print(f"  {card['summary']}")
+    if card["whats_new"].get("items"):
+        print(f"\nWhat's new in {card['whats_new']['version']}:")
+        for item in card["whats_new"]["items"]:
+            print(f"  - {item.replace('**', '').replace('`', '')}")
+    if card["guide"]:
+        print("\nWhat it does:")
+        for g in card["guide"]:
+            print(f"  {g['capability']}: {g['title']}")
+            for step in g["steps"]:
+                print(f"    {step}")
+    if card["settings"]:
+        print("\nSettings:")
+        for s in card["settings"]:
+            if s["type"] == "secret":
+                current = "set" if s.get("set") else "not set"
+            else:
+                current = json.dumps(s.get("value"), default=str)
+            print(f"  {s['key']} ({s['type']}) = {current}")
+            if s["help"]:
+                print(f"    {s['help']}")
+    if card["network"]:
+        print(f"\nConnects to: {', '.join(card['network'])}")
+    if card["docs"]:
+        print(f"Documentation: {card['docs']}")
+    return EXIT_OK
+
+
+def _cmd_plugin_lint(args) -> int:
+    """Check a plugin checkout against the shared standard (rom_hub.plugin_card.lint)."""
+    from . import plugin_card
+
+    result = plugin_card.lint(args.path, catalogue_version=args.catalogue_version)
+    if getattr(args, "json", False):
+        print(json.dumps({"ok": result.ok, "problems": result.problems, "notes": result.notes},
+                         indent=2))
+        return EXIT_OK if result.ok else EXIT_ERROR
+    for problem in result.problems:
+        print(f"problem: {problem}")
+    for note in result.notes:
+        print(f"note: {note}")
+    print("ok" if result.ok else f"{len(result.problems)} problem(s)")
+    return EXIT_OK if result.ok else EXIT_ERROR
+
+
 def _parse_config_assignment(raw: str, schema: dict) -> tuple[str, object]:
     """`KEY=VALUE` from the command line, coerced to the declared type.
 
@@ -3066,6 +3180,26 @@ def build_parser() -> argparse.ArgumentParser:
 
     listing = psub.add_parser("list", help="list installed plugins")
     listing.set_defaults(func=_cmd_plugin_list)
+
+    info = psub.add_parser(
+        "info",
+        help="one plugin as ROMarr shows it: what it does, settings, what's new",
+    )
+    info.add_argument("slug", help="slug of an installed or listed plugin")
+    info.add_argument("--json", action="store_true", help="print the card as JSON")
+    info.set_defaults(func=_cmd_plugin_info)
+
+    lint = psub.add_parser(
+        "lint", help="check a plugin checkout against the official plugin standard"
+    )
+    lint.add_argument("path", nargs="?", default=".", help="the plugin's directory")
+    lint.add_argument(
+        "--catalogue-version",
+        default=None,
+        help="the version the catalog lists now; the checkout must be newer",
+    )
+    lint.add_argument("--json", action="store_true", help="print the result as JSON")
+    lint.set_defaults(func=_cmd_plugin_lint)
 
     enable = psub.add_parser("enable")
     enable.add_argument("slug")
