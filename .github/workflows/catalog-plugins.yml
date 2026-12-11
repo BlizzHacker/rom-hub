@@ -1,0 +1,85 @@
+name: Catalogue plugins on every OS
+
+# ROMarr installs these plugins on Linux (Docker, Proxmox, NAS packages),
+# Windows (the portable app) and macOS (Homebrew and source installs). This
+# installs every catalogue plugin at its pinned release on each of them and
+# proves it loads through the real host: see scripts/check_catalog_plugins.py.
+# It needs the network to fetch the plugins, so it is separate from ci.yml,
+# whose suite must never touch the network.
+
+on:
+  pull_request:
+    paths:
+      - "catalog/**"
+      - "src/**"
+      - "pyproject.toml"
+      - "scripts/check_catalog_plugins.py"
+      - ".github/workflows/catalog-plugins.yml"
+  push:
+    branches: [master, main]
+    paths:
+      - "catalog/**"
+      - "src/**"
+      - "scripts/check_catalog_plugins.py"
+  schedule:
+    # Weekly, so a new runner image or Python release that breaks a plugin on
+    # one system is caught before a user installs it.
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-plugins-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  plugins:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.13"]
+        include:
+          - os: macos-latest
+            python: "3.14"
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install libseccomp headers
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libseccomp-dev
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Install, start and load every catalogue plugin
+        shell: bash
+        run: python scripts/check_catalog_plugins.py --json "plugins-${{ matrix.os }}-${{ matrix.python }}.json"
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugins-${{ matrix.os }}-${{ matrix.python }}
+          path: plugins-${{ matrix.os }}-${{ matrix.python }}.json
+          if-no-files-found: ignore

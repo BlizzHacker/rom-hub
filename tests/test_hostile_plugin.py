@@ -188,6 +188,12 @@ SECRETS_IN_THE_PARENT = {
 # a channel. Listed rather than tolerated generically: anything appearing
 # here that is NOT on this list is a real leak and must fail.
 _INTERPRETER_INJECTED = {"LC_CTYPE"}
+# macOS: CoreFoundation writes __CF_USER_TEXT_ENCODING (the user id and the
+# text encoding, e.g. 0x1F5:0x0:0x0) into every process that loads it,
+# whatever environment the process was started with. Seen on the macOS CI
+# runner with the parent's copy irrelevant, so it is the OS, not a channel.
+if sys.platform == "darwin":
+    _INTERPRETER_INJECTED |= {"__CF_USER_TEXT_ENCODING"}
 
 # What a plugin may legitimately end up seeing: the host's allowlist, what
 # the host sets itself, and whatever the interpreter sets on itself.
