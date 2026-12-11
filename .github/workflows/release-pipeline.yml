@@ -44,4 +44,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          gh release create "$TAG" dist/* --generate-notes || gh release upload "$TAG" dist/* --clobber
+          # vX.Y.Z-alpha.N / -beta.N / -rc.N ship as GitHub pre-releases, the
+          # way RomM and ROMarr publish them, so "latest" stays the stable one.
+          flags=(--generate-notes)
+          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" dist/* "${flags[@]}" || gh release upload "$TAG" dist/* --clobber
