@@ -243,6 +243,19 @@ class LintResult:
         return not self.problems
 
 
+def _host_of(source: str) -> str:
+    """The host an install source names, lower case; "" for a slug or path.
+
+    Read with urlsplit rather than a substring test, so a forge URL that
+    merely mentions github.com in its path is not mistaken for a mirror.
+    """
+    from urllib.parse import urlsplit
+
+    if source.startswith("git@"):
+        return source[4:].split(":", 1)[0].lower()
+    return (urlsplit(source).hostname or "").lower()
+
+
 def lint(path: str | Path, *, catalogue_version: str | None = None) -> LintResult:
     """Check a plugin repository against the shared standard.
 
@@ -296,7 +309,7 @@ def lint(path: str | Path, *, catalogue_version: str | None = None) -> LintResul
         result.problems.append("CHANGELOG.md is missing")
 
     for line in re.findall(r"rom-hub plugin install\s+(\S+)", readme):
-        if "github.com/" in line.lower():
+        if _host_of(line) in {"github.com", "www.github.com"}:
             result.problems.append(
                 f"the install line points at {line}; official plugins install from "
                 f"{OFFICIAL_FORGE}rom-hub-{manifest.slug}")
