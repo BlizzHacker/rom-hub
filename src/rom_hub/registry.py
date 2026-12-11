@@ -22,6 +22,7 @@ import re
 import shutil
 import stat
 import subprocess
+import tarfile
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -103,6 +104,87 @@ def _rmtree(path: Path, ignore_errors: bool = False) -> None:
                 raise
 
     shutil.rmtree(path, ignore_errors=ignore_errors, onexc=_retry_writable)
+
+
+# --- Installing without git ------------------------------------------------
+#
+# Android's embedded Python has no git to run. For an https source with a
+# pinned ref, the forge's own archive of that ref is the same tree git would
+# check out: Gitea, Forgejo, GitHub and GitLab all build it with `git
+# archive`, which writes the commit it was made from into the tarball's pax
+# header, so the commit is still recorded and pinning still means what it
+# says. Anything else -- no ref, an ssh source -- still needs git.
+
+#: The largest plugin archive accepted, compressed.
+MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
+
+_SHA_RE = re.compile(r"\A[0-9a-f]{40}(?:[0-9a-f]{24})?\Z")
+
+
+def git_available() -> bool:
+    """Whether a `git` executable can be run here."""
+    if os.environ.get("ROM_HUB_NO_GIT") == "1":
+        return False
+    return shutil.which("git") is not None
+
+
+def archive_url(source: str, ref: str) -> str:
+    """The URL of the forge's tar.gz archive of `ref` in `source`."""
+    from urllib.parse import quote, urlsplit
+
+    base = source.rstrip("/")
+    if base.endswith(".git"):
+        base = base[: -len(".git")]
+    parts = urlsplit(base)
+    quoted = quote(ref, safe="")
+    if parts.hostname and "gitlab" in parts.hostname:
+        name = parts.path.rstrip("/").rsplit("/", 1)[-1]
+        return f"{base}/-/archive/{quoted}/{name}-{quoted}.tar.gz"
+    return f"{base}/archive/{quoted}.tar.gz"
+
+
+def _download_archive(url: str, dest: Path) -> None:
+    import httpx
+
+    with httpx.stream("GET", url, follow_redirects=True, timeout=60.0) as reply:
+        if reply.url.scheme != "https":
+            raise RegistryError(f"{url} redirected away from https to {reply.url}")
+        if reply.status_code != 200:
+            raise RegistryError(f"download of {url} failed: HTTP {reply.status_code}")
+        size = 0
+        with open(dest, "wb") as out:
+            for chunk in reply.iter_bytes():
+                size += len(chunk)
+                if size > MAX_ARCHIVE_BYTES:
+                    raise RegistryError(
+                        f"{url} is larger than {MAX_ARCHIVE_BYTES // (1024 * 1024)} MB"
+                    )
+                out.write(chunk)
+
+
+def _unpack_archive(archive: Path, staging: Path) -> str | None:
+    """Unpack a forge archive's single top folder into `staging`.
+
+    Returns the commit recorded in the archive's pax header, if any. The
+    `data` filter refuses absolute paths, `..`, devices and links that leave
+    the tree, so a hostile archive cannot write outside the staging folder.
+    """
+    unpack = staging.with_name(staging.name + ".unpack")
+    unpack.mkdir()
+    try:
+        with tarfile.open(archive, "r:gz") as tar:
+            commit = (tar.pax_headers or {}).get("comment", "").strip().lower()
+            tar.extractall(unpack, filter="data")
+        tops = [entry for entry in unpack.iterdir()]
+        if len(tops) != 1 or not tops[0].is_dir():
+            raise RegistryError(
+                "the archive does not hold a single top-level folder as a "
+                "forge archive does"
+            )
+        os.replace(tops[0], staging)
+    finally:
+        _rmtree(unpack, ignore_errors=True)
+    return commit if _SHA_RE.match(commit) else None
 
 
 def _defaults(manifest) -> dict:
@@ -193,6 +275,23 @@ class Registry:
             json.dumps(state, indent=2, sort_keys=True), encoding="utf-8"
         )
 
+    def _fetch_archive(self, source: str, ref: str | None, staging: Path) -> str | None:
+        """Populate `staging` from the forge's archive of `ref`; no git needed."""
+        if ref is None or not _HTTPS_SOURCE_RE.match(source):
+            raise RegistryError(
+                f"cannot install {source!r} here: git is not installed, and "
+                "without it only an https source with a pinned ref (a tag, "
+                "branch or commit) can be installed"
+            )
+        archive = staging.with_name(staging.name + ".tar.gz")
+        _download_archive(archive_url(source, ref), archive)
+        try:
+            return _unpack_archive(archive, staging)
+        except (OSError, EOFError, ValueError, tarfile.TarError) as exc:
+            raise RegistryError(f"cannot unpack the archive of {source!r} at {ref!r}: {exc}") from exc
+        finally:
+            archive.unlink(missing_ok=True)
+
     def _fetch(self, source: str, ref: str | None, staging: Path) -> None:
         """Populate `staging` with the tree at `ref` (or the default branch)."""
         if ref is None:
@@ -249,15 +348,18 @@ class Registry:
 
         with tempfile.TemporaryDirectory() as tmp:
             staging = Path(tmp) / "clone"
-            self._fetch(source, ref, staging)
+            if git_available():
+                self._fetch(source, ref, staging)
 
-            resolved = _git(["rev-parse", "HEAD"], cwd=staging)
-            if resolved.returncode != 0:
-                raise RegistryError(
-                    f"cannot resolve the installed commit of {source!r}: "
-                    f"{resolved.stderr.strip()}"
-                )
-            commit = resolved.stdout.strip()
+                resolved = _git(["rev-parse", "HEAD"], cwd=staging)
+                if resolved.returncode != 0:
+                    raise RegistryError(
+                        f"cannot resolve the installed commit of {source!r}: "
+                        f"{resolved.stderr.strip()}"
+                    )
+                commit = resolved.stdout.strip()
+            else:
+                commit = self._fetch_archive(source, ref, staging)
 
             try:
                 manifest = load_manifest(staging / "manifest.toml")

@@ -86,6 +86,7 @@ from rom_hub.types import (
     validate_headers,
 )
 
+from . import inprocess
 from .fetcher import Fetcher, HttpxFetcher
 
 # Enough stderr to diagnose a crash, bounded so a chatty plugin cannot make
@@ -221,7 +222,7 @@ class PluginProcess:
         self.data_assets = dict(data_assets or {})
         self.sandboxed = False
         self.sandbox_reason = "not started"
-        self._proc: subprocess.Popen | None = None
+        self._proc: subprocess.Popen | inprocess.InProcessRunner | None = None
         self._counter = 0
         self._timed_out = False
         self._on_progress = None
@@ -273,17 +274,23 @@ class PluginProcess:
         return kind(self._scrub(message))
 
     def start(self) -> None:
-        self._proc = subprocess.Popen(
-            [sys.executable, "-m", "rom_hub_sdk.runner"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="utf-8",
-            bufsize=1,
-            cwd=str(self.plugin_dir),
-            env=plugin_environment(),
-        )
+        if inprocess.required():
+            # Android: no second interpreter can be started. Same protocol,
+            # same checks on every reply, on a thread instead of a process;
+            # it reports itself unconfined, so the policy below still decides.
+            self._proc = inprocess.InProcessRunner(self.plugin_dir)
+        else:
+            self._proc = subprocess.Popen(
+                [sys.executable, "-m", "rom_hub_sdk.runner"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+                bufsize=1,
+                cwd=str(self.plugin_dir),
+                env=plugin_environment(),
+            )
         # stderr must be drained for as long as the process lives. The host
         # blocks reading stdout, so if nobody reads stderr the plugin's first
         # ~64 KB of ordinary logging fills that pipe, its write blocks, it
