@@ -55,7 +55,7 @@ rom-hub search "Super Mario"          # every enabled plugin, merged and grouped
 | **Linux** (and Docker on any host) | Yes | Own subprocess, seccomp filter installed before plugin code loads, no sockets of its own; the broker checks every request against the plugin's declared hosts |
 | **Windows** | Yes | Own subprocess; the broker still enforces the host allowlist, but there is no OS-level confinement. ROMarr's Windows app turns this mode on for you |
 | **macOS** | Yes | Same as Windows |
-| **Android** (ROMarr app) | Browse the catalogue | No plugin runtime yet: Android cannot start the confined subprocess a plugin runs in. Connect the app to a ROMarr server to use plugins |
+| **Android** (ROMarr app) | Yes | Android cannot start a second Python, so each plugin runs on a thread inside the app with its own modules swapped in per call. There is no confinement; the broker still checks every request against the plugin's declared hosts, and releases install from the forge's archive of the pinned tag because there is no git |
 
 Details are in [SECURITY.md](SECURITY.md) and [docs/TECHNICAL.md](docs/TECHNICAL.md#security-model).
 

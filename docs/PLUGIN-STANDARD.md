@@ -85,7 +85,7 @@ Plugins run on Linux, Windows and macOS hosts, and the same code has to work on 
 
 It notes, but does not fail, `urllib.request`, `http.client`, `requests`, `httpx` and `aiohttp`: the broker blocks them inside ROM Hub, so they are fine only as a fallback for running the module outside it. Every network call a plugin makes should go through `ctx.http`.
 
-Android is different: ROMarr's Android app reads the catalogue but has no plugin runtime, because it cannot start the confined subprocess a plugin runs in. A plugin that passes the lint is ready for the day it gets one, and works today from any ROMarr server the Android app connects to.
+Android is different: its embedded Python cannot start a second interpreter, so ROM Hub runs each plugin on a thread inside the app and swaps that plugin's own modules in for each call. Calls into plugins there run one at a time, app-wide, and a plugin that hangs holds up the others until the app restarts, so every network call needs a timeout and no loop may wait forever. There is no confinement, so the host refuses an in-process plugin unless unconfined plugins are allowed, as on Windows and macOS. `python scripts/check_catalog_plugins.py --android` checks the whole catalogue this way on Linux, and `ROM_HUB_IN_PROCESS=1` runs one plugin's host the same way.
 
 ## Tests
 

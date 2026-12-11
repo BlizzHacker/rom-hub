@@ -19,8 +19,8 @@ It also holds the checks that keep a plugin's repository in that shape
 (``lint``), so a plugin author can run ``rom-hub plugin lint .`` and get the
 same answer a reviewer would.
 
-Standard library only: ROMarr imports this from a plain install, and the
-Android build has no plugin runtime at all.
+Standard library only: ROMarr imports this from a plain install, including
+its Android build, where plugins run inside the app.
 """
 
 from __future__ import annotations
@@ -354,8 +354,8 @@ def portability(path: str | Path) -> list[tuple[bool, str]]:
 
     Reads the plugin's own modules, not its tests or tools: an import that
     cannot work in ROM Hub's sandbox, or on one of the operating systems it
-    runs on (Linux, Windows, macOS; ROMarr's Android build reads the
-    catalogue but runs no plugins), is a problem. A direct network client is
+    runs on (Linux, Windows, macOS, and Android, where plugins run inside
+    the app), is a problem. A direct network client is
     a note, because a plugin may keep one for use as a plain library.
     """
     root = Path(path)
