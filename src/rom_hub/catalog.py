@@ -458,7 +458,7 @@ def playability_fit(entry: CatalogEntry) -> PlayabilityFit:
     """Split one plugin's declared platforms three ways."""
     from rom_hub.playability import CATALOGUE_ONLY, NEEDS_NETPLAY, verdict_for
 
-    verdicts = {p: verdict_for(p) for p in entry.platforms}
+    verdicts = {p: verdict_for(p) for p in entry.platforms if p != "*"}
     return PlayabilityFit(
         playable=tuple(p for p, v in verdicts.items() if v.plays),
         netplay_only=tuple(p for p, v in verdicts.items() if v.verdict == NEEDS_NETPLAY),

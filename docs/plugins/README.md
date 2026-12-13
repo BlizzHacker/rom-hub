@@ -49,12 +49,9 @@ Browse all **60** modular plugins for **ROM Hub** & **ROMarr** — hosted indepe
 | --- | --- | --- | --- |
 | [Arcade Punks (retro builds over Usenet)](arcade-punks.md) | `arcade-punks` | `search`, `stream` | arcade-punks plugin hosted on git.moveweight.com. |
 | [C-BIOS (MSX)](c-bios.md) | `c-bios` | `firmware` | C-BIOS (MSX) community plugin hosted on git.romarr.app. |
-| [Cdromance](cdromance.md) | `cdromance` | `search` | cdromance plugin hosted on git.moveweight.com. |
-| [Coolrom](coolrom.md) | `coolrom` | `search` | coolrom plugin hosted on git.moveweight.com. |
 | [Download Clients](downloaders.md) | `downloaders` | `cores` | External download client adapters (qBittorrent, Transmission, Deluge, NZBGet, SABnzbd, aria2, JDownloader) separated from ROMarr into a standalone ROM Hub plugin. |
 | [EmuParadise](emuparadise.md) | `emuparadise` | `search` | emuparadise plugin hosted on git.moveweight.com. |
 | [EmuTOS (Atari ST)](emutos.md) | `emutos` | `firmware` | EmuTOS (Atari ST) community plugin hosted on git.romarr.app. |
-| [Gamulator](gamulator.md) | `gamulator` | `search` | gamulator plugin hosted on git.moveweight.com. |
 | [GazelleGames.net (GGn)](ggn.md) | `ggn` | `search`, `torrent` | ggn plugin hosted on git.moveweight.com. |
 | [File Hosters & Debrid](hosters.md) | `hosters` | `cores` | File-host and debrid downloader routes (Real-Debrid, AllDebrid, Rapidgator, 1fichier, Pixeldrain, MultiUp) separated from ROMarr into a standalone ROM Hub plugin. |
 | [Indexers (Prowlarr & Hydra)](indexers.md) | `indexers` | `cores` | Prowlarr Torznab/Newznab and Hydra Launcher source indexers separated from ROMarr into a standalone ROM Hub plugin. |
