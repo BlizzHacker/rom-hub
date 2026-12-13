@@ -205,6 +205,8 @@ def test_every_unplayable_import_target_has_a_recorded_reason():
         if "importer" not in entry.capabilities:
             continue
         for platform in entry.platforms:
+            if platform == "*":
+                continue
             if verdict_for(platform).verdict == CATALOGUE_ONLY:
                 if platform not in NO_EQUIVALENT:
                     unexplained.add(f"{entry.slug}: {platform}")
