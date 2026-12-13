@@ -545,8 +545,34 @@ def test_a_plugin_with_no_platform_table_renders_as_not_applicable():
     from rom_hub.catalog import playability_cell, playability_fit
 
     (entry,) = [e for e in load_catalog(CATALOG_PATH) if e.slug == "libretro-cores"]
-    assert entry.platforms == []
+    assert entry.platforms == ["*"]
     assert playability_cell(playability_fit(entry)) == "—"
+
+
+def test_every_catalog_entry_declares_platforms():
+    root = Path(__file__).resolve().parents[1]
+    for rel in ("catalog/plugins.json", "src/rom_hub/catalog/plugins.json", "catalog/unofficial.json"):
+        entries = load_catalog(root / rel)
+        missing = [e.slug for e in entries if not e.platforms]
+        assert missing == [], f"{rel} has entries missing platforms: {missing}"
+
+
+def test_plugin_docs_match_catalog_entries():
+    root = Path(__file__).resolve().parents[1]
+    catalog_slugs = {
+        e.slug
+        for rel in ("catalog/plugins.json", "catalog/unofficial.json")
+        for e in load_catalog(root / rel)
+    }
+    doc_slugs = {
+        p.stem
+        for p in (root / "docs" / "plugins").glob("*.md")
+        if p.name != "README.md"
+    }
+    assert catalog_slugs == doc_slugs, (
+        f"Missing docs: {sorted(catalog_slugs - doc_slugs)}; "
+        f"stale docs: {sorted(doc_slugs - catalog_slugs)}"
+    )
 
 
 def test_platforms_must_be_a_sorted_list_of_slugs():
