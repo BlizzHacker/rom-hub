@@ -113,4 +113,4 @@ jobs:
             flags+=(--prerelease --latest=false)
           fi
           # Single create; a pre-existing release or upload failure must fail.
-          gh release create "$GITHUB_REF_NAME" dist/* "${flags[@]}"
+          gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" dist/* "${flags[@]}"
