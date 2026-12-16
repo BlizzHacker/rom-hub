@@ -37,3 +37,14 @@ def test_no_unreviewed_fields_or_versions(key, value):
 def test_invalid_encoding_size_shape_and_duplicate_fields(payload):
     with pytest.raises(CompanionError):
         parse_host_companion(payload)
+
+
+def test_packaged_first_party_companion_is_reproducible_and_separate():
+    import hashlib
+    from importlib.resources import files
+    from rom_hub.export_host_companion import NAME, artifact_bytes
+
+    blob = artifact_bytes()
+    assert blob == b'{"adapter":"romm-on-demand","minimum_client_contract":1,"schema_version":1}\n'
+    assert hashlib.sha256(blob).digest() == hashlib.sha256(artifact_bytes()).digest()
+    assert NAME not in files("rom_hub").joinpath("catalog", "plugins.json").read_text(encoding="utf-8")
