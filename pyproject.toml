@@ -30,7 +30,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-rom_hub = ["catalog/*.json"]
+rom_hub = ["catalog/*.json", "host_companions/*.host-companion.json"]
 
 [tool.pytest.ini_options]
 # Resolve the package from THIS tree. Worktrees share site-packages, so a

@@ -10,3 +10,4 @@
 #
 # `-text` means "never convert", in either direction, on any platform.
 docs/patches/*.patch -text
+src/rom_hub/host_companions/*.host-companion.json text eol=lf
