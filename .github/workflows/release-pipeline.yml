@@ -10,14 +10,17 @@ permissions:
   contents: read
 
 jobs:
-  build-and-release:
-    name: Build dist, checksums, and attestations
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
       id-token: write
       attestations: write
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      SOURCE_DATE_EPOCH: "1780000000"
+      PYTHONHASHSEED: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,27 +28,44 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.13.5"
 
-      - name: Build sdist and wheel
+      - name: Install pinned build backend only
+        shell: bash
         run: |
-          python -m pip install --upgrade pip build
-          python -m build
-          (cd dist && sha256sum * > SHA256SUMS.txt)
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m venv "$RUNNER_TEMP/rom-hub-build"
+          "$RUNNER_TEMP/rom-hub-build/bin/python" -m pip install \
+            --require-hashes --only-binary :all: --no-deps --index-url https://pypi.org/simple \
+            -r locks/release-preflight.txt
 
-      - name: Attest build provenance
+      - name: Build and verify wheel, sdist, and checksums
+        shell: bash
+        run: |
+          export PIP_NO_INDEX=1
+          "$RUNNER_TEMP/rom-hub-build/bin/python" -c \
+            'from setuptools import build_meta; build_meta.build_sdist("sdist"); build_meta.build_wheel("wheel")'
+          mkdir dist
+          mv sdist/*.tar.gz wheel/*.whl dist/
+          python scripts/check_wheel_catalog.py dist/*.whl
+          python scripts/check_host_companion_dist.py dist/*.whl dist/*.tar.gz
+          (cd dist && sha256sum -- *.whl *.tar.gz > SHA256SUMS.txt)
+
+      - name: Attest preflight provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: "dist/*"
 
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish new GitHub Release
+        if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          # vX.Y.Z-alpha.N / -beta.N / -rc.N ship as GitHub pre-releases, the
-          # way RomM and ROMarr publish them, so "latest" stays the stable one.
-          flags=(--generate-notes)
-          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
-          gh release create "$TAG" dist/* "${flags[@]}" || gh release upload "$TAG" dist/* --clobber
+          channel="$(python scripts/check_release_tag.py "$GITHUB_REF_NAME" dist/*.whl)"
+          flags=(--verify-tag --generate-notes)
+          if [[ "$channel" == prerelease ]]; then
+            flags+=(--prerelease --latest=false)
+          fi
+          # Single create; a pre-existing release or upload failure must fail.
+          gh release create "$GITHUB_REF_NAME" dist/* "${flags[@]}"
