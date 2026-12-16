@@ -1,0 +1,75 @@
+name: ROM Hub branch package preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact reviewed branch commit (40 lower-case hexadecimal characters)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: startsWith(github.ref, 'refs/heads/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      EXPECTED_SOURCE: ${{ inputs.source_sha }}
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      SOURCE_DATE_EPOCH: "1780000000"
+      PYTHONHASHSEED: "0"
+    steps:
+      - name: Ref must resolve to the reviewed commit
+        shell: bash
+        run: |
+          [[ "$EXPECTED_SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SOURCE" = "$GITHUB_SHA"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.5"
+
+      - name: Install pinned build backend only
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          python -m venv "$RUNNER_TEMP/rom-hub-build"
+          "$RUNNER_TEMP/rom-hub-build/bin/python" -m pip install \
+            --require-hashes --only-binary :all: --no-deps --index-url https://pypi.org/simple \
+            -r locks/release-preflight.txt
+
+      - name: Build and verify wheel, sdist, and checksums
+        shell: bash
+        run: |
+          export PIP_NO_INDEX=1
+          "$RUNNER_TEMP/rom-hub-build/bin/python" -c \
+            'from setuptools import build_meta; build_meta.build_sdist("sdist"); build_meta.build_wheel("wheel")'
+          mkdir dist
+          mv sdist/*.tar.gz wheel/*.whl dist/
+          python scripts/check_wheel_catalog.py dist/*.whl
+          python scripts/check_host_companion_dist.py dist/*.whl dist/*.tar.gz
+          (cd dist && sha256sum -- *.whl *.tar.gz > SHA256SUMS.txt)
+
+      - name: Attest preflight provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+
+      - name: Retain preflight artifacts for independent verification
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rom-hub-preflight-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
