@@ -1,6 +1,6 @@
 [project]
 name = "rom-hub"
-version = "0.1.0"
+version = "0.1.0rc1"
 description = "Plugin host for RomM (RPP v1)"
 requires-python = ">=3.12"
 dependencies = [
