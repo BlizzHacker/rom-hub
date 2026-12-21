@@ -261,9 +261,9 @@ Connects ROMarr's batch decompression to a Compressatorium container (by pacnpal
 
 > **API key required** (kept out of the Hub's plain config as a `secret`; `rom-hub plugin secret list` says what that protects on your host)
 
-Searches CurseForge mods and addons (World of Warcraft, Minecraft, Stardew Valley, BG3, Terraria) with a CurseForge Core API key, downloading mod archives from ForgeCDN. Without a key it tries curseforge.com's pages, which refuse automated requests (HTTP 403).
+Searches CurseForge mods and addons (World of Warcraft, Minecraft, Stardew Valley, BG3, Terraria) with a free CurseForge Core API key, or through the host's FlareSolverr without one, downloading mod archives from ForgeCDN.
 
-**Source terms.** CurseForge mod packages. Uses official api.curseforge.com/v1 with optional free Core API key (or host FlareSolverr web search fallback) and ForgeCDN fallback URLs.
+**Source terms.** CurseForge mod packages. Uses the official api.curseforge.com/v1 with a free Core API key; without one it can only search through the host's FlareSolverr, because curseforge.com refuses automated requests (HTTP 403). Downloads come from ForgeCDN.
 
 **Comments.** Supports game prefixes like wow:dbm or mc:sodium and downloads all mod files cleanly.
 

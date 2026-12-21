@@ -183,8 +183,8 @@
       "search_only": false,
       "key_required": true,
       "in_tree": false,
-      "description": "Searches CurseForge mods and addons (World of Warcraft, Minecraft, Stardew Valley, BG3, Terraria) with a CurseForge Core API key, downloading mod archives from ForgeCDN. Without a key it tries curseforge.com's pages, which refuse automated requests (HTTP 403).",
-      "terms": "CurseForge mod packages. Uses official api.curseforge.com/v1 with optional free Core API key (or host FlareSolverr web search fallback) and ForgeCDN fallback URLs.",
+      "description": "Searches CurseForge mods and addons (World of Warcraft, Minecraft, Stardew Valley, BG3, Terraria) with a free CurseForge Core API key, or through the host's FlareSolverr without one, downloading mod archives from ForgeCDN.",
+      "terms": "CurseForge mod packages. Uses the official api.curseforge.com/v1 with a free Core API key; without one it can only search through the host's FlareSolverr, because curseforge.com refuses automated requests (HTTP 403). Downloads come from ForgeCDN.",
       "comments": "Supports game prefixes like wow:dbm or mc:sodium and downloads all mod files cleanly.",
       "platforms": [
         "*"
