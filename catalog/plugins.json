@@ -1,6 +1,6 @@
 {
   "catalog_version": "1",
-  "updated": "2026-12-08",
+  "updated": "2026-12-21",
   "plugins": [
     {
       "slug": "aminet",
@@ -165,7 +165,7 @@
       "download": "https://git.romarr.app/romarr/rom-hub-curseforge/archive/v0.1.0.tar.gz",
       "version": "0.1.0",
       "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "search",
@@ -181,10 +181,10 @@
       ],
       "status": "ok",
       "search_only": false,
-      "key_required": false,
+      "key_required": true,
       "in_tree": false,
-      "description": "Searches CurseForge mods and addons (World of Warcraft, Minecraft, Stardew Valley, BG3, Terraria) via Core API or FlareSolverr web fallback, downloading mod archives from ForgeCDN.",
-      "terms": "CurseForge mod packages. Uses official api.curseforge.com/v1 with optional free Core API key (or host FlareSolverr web search fallback) and ForgeCDN fallback URLs.",
+      "description": "Searches CurseForge mods and addons (World of Warcraft, Minecraft, Stardew Valley, BG3, Terraria) with a free CurseForge Core API key, or through the host's FlareSolverr without one, downloading mod archives from ForgeCDN.",
+      "terms": "CurseForge mod packages. Uses the official api.curseforge.com/v1 with a free Core API key; without one it can only search through the host's FlareSolverr, because curseforge.com refuses automated requests (HTTP 403). Downloads come from ForgeCDN.",
       "comments": "Supports game prefixes like wow:dbm or mc:sodium and downloads all mod files cleanly.",
       "platforms": [
         "*"
@@ -196,10 +196,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-demozoo",
       "install": "https://git.romarr.app/romarr/rom-hub-demozoo",
-      "download": "https://git.romarr.app/romarr/rom-hub-demozoo/archive/v0.2.1.tar.gz",
-      "version": "0.2.1",
-      "ref": "v0.2.1",
-      "updated": "2026-12-06",
+      "download": "https://git.romarr.app/romarr/rom-hub-demozoo/archive/v0.3.0.tar.gz",
+      "version": "0.3.0",
+      "ref": "v0.3.0",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "importer",
@@ -305,10 +305,10 @@
       "author": "derkommutator / BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-exo2romm",
       "install": "https://git.romarr.app/romarr/rom-hub-exo2romm",
-      "download": "https://git.romarr.app/romarr/rom-hub-exo2romm/archive/v0.1.0.tar.gz",
-      "version": "0.1.0",
-      "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "download": "https://git.romarr.app/romarr/rom-hub-exo2romm/archive/v0.2.0.tar.gz",
+      "version": "0.2.0",
+      "ref": "v0.2.0",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "cores"
@@ -335,10 +335,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-game-manuals",
       "install": "https://git.romarr.app/romarr/rom-hub-game-manuals",
-      "download": "https://git.romarr.app/romarr/rom-hub-game-manuals/archive/v0.1.0.tar.gz",
-      "version": "0.1.0",
-      "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "download": "https://git.romarr.app/romarr/rom-hub-game-manuals/archive/v0.2.0.tar.gz",
+      "version": "0.2.0",
+      "ref": "v0.2.0",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "search",
@@ -1234,7 +1234,7 @@
       "download": "https://git.romarr.app/romarr/rom-hub-nexusmods/archive/v0.1.0.tar.gz",
       "version": "0.1.0",
       "ref": "v0.1.0",
-      "updated": "2026-12-06",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "search",
@@ -1251,7 +1251,7 @@
       "search_only": false,
       "key_required": false,
       "in_tree": false,
-      "description": "Searches Nexus Mods anonymously across all games (Diablo II: Resurrected, BG3, Skyrim, etc.) via GraphQL v2, with v1 API file downloads for Premium keys or browser stream fallback.",
+      "description": "Searches Nexus Mods anonymously via GraphQL v2, one game per search: prefix the query with the game's Nexus domain (skyrimspecialedition:SkyUI) or set game_domain (default Diablo II: Resurrected). Downloads use v1 API files for Premium keys or a browser stream fallback.",
       "terms": "Nexus Mods community mods. Public GraphQL v2 search requires zero key; Premium API key enables direct CDN downloads, while free accounts use browser stream links.",
       "comments": "Supports domain prefixes like skyrimspecialedition:skyui and exposes both importer and browser stream target.",
       "platforms": [
@@ -1374,10 +1374,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-retroachievements",
       "install": "https://git.romarr.app/romarr/rom-hub-retroachievements",
-      "download": "https://git.romarr.app/romarr/rom-hub-retroachievements/archive/v0.3.1.tar.gz",
-      "version": "0.3.1",
-      "ref": "v0.3.1",
-      "updated": "2026-12-06",
+      "download": "https://git.romarr.app/romarr/rom-hub-retroachievements/archive/v0.4.0.tar.gz",
+      "version": "0.4.0",
+      "ref": "v0.4.0",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "metadata"
@@ -1467,10 +1467,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig",
       "install": "https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig",
-      "download": "https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig/archive/v0.2.1.tar.gz",
-      "version": "0.2.1",
-      "ref": "v0.2.1",
-      "updated": "2026-12-06",
+      "download": "https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig/archive/v0.3.0.tar.gz",
+      "version": "0.3.0",
+      "ref": "v0.3.0",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "assets"
@@ -1687,10 +1687,10 @@
       "author": "BlizzHacker",
       "repository": "https://git.romarr.app/romarr/rom-hub-game-communities",
       "install": "https://git.romarr.app/romarr/rom-hub-game-communities",
-      "download": "https://git.romarr.app/romarr/rom-hub-game-communities/archive/v1.0.0.tar.gz",
-      "version": "1.0.0",
-      "ref": "v1.0.0",
-      "updated": "2026-12-07",
+      "download": "https://git.romarr.app/romarr/rom-hub-game-communities/archive/v1.1.0.tar.gz",
+      "version": "1.1.0",
+      "ref": "v1.1.0",
+      "updated": "2026-12-21",
       "rpp_version": "1",
       "capabilities": [
         "metadata"
