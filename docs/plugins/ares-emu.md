@@ -1,0 +1,32 @@
+# ares Multi-System Emulator (`ares-emu`)
+
+> **Official (git.romarr.app)** · Capabilities: `search`, `stream`
+
+Tracks official ares high-accuracy multi-console emulator releases via GitHub Atom feed.
+
+## Install
+
+### Inside ROMarr
+1. Open **Hub -> Plugins** in ROMarr.
+2. Search for **`ares-emu`** and click **Install**.
+
+### Via ROM Hub CLI
+```bash
+rom-hub plugin install ares-emu
+```
+
+## Delivery & Safety
+- Supports safe delivery via **ROM Hub Import** (when enabled), **JDownloader 2**, and **Browser** handoff.
+- Unexpected executable payloads (`.exe`, `.msi`, scripts, or disguised double extensions) are blocked automatically by the plugin safety filter and ROMarr's Payload Guard.
+
+## Verification Proof
+- Live-verified query `v` returned **5** hit(s), e.g. `ares v148` -> `https://github.com/ares-emulator/ares/releases/tag/v148`.
+
+## Metadata
+- **Slug:** `ares-emu`
+- **Catalog Tier:** Official (git.romarr.app)
+- **Repository:** https://git.romarr.app/romarr/rom-hub-ares-emu
+- **Capabilities:** `search`, `stream`
+
+---
+[<- Back to All ROM Hub Plugins](README.md) · [ROMarr](https://github.com/BlizzHacker/romarr) · [ROM Hub](https://github.com/BlizzHacker/rom-hub)

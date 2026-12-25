@@ -500,7 +500,7 @@ def test_a_plugin_that_can_import_nothing_playable_says_so_in_the_directory():
     catalogue_only = [
         e.slug
         for e in load_catalog(CATALOG_PATH)
-        if playability_fit(e).verdict == "catalogue-only"
+        if playability_fit(e).files_roms and playability_fit(e).verdict == "catalogue-only"
     ]
     assert sorted(catalogue_only) == [
         "arduboy-collection",

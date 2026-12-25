@@ -159,6 +159,238 @@
       ]
     },
     {
+      "slug": "ares-emu",
+      "name": "ares Multi-System Emulator",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-ares-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-ares-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-ares-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official ares high-accuracy multi-console emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-ares-emu.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "asma-atari",
+      "name": "ASMA Atari SAP Archive",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-asma-atari",
+      "install": "https://git.romarr.app/romarr/rom-hub-asma-atari",
+      "download": "https://git.romarr.app/romarr/rom-hub-asma-atari/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "asma.atari.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Indexes releases and links from the Atari SAP Music Archive (ASMA) for Atari 8-bit chiptunes.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-asma-atari.",
+      "platforms": [
+        "atari800"
+      ]
+    },
+    {
+      "slug": "azahar-emu",
+      "name": "Azahar 3DS Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-azahar-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-azahar-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-azahar-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Azahar Nintendo 3DS emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-azahar-emu.",
+      "platforms": [
+        "3ds"
+      ]
+    },
+    {
+      "slug": "batocera-os",
+      "name": "Batocera.linux OS Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-batocera-os",
+      "install": "https://git.romarr.app/romarr/rom-hub-batocera-os",
+      "download": "https://git.romarr.app/romarr/rom-hub-batocera-os/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Batocera.linux retro gaming operating system releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-batocera-os.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "bsnes-emu",
+      "name": "bsnes SNES Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-bsnes-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-bsnes-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-bsnes-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official bsnes cycle-accurate Super Nintendo emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-bsnes-emu.",
+      "platforms": [
+        "snes"
+      ]
+    },
+    {
+      "slug": "cemu-compat",
+      "name": "Cemu Compatibility Wiki",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-cemu-compat",
+      "install": "https://git.romarr.app/romarr/rom-hub-cemu-compat",
+      "download": "https://git.romarr.app/romarr/rom-hub-cemu-compat/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "wiki.cemu.info"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the official Cemu Wii U Compatibility Wiki OpenSearch API for per-game playability notes.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-cemu-compat.",
+      "platforms": [
+        "wiiu"
+      ]
+    },
+    {
+      "slug": "cemu-emu",
+      "name": "Cemu Wii U Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-cemu-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-cemu-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-cemu-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Cemu Nintendo Wii U emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-cemu-emu.",
+      "platforms": [
+        "wiiu"
+      ]
+    },
+    {
+      "slug": "cheapshark",
+      "name": "CheapShark Deal Tracker",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-cheapshark",
+      "install": "https://git.romarr.app/romarr/rom-hub-cheapshark",
+      "download": "https://git.romarr.app/romarr/rom-hub-cheapshark/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "www.cheapshark.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches CheapShark's public API to compare PC digital store pricing and historical lows.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-cheapshark.",
+      "platforms": [
+        "win"
+      ]
+    },
+    {
       "slug": "compressatorium",
       "name": "Compressatorium (batch decompression)",
       "author": "BlizzHacker (Compressatorium by pacnpal)",
@@ -185,6 +417,35 @@
       "comments": "Credits pacnpal/Compressatorium. The plugin never connects to Compressatorium: ROM Hub plugins may only reach the HTTPS hosts in their manifest, so ROMarr reads the plugin's `url` and secret `api_key` and does the work host-side (CHD media-aware extract modes, tool gating via /api/tools, DAT verification, local extraction of RAR sets and multi-file archives). `cores` lists the latest upstream release and fetches that tag's docker-compose.yml from raw.githubusercontent.com.",
       "platforms": [
         "*"
+      ]
+    },
+    {
+      "slug": "csdb-c64",
+      "name": "CSDb C64 Scene Database",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-csdb-c64",
+      "install": "https://git.romarr.app/romarr/rom-hub-csdb-c64",
+      "download": "https://git.romarr.app/romarr/rom-hub-csdb-c64/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "csdb.dk"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries the Commodore 64 Scene Database (CSDb) XML webservice for C64 demos, homebrew releases, and scene tools.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-csdb-c64.",
+      "platforms": [
+        "c64"
       ]
     },
     {
@@ -330,6 +591,96 @@
       ]
     },
     {
+      "slug": "dolphin-compat",
+      "name": "Dolphin Compatibility Wiki",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-dolphin-compat",
+      "install": "https://git.romarr.app/romarr/rom-hub-dolphin-compat",
+      "download": "https://git.romarr.app/romarr/rom-hub-dolphin-compat/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "wiki.dolphin-emu.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the official Dolphin Wiki OpenSearch API for GameCube and Wii compatibility and settings notes.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-dolphin-compat.",
+      "platforms": [
+        "gc",
+        "wii"
+      ]
+    },
+    {
+      "slug": "dolphin-emu",
+      "name": "Dolphin Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-dolphin-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-dolphin-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-dolphin-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Dolphin GameCube and Wii emulator releases via GitHub's rate-limit-free Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-dolphin-emu.",
+      "platforms": [
+        "gc",
+        "wii"
+      ]
+    },
+    {
+      "slug": "doom-idgames",
+      "name": "Doomworld idgames Archive",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-doom-idgames",
+      "install": "https://git.romarr.app/romarr/rom-hub-doom-idgames",
+      "download": "https://git.romarr.app/romarr/rom-hub-doom-idgames/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.doomworld.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Doomworld /idgames Archive JSON API for Doom, Heretic, and Hexen WADs and community levels.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-doom-idgames.",
+      "platforms": [
+        "dos",
+        "win"
+      ]
+    },
+    {
       "slug": "dosgames",
       "name": "DOSGames.com (Freeware & Shareware)",
       "author": "BlizzHacker",
@@ -357,6 +708,35 @@
       "comments": "Zero API key required. Resolves direct dosgames.com/files/*.zip downloads for ROM Hub import, JDownloader 2, or browser play.",
       "platforms": [
         "dos"
+      ]
+    },
+    {
+      "slug": "duckstation-emu",
+      "name": "DuckStation PS1 Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-duckstation-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-duckstation-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-duckstation-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official DuckStation PlayStation 1 emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-duckstation-emu.",
+      "platforms": [
+        "psx"
       ]
     },
     {
@@ -417,6 +797,182 @@
       "comments": "Credits derkommutator (`https://github.com/derkommutator/eXo2romm`) — inspired to assist with more users having standalone eXoDOS zips in RomM and ROMarr. Pairs the RPP v1 `cores` capability (`exo2romm.cores:Cores`, fetching `derkommutator/eXo2romm`'s `eXo2romm.sh` reference script over GitHub) with `exo2romm.repackager`, a pure-Python cross-platform implementation that runs cleanly on Alpine Linux, Debian, macOS, and Windows without requiring `bash`, `awk`, or `zip`/`unzip`. Rewrites `mount`/`imgmount`/`boot` lines (with optional `@`) on a copy of `$DOS_DIR/<top>/dosbox.conf` using non-regex literal matching, preserves CRLF line endings and `#`/`rem` comments, skips existing outputs safely, avoids duplicate zip entries when grafting `<top>/dosbox.conf`, and guards against zip-slip path traversal.",
       "platforms": [
         "dos"
+      ]
+    },
+    {
+      "slug": "factorio-mods",
+      "name": "Factorio Mod Portal",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-factorio-mods",
+      "install": "https://git.romarr.app/romarr/rom-hub-factorio-mods",
+      "download": "https://git.romarr.app/romarr/rom-hub-factorio-mods/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "mods.factorio.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the official Factorio Mod Portal JSON API for community mods, scenarios, and overhaul packs.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-factorio-mods.",
+      "platforms": [
+        "linux",
+        "win"
+      ]
+    },
+    {
+      "slug": "fdroid-games",
+      "name": "F-Droid Open-Source Games",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-fdroid-games",
+      "install": "https://git.romarr.app/romarr/rom-hub-fdroid-games",
+      "download": "https://git.romarr.app/romarr/rom-hub-fdroid-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "search.f-droid.org",
+        "f-droid.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches F-Droid's public search API for free and open-source Android and handheld games.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-fdroid-games.",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "slug": "flathub-games",
+      "name": "Flathub Games",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-flathub-games",
+      "install": "https://git.romarr.app/romarr/rom-hub-flathub-games",
+      "download": "https://git.romarr.app/romarr/rom-hub-flathub-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "flathub.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Flathub's public Game collection API for free Linux, Steam Deck, and retro-engine Flatpak titles.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-flathub-games.",
+      "platforms": [
+        "linux"
+      ]
+    },
+    {
+      "slug": "flycast-emu",
+      "name": "Flycast Dreamcast Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-flycast-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-flycast-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-flycast-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Flycast Dreamcast, Naomi, and Atomiswave emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-flycast-emu.",
+      "platforms": [
+        "dreamcast"
+      ]
+    },
+    {
+      "slug": "freedos-games",
+      "name": "FreeDOS Games Repository",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-freedos-games",
+      "install": "https://git.romarr.app/romarr/rom-hub-freedos-games",
+      "download": "https://git.romarr.app/romarr/rom-hub-freedos-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search"
+      ],
+      "network": [
+        "www.ibiblio.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and imports open-source DOS games directly from the official ibiblio FreeDOS repository.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-freedos-games.",
+      "platforms": [
+        "dos"
+      ]
+    },
+    {
+      "slug": "freetogame",
+      "name": "FreeToGame Directory",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-freetogame",
+      "install": "https://git.romarr.app/romarr/rom-hub-freetogame",
+      "download": "https://git.romarr.app/romarr/rom-hub-freetogame/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.freetogame.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches FreeToGame's public JSON API for free-to-play PC and browser games.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-freetogame.",
+      "platforms": [
+        "win"
       ]
     },
     {
@@ -609,6 +1165,35 @@
       ]
     },
     {
+      "slug": "gamerpower",
+      "name": "GamerPower Free Giveaways",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-gamerpower",
+      "install": "https://git.romarr.app/romarr/rom-hub-gamerpower",
+      "download": "https://git.romarr.app/romarr/rom-hub-gamerpower/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.gamerpower.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries GamerPower's public JSON API for active free game giveaways across PC and console stores.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-gamerpower.",
+      "platforms": [
+        "win"
+      ]
+    },
+    {
       "slug": "gamesgames",
       "name": "gamesgamesgamesgamesgames (Video Game Lexicons, HappyView & Cartridge Studio)",
       "author": "gamesgamesgamesgamesgames / BlizzHacker",
@@ -636,6 +1221,70 @@
       "comments": "Purpose & concept: Self-hosted game libraries keep game metadata, verified ROM hashes, play states, and achievements inside isolated local databases. This plugin brings the `games.gamesgamesgamesgames.*` namespace (`game`, `release`, `playState`, `achievement`, `rating`, and `dev.cartridge.verificationRequest`) into ROM Hub so operators can enrich ROMs with deterministic AT-URIs and cryptographic No-Intro/Redump checksum assertions, query a local HappyView gaming AppView (`/xrpc/games.gamesgamesgamesgames.getGame`, `listGames`, `getPlayState`), process real-time Jetstream game commit events, and export their verified collection into sovereign player-owned records.",
       "platforms": [
         "*"
+      ]
+    },
+    {
+      "slug": "gametdb-info",
+      "name": "GameTDB Disc Metadata",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-gametdb-info",
+      "install": "https://git.romarr.app/romarr/rom-hub-gametdb-info",
+      "download": "https://git.romarr.app/romarr/rom-hub-gametdb-info/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "www.gametdb.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Looks up Nintendo Wii, GameCube, Wii U, 3DS, and Switch disc metadata pages on GameTDB by Game ID (e.g. RMGE01).",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-gametdb-info.",
+      "platforms": [
+        "3ds",
+        "gc",
+        "switch",
+        "wii",
+        "wiiu"
+      ]
+    },
+    {
+      "slug": "gbdev-pandocs",
+      "name": "Awesome GBDev & Homebrew Tools",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-gbdev-pandocs",
+      "install": "https://git.romarr.app/romarr/rom-hub-gbdev-pandocs",
+      "download": "https://git.romarr.app/romarr/rom-hub-gbdev-pandocs/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "raw.githubusercontent.com",
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the gbdev awesome-gbdev curated index of Game Boy / Game Boy Color homebrew resources, emulators, and docs.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-gbdev-pandocs.",
+      "platforms": [
+        "gb",
+        "gbc"
       ]
     },
     {
@@ -670,6 +1319,67 @@
       "comments": "Mode config supports all, games, bots, and tools. Downloads all release binary assets and/or codeload source zip archives.",
       "platforms": [
         "*"
+      ]
+    },
+    {
+      "slug": "gog-drmfree",
+      "name": "GOG DRM-Free Catalog",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-gog-drmfree",
+      "install": "https://git.romarr.app/romarr/rom-hub-gog-drmfree",
+      "download": "https://git.romarr.app/romarr/rom-hub-gog-drmfree/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "catalog.gog.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches GOG's public catalog API for DRM-free PC classics and modern releases.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-gog-drmfree.",
+      "platforms": [
+        "dos",
+        "linux",
+        "win"
+      ]
+    },
+    {
+      "slug": "hangar-mc",
+      "name": "PaperMC Hangar Plugins",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-hangar-mc",
+      "install": "https://git.romarr.app/romarr/rom-hub-hangar-mc",
+      "download": "https://git.romarr.app/romarr/rom-hub-hangar-mc/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "hangar.papermc.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches PaperMC's Hangar REST API for Minecraft server plugins and gameplay mods.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-hangar-mc.",
+      "platforms": [
+        "linux",
+        "win"
       ]
     },
     {
@@ -855,6 +1565,35 @@
       ]
     },
     {
+      "slug": "hvsc-sid",
+      "name": "HVSC & libsidplayfp C64 SID",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-hvsc-sid",
+      "install": "https://git.romarr.app/romarr/rom-hub-hvsc-sid",
+      "download": "https://git.romarr.app/romarr/rom-hub-hvsc-sid/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official libsidplayfp & HVSC Commodore 64 SID playback engine releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-hvsc-sid.",
+      "platforms": [
+        "c64"
+      ]
+    },
+    {
       "slug": "if-archive",
       "name": "IF Archive (Interactive Fiction)",
       "author": "BlizzHacker",
@@ -952,6 +1691,35 @@
         "linux",
         "mac",
         "win"
+      ]
+    },
+    {
+      "slug": "libregamewiki",
+      "name": "LibreGameWiki",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-libregamewiki",
+      "install": "https://git.romarr.app/romarr/rom-hub-libregamewiki",
+      "download": "https://git.romarr.app/romarr/rom-hub-libregamewiki/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "libregamewiki.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches LibreGameWiki's MediaWiki API for free/libre open-source games and engine ports.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-libregamewiki.",
+      "platforms": [
+        "*"
       ]
     },
     {
@@ -1380,6 +2148,158 @@
       ]
     },
     {
+      "slug": "lutris-catalog",
+      "name": "Lutris Runner Catalog",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-lutris-catalog",
+      "install": "https://git.romarr.app/romarr/rom-hub-lutris-catalog",
+      "download": "https://git.romarr.app/romarr/rom-hub-lutris-catalog/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "lutris.net"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Lutris' public games API for Linux and SteamOS runner scripts and compatibility recipes.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-lutris-catalog.",
+      "platforms": [
+        "linux",
+        "win"
+      ]
+    },
+    {
+      "slug": "melonds-emu",
+      "name": "melonDS Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-melonds-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-melonds-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-melonds-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official melonDS Nintendo DS and DSi emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-melonds-emu.",
+      "platforms": [
+        "nds"
+      ]
+    },
+    {
+      "slug": "mesen-emu",
+      "name": "Mesen2 Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-mesen-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-mesen-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-mesen-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Mesen2 multi-system NES/SNES/GB/GBA/PCE emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-mesen-emu.",
+      "platforms": [
+        "gb",
+        "gba",
+        "nes",
+        "snes"
+      ]
+    },
+    {
+      "slug": "mgba-emu",
+      "name": "mGBA Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-mgba-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-mgba-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-mgba-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official mGBA Game Boy Advance, GB, and GBC emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-mgba-emu.",
+      "platforms": [
+        "gb",
+        "gba",
+        "gbc"
+      ]
+    },
+    {
+      "slug": "modarchive-chiptunes",
+      "name": "The Mod Archive",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-modarchive-chiptunes",
+      "install": "https://git.romarr.app/romarr/rom-hub-modarchive-chiptunes",
+      "download": "https://git.romarr.app/romarr/rom-hub-modarchive-chiptunes/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "modarchive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches The Mod Archive for classic Amiga and PC MOD, XM, IT, and S3M chiptune tracker modules.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-modarchive-chiptunes.",
+      "platforms": [
+        "amiga",
+        "dos"
+      ]
+    },
+    {
       "slug": "moddb",
       "name": "ModDB Mods, Addons & Total Conversions",
       "author": "BlizzHacker",
@@ -1475,6 +2395,35 @@
       ]
     },
     {
+      "slug": "muos-cfw",
+      "name": "muOS Handheld CFW",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-muos-cfw",
+      "install": "https://git.romarr.app/romarr/rom-hub-muos-cfw",
+      "download": "https://git.romarr.app/romarr/rom-hub-muos-cfw/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official muOS custom firmware releases for retro Linux handhelds via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-muos-cfw.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
       "slug": "nexusmods",
       "name": "Nexus Mods",
       "author": "BlizzHacker",
@@ -1503,6 +2452,35 @@
       "description": "Searches Nexus Mods anonymously via GraphQL v2, one game per search: prefix the query with the game's Nexus domain (skyrimspecialedition:SkyUI) or set game_domain (default Diablo II: Resurrected). Downloads use v1 API files for Premium keys or a browser stream fallback.",
       "terms": "Nexus Mods community mods. Public GraphQL v2 search requires zero key; Premium API key enables direct CDN downloads, while free accounts use browser stream links.",
       "comments": "Supports domain prefixes like skyrimspecialedition:skyui and exposes both importer and browser stream target.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "onionos-ports",
+      "name": "OnionOS Miyoo Firmware",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-onionos-ports",
+      "install": "https://git.romarr.app/romarr/rom-hub-onionos-ports",
+      "download": "https://git.romarr.app/romarr/rom-hub-onionos-ports/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official OnionOS custom firmware and port packs for Miyoo Mini handhelds via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-onionos-ports.",
       "platforms": [
         "*"
       ]
@@ -1540,6 +2518,64 @@
         "msx",
         "msx2",
         "msx2plus"
+      ]
+    },
+    {
+      "slug": "opengameart-assets",
+      "name": "OpenGameArt Retro Assets",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-opengameart-assets",
+      "install": "https://git.romarr.app/romarr/rom-hub-opengameart-assets",
+      "download": "https://git.romarr.app/romarr/rom-hub-opengameart-assets/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "opengameart.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses OpenGameArt's public feed for CC0/GPL retro game sprites, tilesets, chiptunes, and UI packs.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-opengameart-assets.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "openlibrary-guides",
+      "name": "Open Library Game Guides",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-openlibrary-guides",
+      "install": "https://git.romarr.app/romarr/rom-hub-openlibrary-guides",
+      "download": "https://git.romarr.app/romarr/rom-hub-openlibrary-guides/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "openlibrary.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Open Library's public JSON API for strategy guides, artbooks, and retro gaming reference books.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-openlibrary-guides.",
+      "platforms": [
+        "*"
       ]
     },
     {
@@ -1650,6 +2686,64 @@
       ]
     },
     {
+      "slug": "pcsx2-emu",
+      "name": "PCSX2 Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-pcsx2-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-pcsx2-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-pcsx2-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official PCSX2 PlayStation 2 emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-pcsx2-emu.",
+      "platforms": [
+        "ps2"
+      ]
+    },
+    {
+      "slug": "pdroms",
+      "name": "PDRoms Homebrew Catalog",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-pdroms",
+      "install": "https://git.romarr.app/romarr/rom-hub-pdroms",
+      "download": "https://git.romarr.app/romarr/rom-hub-pdroms/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "pdroms.de"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches PDRoms public homebrew releases across retro consoles and handhelds via its WordPress REST API.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-pdroms.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
       "slug": "pico8-bbs",
       "name": "PICO-8 Lexaloffle BBS",
       "author": "BlizzHacker",
@@ -1722,6 +2816,95 @@
         "snes",
         "tic-80",
         "zxs"
+      ]
+    },
+    {
+      "slug": "ppsspp-emu",
+      "name": "PPSSPP Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-ppsspp-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-ppsspp-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-ppsspp-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official PPSSPP PlayStation Portable emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-ppsspp-emu.",
+      "platforms": [
+        "psp"
+      ]
+    },
+    {
+      "slug": "protondb",
+      "name": "ProtonDB Compatibility",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-protondb",
+      "install": "https://git.romarr.app/romarr/rom-hub-protondb",
+      "download": "https://git.romarr.app/romarr/rom-hub-protondb/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "www.protondb.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Fetches ProtonDB Linux and Steam Deck compatibility summaries by Steam AppID (defaults to Portal 2 AppID 620).",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-protondb.",
+      "platforms": [
+        "linux",
+        "win"
+      ]
+    },
+    {
+      "slug": "quaddicted",
+      "name": "Quaddicted Quake Maps",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-quaddicted",
+      "install": "https://git.romarr.app/romarr/rom-hub-quaddicted",
+      "download": "https://git.romarr.app/romarr/rom-hub-quaddicted/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.quaddicted.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Quaddicted's public Quake /idgames2 community map and mod archive.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-quaddicted.",
+      "platforms": [
+        "dos",
+        "win"
       ]
     },
     {
@@ -1875,6 +3058,123 @@
       ]
     },
     {
+      "slug": "retroarch-emu",
+      "name": "RetroArch Frontend Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-retroarch-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-retroarch-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-retroarch-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Libretro RetroArch frontend releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-retroarch-emu.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "rpcs3-emu",
+      "name": "RPCS3 Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-rpcs3-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-rpcs3-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-rpcs3-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official RPCS3 PlayStation 3 emulator builds via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-rpcs3-emu.",
+      "platforms": [
+        "ps3"
+      ]
+    },
+    {
+      "slug": "scummvm-demos",
+      "name": "ScummVM Official Demos",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-scummvm-demos",
+      "install": "https://git.romarr.app/romarr/rom-hub-scummvm-demos",
+      "download": "https://git.romarr.app/romarr/rom-hub-scummvm-demos/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search"
+      ],
+      "network": [
+        "downloads.scummvm.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and imports official playable adventure-game demos hosted on downloads.scummvm.org.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-scummvm-demos.",
+      "platforms": [
+        "dos",
+        "scummvm"
+      ]
+    },
+    {
+      "slug": "scummvm-emu",
+      "name": "ScummVM Engine Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-scummvm-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-scummvm-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-scummvm-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official ScummVM point-and-click adventure engine releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-scummvm-emu.",
+      "platforms": [
+        "dos"
+      ]
+    },
+    {
       "slug": "scummvm-freeware",
       "name": "ScummVM freeware games",
       "author": "BlizzHacker",
@@ -1902,6 +3202,35 @@
       "comments": "The game table is the safety model, not a convenience. `/frs/extras/` is one directory per title and only some of those titles are free games: `Blade Runner/` holds subtitles, `Toonstruck/` holds cutscene subtitles, `Elvira 2/` holds sound samples, `Broken Sword I and II/` holds a subtitle pack — all add-ons for games still on sale. So the twelve directories are an **allowlist**: a directory not in it is unreachable, and no code path can build a URL into it. `tests/fixtures/scummvm_freeware/blade_runner.html` is a real capture of one of those directories, checked in so a test can prove it. Filenames, by contrast, are read live rather than tabled, so a ScummVM re-release (`drascula-int-1.0.zip` became `1.1`) keeps working with no code change; the importer re-reads the listing, requires an exact match, and lists what the directory offers now when it refuses. Checksum sidecars and manuals are excluded by name; language and audio packs are kept, because unlike a manual they are part of playing the game. Each game states its own RomM platform — all twelve are `scummvm` today — rather than sharing a module constant, so a row added later for a DOS-only drop can say so without anyone noticing that a default stopped being true. Watch the directory names: Dráscula's is `Drascula_ The Vampire Strikes Back`, with an underscore where the title has a colon, and the server 404s a near miss rather than redirecting.",
       "platforms": [
         "scummvm"
+      ]
+    },
+    {
+      "slug": "shadps4-emu",
+      "name": "shadPS4 Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-shadps4-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-shadps4-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-shadps4-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official shadPS4 PlayStation 4 emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-shadps4-emu.",
+      "platforms": [
+        "ps4"
       ]
     },
     {
@@ -1935,6 +3264,125 @@
         "gba",
         "n64",
         "snes"
+      ]
+    },
+    {
+      "slug": "snesmusic",
+      "name": "SNESMusic SPC Archive",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-snesmusic",
+      "install": "https://git.romarr.app/romarr/rom-hub-snesmusic",
+      "download": "https://git.romarr.app/romarr/rom-hub-snesmusic/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "snesmusic.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Indexes Super Nintendo SPC700 soundtrack packs and news from SNESMusic.org.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-snesmusic.",
+      "platforms": [
+        "snes"
+      ]
+    },
+    {
+      "slug": "speedrun-com",
+      "name": "Speedrun.com API",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-speedrun-com",
+      "install": "https://git.romarr.app/romarr/rom-hub-speedrun-com",
+      "download": "https://git.romarr.app/romarr/rom-hub-speedrun-com/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "www.speedrun.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Speedrun.com's public v1 API for games, release years, and speedrun leaderboard links.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-speedrun-com.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "spiget-mc",
+      "name": "Spiget Minecraft Resources",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-spiget-mc",
+      "install": "https://git.romarr.app/romarr/rom-hub-spiget-mc",
+      "download": "https://git.romarr.app/romarr/rom-hub-spiget-mc/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "api.spiget.org",
+        "www.spigotmc.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Spiget v2 public API for community Minecraft plugins and minigame mods.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-spiget-mc.",
+      "platforms": [
+        "linux",
+        "win"
+      ]
+    },
+    {
+      "slug": "steam-store",
+      "name": "Steam Storefront Search",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-steam-store",
+      "install": "https://git.romarr.app/romarr/rom-hub-steam-store",
+      "download": "https://git.romarr.app/romarr/rom-hub-steam-store/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "store.steampowered.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries Steam's public storesearch API for PC AppIDs, store links, pricing, and metadata.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-steam-store.",
+      "platforms": [
+        "linux",
+        "win"
       ]
     },
     {
@@ -2038,6 +3486,93 @@
       ]
     },
     {
+      "slug": "vgmrips",
+      "name": "VGMRips Chiptune Packs",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-vgmrips",
+      "install": "https://git.romarr.app/romarr/rom-hub-vgmrips",
+      "download": "https://git.romarr.app/romarr/rom-hub-vgmrips/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "vgmrips.net"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches VGMRips' latest console and arcade VGM/VGZ hardware soundtrack packs.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-vgmrips.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "vita3k-emu",
+      "name": "Vita3K Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-vita3k-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-vita3k-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-vita3k-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official Vita3K PlayStation Vita emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-vita3k-emu.",
+      "platforms": [
+        "psvita"
+      ]
+    },
+    {
+      "slug": "vitadb-plugins",
+      "name": "VitaDB Plugins",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-vitadb-plugins",
+      "install": "https://git.romarr.app/romarr/rom-hub-vitadb-plugins",
+      "download": "https://git.romarr.app/romarr/rom-hub-vitadb-plugins/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.rinnegatamante.eu"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Rinnegatamante's VitaDB plugin catalogue for PlayStation Vita kernel and user plugins.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-vitadb-plugins.",
+      "platforms": [
+        "psvita"
+      ]
+    },
+    {
       "slug": "wasm4",
       "name": "WASM-4 Fantasy Console",
       "author": "BlizzHacker",
@@ -2065,6 +3600,122 @@
       "comments": "Zero API key required. Imports .wasm carts directly, hands off to JDownloader 2, or launches instant browser play.",
       "platforms": [
         "wasm-4"
+      ]
+    },
+    {
+      "slug": "wikibooks-guides",
+      "name": "Wikibooks Game Guides",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-wikibooks-guides",
+      "install": "https://git.romarr.app/romarr/rom-hub-wikibooks-guides",
+      "download": "https://git.romarr.app/romarr/rom-hub-wikibooks-guides/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "en.wikibooks.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Wikibooks' OpenSearch API for community-authored game walkthroughs and strategy guides.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-wikibooks-guides.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "wikidata-games",
+      "name": "Wikidata Game Metadata",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-wikidata-games",
+      "install": "https://git.romarr.app/romarr/rom-hub-wikidata-games",
+      "download": "https://git.romarr.app/romarr/rom-hub-wikidata-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "www.wikidata.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries Wikidata's public wbsearchentities API for structured video game identifiers and descriptions.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-wikidata-games.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "wikipedia-games",
+      "name": "Wikipedia Game Encyclopedia",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-wikipedia-games",
+      "install": "https://git.romarr.app/romarr/rom-hub-wikipedia-games",
+      "download": "https://git.romarr.app/romarr/rom-hub-wikipedia-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "metadata",
+        "search"
+      ],
+      "network": [
+        "en.wikipedia.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches English Wikipedia's OpenSearch API for video game articles, release histories, and summaries.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-wikipedia-games.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "xemu-emu",
+      "name": "xemu Xbox Emulator Releases",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-xemu-emu",
+      "install": "https://git.romarr.app/romarr/rom-hub-xemu-emu",
+      "download": "https://git.romarr.app/romarr/rom-hub-xemu-emu/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "github.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Tracks official xemu original Xbox emulator releases via GitHub Atom feed.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-xemu-emu.",
+      "platforms": [
+        "xbox"
       ]
     },
     {
@@ -2097,6 +3748,122 @@
       "comments": "Supports keyless search, stream URLs, and downloading tutorial metadata, thumbnails, and timedtext transcripts.",
       "platforms": [
         "*"
+      ]
+    },
+    {
+      "slug": "zophar-music",
+      "name": "Zophar's Domain Music",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-zophar-music",
+      "install": "https://git.romarr.app/romarr/rom-hub-zophar-music",
+      "download": "https://git.romarr.app/romarr/rom-hub-zophar-music/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.zophar.net"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses Zophar's Domain public game music index for console SPC, NSF, GBS, PSF, and USF soundtrack archives.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-zophar-music.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "zxart-graphics",
+      "name": "ZX-Art Retro Graphics",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-zxart-graphics",
+      "install": "https://git.romarr.app/romarr/rom-hub-zxart-graphics",
+      "download": "https://git.romarr.app/romarr/rom-hub-zxart-graphics/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "zxart.ee"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries ZX-Art's public JSON API for ZX Spectrum pixel art, loading screens, and demoscene graphics.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-zxart-graphics.",
+      "platforms": [
+        "zxspectrum"
+      ]
+    },
+    {
+      "slug": "zxart-music",
+      "name": "ZX-Art Chiptunes",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-zxart-music",
+      "install": "https://git.romarr.app/romarr/rom-hub-zxart-music",
+      "download": "https://git.romarr.app/romarr/rom-hub-zxart-music/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "zxart.ee"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries ZX-Art's public JSON API for ZX Spectrum AY/YM chiptunes and tracker compositions.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-zxart-music.",
+      "platforms": [
+        "zxspectrum"
+      ]
+    },
+    {
+      "slug": "zxart-parties",
+      "name": "ZX-Art Demoparty Archive",
+      "author": "BlizzHacker",
+      "repository": "https://git.romarr.app/romarr/rom-hub-zxart-parties",
+      "install": "https://git.romarr.app/romarr/rom-hub-zxart-parties",
+      "download": "https://git.romarr.app/romarr/rom-hub-zxart-parties/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "zxart.ee"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Queries ZX-Art's public JSON API for retro demoparties and competition release catalogs.",
+      "terms": "MIT License. Connects only to declared public upstream hosts; operators remain responsible for source usage.",
+      "comments": "Verified RPP v1 official plugin hosted on https://git.romarr.app/romarr/rom-hub-zxart-parties.",
+      "platforms": [
+        "zxspectrum"
       ]
     }
   ]

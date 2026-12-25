@@ -1,6 +1,6 @@
 {
   "catalog_version": "1",
-  "updated": "2026-12-08",
+  "updated": "2026-12-25",
   "plugins": [
     {
       "slug": "arcade-punks",
@@ -60,6 +60,171 @@
       "platforms": [
         "msx",
         "msx2"
+      ]
+    },
+    {
+      "slug": "classicdosgames",
+      "name": "Classic DOS Games",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-classicdosgames",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-classicdosgames",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-classicdosgames/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "www.classicdosgames.com"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses Classic DOS Games' public catalog of vintage DOS shareware and freeware releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-classicdosgames.",
+      "platforms": [
+        "dos"
+      ]
+    },
+    {
+      "slug": "custom-gitea-forge",
+      "name": "Custom Gitea & Forgejo Adapter",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-gitea-forge",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-gitea-forge",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-gitea-forge/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search"
+      ],
+      "network": [],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches any operator-supplied self-hosted Gitea or Forgejo instance via /api/v1/repos/search for homebrew or asset repos.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-custom-gitea-forge.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "custom-http-index",
+      "name": "Custom HTTP Directory Adapter",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-http-index",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-http-index",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-http-index/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search",
+        "stream"
+      ],
+      "network": [],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Connects ROMarr to any operator-supplied Apache, Nginx, or Caddy HTTP directory index with safe archive filtering.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-custom-http-index.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "custom-hydra-json",
+      "name": "Custom Hydra-JSON Source Adapter",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-hydra-json",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-hydra-json",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-hydra-json/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search"
+      ],
+      "network": [],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches any operator-supplied Hydra-schema JSON catalog URL with Direct, JDownloader 2, and Browser handoff.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-custom-hydra-json.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "custom-opds-library",
+      "name": "Custom OPDS Catalog Adapter",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-opds-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-opds-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-opds-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search"
+      ],
+      "network": [],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches any operator-supplied OPDS Atom catalog (Komga, Kavita, Calibre-Web, or self-hosted manual archives).",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-custom-opds-library.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "custom-rss-feed",
+      "name": "Custom RSS & Atom Feed Adapter",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-rss-feed",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-rss-feed",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-custom-rss-feed/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "importer",
+        "search"
+      ],
+      "network": [],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches any operator-supplied RSS 2.0 or Atom XML release feed and resolves direct enclosure or page links.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-custom-rss-feed.",
+      "platforms": [
+        "*"
       ]
     },
     {
@@ -211,6 +376,736 @@
       ]
     },
     {
+      "slug": "ia-amiga-library",
+      "name": "IA Amiga Software Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-amiga-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-amiga-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-amiga-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Commodore Amiga software and demoscene collection.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-amiga-library.",
+      "platforms": [
+        "amiga"
+      ]
+    },
+    {
+      "slug": "ia-apple2-library",
+      "name": "IA Apple II Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-apple2-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-apple2-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-apple2-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Apple II software library with instant browser emulation links.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-apple2-library.",
+      "platforms": [
+        "apple2"
+      ]
+    },
+    {
+      "slug": "ia-atari2600-library",
+      "name": "IA Atari 2600 Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atari2600-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atari2600-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atari2600-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Atari 2600 cartridge preservation library.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atari2600-library.",
+      "platforms": [
+        "atari2600"
+      ]
+    },
+    {
+      "slug": "ia-atarist-library",
+      "name": "IA Atari ST Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atarist-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atarist-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atarist-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Atari ST software and game preservation library.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-atarist-library.",
+      "platforms": [
+        "atarist"
+      ]
+    },
+    {
+      "slug": "ia-bbc-micro",
+      "name": "IA BBC Micro Archive",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-bbc-micro",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-bbc-micro",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-bbc-micro/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Acorn BBC Micro preservation collection.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-bbc-micro.",
+      "platforms": [
+        "bbcmicro"
+      ]
+    },
+    {
+      "slug": "ia-c64-library",
+      "name": "IA Commodore 64 Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-c64-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-c64-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-c64-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Commodore 64 software preservation showcase.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-c64-library.",
+      "platforms": [
+        "c64"
+      ]
+    },
+    {
+      "slug": "ia-classic-mac",
+      "name": "IA Classic Mac Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-classic-mac",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-classic-mac",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-classic-mac/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Classic Macintosh 68k/PPC game and software showcase.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-classic-mac.",
+      "platforms": [
+        "mac"
+      ]
+    },
+    {
+      "slug": "ia-colecovision-library",
+      "name": "IA ColecoVision Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-colecovision-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-colecovision-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-colecovision-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive ColecoVision cartridge preservation library.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-colecovision-library.",
+      "platforms": [
+        "colecovision"
+      ]
+    },
+    {
+      "slug": "ia-console-living-room",
+      "name": "IA Console Living Room",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-console-living-room",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-console-living-room",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-console-living-room/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Console Living Room collection for Atari, ColecoVision, Intellivision, and Astrocade titles.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-console-living-room.",
+      "platforms": [
+        "atari2600",
+        "colecovision",
+        "intellivision"
+      ]
+    },
+    {
+      "slug": "ia-demo-discs",
+      "name": "IA Console Demo Discs",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-demo-discs",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-demo-discs",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-demo-discs/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive preserved console magazine coverdiscs and retail demo discs.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-demo-discs.",
+      "platforms": [
+        "dreamcast",
+        "ps2",
+        "psx"
+      ]
+    },
+    {
+      "slug": "ia-flash-ruffle",
+      "name": "IA Flash & Ruffle Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-flash-ruffle",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-flash-ruffle",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-flash-ruffle/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Flash Games software library preserved with Ruffle browser playback.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-flash-ruffle.",
+      "platforms": [
+        "flash"
+      ]
+    },
+    {
+      "slug": "ia-game-magazines",
+      "name": "IA Gaming Magazines",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-game-magazines",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-game-magazines",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-game-magazines/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive classic computer and video game magazine scans.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-game-magazines.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "ia-handheld-history",
+      "name": "IA Handheld History",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-handheld-history",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-handheld-history",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-handheld-history/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Handheld History collection of playable vintage LCD and tabletop games.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-handheld-history.",
+      "platforms": [
+        "handheld"
+      ]
+    },
+    {
+      "slug": "ia-internet-arcade",
+      "name": "IA Internet Arcade",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-internet-arcade",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-internet-arcade",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-internet-arcade/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Internet Arcade collection for classic MAME arcade preservation entries.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-internet-arcade.",
+      "platforms": [
+        "arcade"
+      ]
+    },
+    {
+      "slug": "ia-kiosk-demos",
+      "name": "IA Retail Kiosk Demos",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-kiosk-demos",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-kiosk-demos",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-kiosk-demos/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive preserved retail store kiosk demo units and promotional cartridges.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-kiosk-demos.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "ia-msdos-games",
+      "name": "IA MS-DOS Software Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-msdos-games",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-msdos-games",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-msdos-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive MS-DOS Software Library with direct archive.org stream, browser-play, and JDownloader links.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-msdos-games.",
+      "platforms": [
+        "dos"
+      ]
+    },
+    {
+      "slug": "ia-palm-os",
+      "name": "IA Palm OS Software",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-palm-os",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-palm-os",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-palm-os/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Palm OS classic PDA game and software showcase.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-palm-os.",
+      "platforms": [
+        "palmos"
+      ]
+    },
+    {
+      "slug": "ia-pc98-library",
+      "name": "IA NEC PC-98 Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-pc98-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-pc98-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-pc98-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive NEC PC-9801 Japanese home computer preservation showcase.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-pc98-library.",
+      "platforms": [
+        "pc98"
+      ]
+    },
+    {
+      "slug": "ia-romhacks-patches",
+      "name": "IA Community ROM Patches",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-romhacks-patches",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-romhacks-patches",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-romhacks-patches/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive community-submitted ROM hacks, translations, and IPS/BPS patch archives.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-romhacks-patches.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "ia-shareware-cds",
+      "name": "IA Shareware CD-ROMs",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-shareware-cds",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-shareware-cds",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-shareware-cds/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive vintage shareware and coverdisc CD-ROM images.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-shareware-cds.",
+      "platforms": [
+        "dos",
+        "win"
+      ]
+    },
+    {
+      "slug": "ia-tosec-index",
+      "name": "IA TOSEC Preservation Index",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-tosec-index",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-tosec-index",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-tosec-index/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive TOSEC preservation collections across vintage home computers and consoles.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-tosec-index.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "ia-trs80-library",
+      "name": "IA TRS-80 Software",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-trs80-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-trs80-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-trs80-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Radio Shack TRS-80 software library.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-trs80-library.",
+      "platforms": [
+        "trs80"
+      ]
+    },
+    {
+      "slug": "ia-vgm-soundtracks",
+      "name": "IA Game Soundtracks",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-vgm-soundtracks",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-vgm-soundtracks",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-vgm-soundtracks/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches Internet Archive preserved video game soundtrack audio collections.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-vgm-soundtracks.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "ia-win3x-games",
+      "name": "IA Windows 3.x Showcase",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-win3x-games",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-win3x-games",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-win3x-games/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive Windows 3.x games and shareware preservation showcase.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-win3x-games.",
+      "platforms": [
+        "win"
+      ]
+    },
+    {
+      "slug": "ia-zxspectrum-library",
+      "name": "IA ZX Spectrum Library",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-zxspectrum-library",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-zxspectrum-library",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-ia-zxspectrum-library/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "archive.org"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Searches the Internet Archive ZX Spectrum software and tape preservation library.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-ia-zxspectrum-library.",
+      "platforms": [
+        "zxspectrum"
+      ]
+    },
+    {
       "slug": "indexers",
       "name": "Indexers (Prowlarr & Hydra)",
       "author": "BlizzHacker",
@@ -236,6 +1131,278 @@
       "comments": "Downloader/indexer module separated from ROMarr core into https://git.moveweight.com/BlizzHacker/rom-hub-indexers.",
       "platforms": [
         "*"
+      ]
+    },
+    {
+      "slug": "itch-amiga-rss",
+      "name": "Itch.io Amiga Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-amiga-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-amiga-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-amiga-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free Amiga tag RSS feed for Commodore Amiga community releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-amiga-rss.",
+      "platforms": [
+        "amiga"
+      ]
+    },
+    {
+      "slug": "itch-c64-rss",
+      "name": "Itch.io Commodore 64 Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-c64-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-c64-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-c64-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free Commodore 64 tag RSS feed for C64 community releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-c64-rss.",
+      "platforms": [
+        "c64"
+      ]
+    },
+    {
+      "slug": "itch-dos-rss",
+      "name": "Itch.io DOS Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-dos-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-dos-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-dos-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free DOS tag RSS feed for MS-DOS community releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-dos-rss.",
+      "platforms": [
+        "dos"
+      ]
+    },
+    {
+      "slug": "itch-gb-rss",
+      "name": "Itch.io Game Boy Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-gb-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-gb-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-gb-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free Game Boy tag RSS feed for GB/GBC ROM releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-gb-rss.",
+      "platforms": [
+        "gb",
+        "gbc"
+      ]
+    },
+    {
+      "slug": "itch-nes-rss",
+      "name": "Itch.io NES Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-nes-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-nes-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-nes-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free NES tag RSS feed for Nintendo Entertainment System ROMs.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-nes-rss.",
+      "platforms": [
+        "nes"
+      ]
+    },
+    {
+      "slug": "itch-pico8-rss",
+      "name": "Itch.io PICO-8 Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-pico8-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-pico8-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-pico8-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free PICO-8 tag RSS feed for fantasy-console cartridges.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-pico8-rss.",
+      "platforms": [
+        "pico-8"
+      ]
+    },
+    {
+      "slug": "itch-psx-rss",
+      "name": "Itch.io PSX-Style Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-psx-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-psx-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-psx-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free PSX tag RSS feed for PlayStation-era community projects.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-psx-rss.",
+      "platforms": [
+        "psx",
+        "win"
+      ]
+    },
+    {
+      "slug": "itch-retro-rss",
+      "name": "Itch.io Retro Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-retro-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-retro-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-retro-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free retro tag RSS feed for indie retro releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-retro-rss.",
+      "platforms": [
+        "*"
+      ]
+    },
+    {
+      "slug": "itch-snes-rss",
+      "name": "Itch.io SNES Feed",
+      "author": "BlizzHacker",
+      "repository": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-snes-rss",
+      "install": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-snes-rss",
+      "download": "https://git.moveweight.com/romarr-unofficial/rom-hub-itch-snes-rss/archive/v0.1.0.tar.gz",
+      "version": "0.1.0",
+      "ref": "v0.1.0",
+      "updated": "2026-12-25",
+      "rpp_version": "1",
+      "capabilities": [
+        "search",
+        "stream"
+      ],
+      "network": [
+        "itch.io",
+        "*.itch.io"
+      ],
+      "status": "ok",
+      "search_only": false,
+      "key_required": false,
+      "in_tree": false,
+      "description": "Browses and filters Itch.io's public free SNES tag RSS feed for Super Nintendo community releases.",
+      "terms": "MIT License. Community / unofficial listing hosted on git.moveweight.com. Source provenance is managed by the operator.",
+      "comments": "Verified RPP v1 community plugin hosted on https://git.moveweight.com/romarr-unofficial/rom-hub-itch-snes-rss.",
+      "platforms": [
+        "snes"
       ]
     },
     {
