@@ -16,8 +16,8 @@ rom-hub plugin install hb-app-store
 ```
 
 ## Delivery & Safety
-- Supports **ROM Hub Import** / **JDownloader 2** / **Browser** handoff depending on declared capabilities.
-- Protected by ROM Hub & ROMarr's **Strict ROM Payload Guard** (blocks unexpected executables, scripts, and disguised installers).
+- Supports **ROM Hub Import** and **Browser** handoff (plus JDownloader 2 handoff when used inside ROMarr).
+- Files downloaded through **ROM Hub imports** are inspected by ROM Hub's Strict Payload Guard (permits native Switch/Wii U console ELF homebrew such as `.rpx`/`.elf`/`.nro` while blocking desktop executables, scripts, and disguised installers). Manual browser downloads bypass the import guard.
 
 ## Metadata
 - **Slug:** `hb-app-store`

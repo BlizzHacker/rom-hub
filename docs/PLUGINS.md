@@ -845,7 +845,7 @@ Searches SMW Central's public API for community-authored Super Mario World, Supe
 
 **Source terms.** SMW Central distributes user-authored binary patch files (.bps/.ips) under community rules and hosts no commercial ROMs. Apply patches only to your own legally dumped ROMs.
 
-**Comments.** Zero API key required. Supports section selection (smwhacks, sm64hacks, yihacks) and strict ROM/patch-only payload checks.
+**Comments.** Zero API key required. Supports section selection (smwhacks, sm64hacks, yihacks) and strict ROM/patch-only payload checks. Note: imports community .bps/.ips patch archives rather than complete ROMs — apply each patch to a compatible legally dumped ROM before playing on those three platforms' cores.
 
 **Playability.** Everything this plugin imports can be played: all 3 of its platforms have an EmulatorJS core in RomM 4.9.2.
 

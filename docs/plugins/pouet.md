@@ -16,8 +16,8 @@ rom-hub plugin install pouet
 ```
 
 ## Delivery & Safety
-- Supports **ROM Hub Import** / **JDownloader 2** / **Browser** handoff depending on declared capabilities.
-- Protected by ROM Hub & ROMarr's **Strict ROM Payload Guard** (blocks unexpected executables, scripts, and disguised installers).
+- Supports **ROM Hub Import** and **Browser** handoff (plus JDownloader 2 handoff when used inside ROMarr).
+- Files downloaded through **ROM Hub imports** are inspected by ROM Hub's Strict Payload Guard (blocks modern desktop installers/scripts such as `.msi`, `.ps1`, `.vbs`, `.hta`, `.sh`, and disguised double extensions; classic DOS archives permit native `.exe`/`.com`/`.bat` DOS program files). Manual browser downloads bypass the import guard.
 
 ## Metadata
 - **Slug:** `pouet`

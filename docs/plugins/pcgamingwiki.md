@@ -16,8 +16,8 @@ rom-hub plugin install pcgamingwiki
 ```
 
 ## Delivery & Safety
-- Supports **ROM Hub Import** / **JDownloader 2** / **Browser** handoff depending on declared capabilities.
-- Protected by ROM Hub & ROMarr's **Strict ROM Payload Guard** (blocks unexpected executables, scripts, and disguised installers).
+- Browser-only handoff: validates the link against the plugin's declared host allowlist and opens the reference page in your browser.
+- Does not download files through ROM Hub's import pipeline (browser downloads are governed by your browser, not ROM Hub's import payload guard).
 
 ## Metadata
 - **Slug:** `pcgamingwiki`

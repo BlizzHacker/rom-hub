@@ -1,19 +1,28 @@
-"""Strict ROM & archive payload safety guard for ROM Hub downloads.
+"""Strict ROM & archive payload safety guard for ROM Hub imports.
 
 Standard library only (portable across Linux, macOS, Windows, and Android).
 Refuses unexpected executable/installer/script payloads, disguised double
 extensions (e.g. ``Game.gba.exe``), executable magic bytes (Windows PE ``MZ``,
-Linux ``ELF``, Mach-O, Windows ``.lnk``, OLE2/MSI, shebang scripts), and
-malicious executable members hidden inside ``.zip`` or ``.tar`` archives.
+Linux ``ELF``, Mach-O, Windows ``.lnk``, OLE2/MSI, shebang scripts),
+corrupted/unreadable archives, and malicious executable members hidden inside
+``.zip`` or ``.tar``/``.tar.gz``/``.tgz``/``.tar.bz2``/``.tar.xz`` archives.
 
-Executables/installers are ONLY permitted when BOTH:
-  1. The target platform is a PC/DOS family (``win``, ``windows``, ``dos``,
-     ``msdos``, ``linux``, ``mac``, ``pc``), AND
-  2. The plugin slug explicitly belongs to an installer/repack source
-     (e.g. ``repacks``, ``exo2romm``).
-
-For every console, handheld, fantasy-console, or patch plugin, unexpected
-executables are unconditionally refused and unlinked before reaching the library.
+Rules:
+  * Outer binary magic is ALWAYS checked BEFORE trusting any archive suffix
+    (so an ``MZ`` executable renamed ``game.zip`` is caught and unlinked).
+  * Console/handheld ROMs refuse all desktop executables and scripts.
+  * Native ELF homebrew platforms (e.g. ``wiiu``, ``wii``, ``switch``, ``ps2``,
+    ``ps3``, ``psp``, ``psvita``, ``ngc``) permit native console ELF binaries
+    (``.rpx``, ``.elf``, ``.dol``, ``.nro``) while still refusing desktop
+    executables/scripts (``.exe``, ``.msi``, ``.ps1``, ``.sh``, etc.) and
+    disguised double extensions.
+  * Classic DOS/MS-DOS archives (``dos``/``msdos``) permit ONLY native classic
+    DOS program formats (``.exe``, ``.com``, ``.bat`` with DOS/MZ header) and
+    still refuse modern installers/scripts (``.msi``, ``.ps1``, ``.vbs``,
+    ``.hta``, ``.lnk``, ``.scr``, ``.sh``, ELF, Mach-O).
+  * Full PC installers/executables are ONLY permitted when BOTH platform is in
+    ``PC_INSTALLER_PLATFORMS`` AND plugin is in ``INSTALLER_CAPABLE_PLUGINS``.
+  * Corrupted or unreadable archives fail CLOSED (refused and unlinked).
 """
 
 from __future__ import annotations
@@ -36,13 +45,25 @@ PC_INSTALLER_PLATFORMS: frozenset[str] = frozenset({
     "pc", "win", "win3x", "windows", "dos", "msdos", "linux", "mac", "macos",
 })
 
+# Only plugins whose importer pipeline legitimately delivers PC/DOS installers.
 INSTALLER_CAPABLE_PLUGINS: frozenset[str] = frozenset({
-    "repacks", "exo2romm", "emulators", "igir",
+    "repacks",
 })
+
+# Console platforms whose legitimate homebrew archives contain console ELF
+# binaries (e.g. Wii U .rpx/.elf, Wii .dol/.elf, Switch .nro, PS2/PSP .elf).
+ELF_NATIVE_CONSOLE_PLATFORMS: frozenset[str] = frozenset({
+    "wiiu", "wii", "switch", "ngc", "gc", "gamecube",
+    "ps2", "ps3", "psp", "psvita",
+})
+
+# Native MS-DOS archive member extensions needed by real DOS freeware/shareware.
+DOS_PLATFORMS: frozenset[str] = frozenset({"dos", "msdos"})
+DOS_NATIVE_ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({".exe", ".com", ".bat"})
 
 _BINARY_MAGIC_SIGNATURES: tuple[tuple[bytes, str], ...] = (
     (b"MZ", "Windows PE/MZ executable"),
-    (b"\x7fELF", "Linux ELF executable"),
+    (b"\x7fELF", "ELF executable"),
     (b"\xcf\xfa\xed\xfe", "macOS Mach-O 64-bit executable"),
     (b"\xce\xfa\xed\xfe", "macOS Mach-O 32-bit executable"),
     (b"\xca\xfe\xba\xbe", "macOS Mach-O universal / Java class binary"),
@@ -50,8 +71,9 @@ _BINARY_MAGIC_SIGNATURES: tuple[tuple[bytes, str], ...] = (
     (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1", "Windows OLE2/MSI installer package"),
 )
 
-_ARCHIVE_EXTENSIONS: frozenset[str] = frozenset({".zip", ".tar", ".tgz", ".tbz2", ".txz", ".gz"})
-_NON_EXEC_MZ_PLATFORMS: frozenset[str] = frozenset({"dos", "msdos", "win", "win3x", "windows", "pc"})
+_TAR_SUFFIXES: tuple[str, ...] = (
+    ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tar.xz", ".txz",
+)
 
 
 @dataclass(frozen=True)
@@ -77,6 +99,11 @@ def _has_disguised_double_ext(name: str) -> str | None:
         if tail in BLOCKED_EXECUTABLE_EXTENSIONS and prev not in (".tar",):
             return f"disguised executable extension ({prev}{tail})"
     return None
+
+
+def _is_tar_name(name: str) -> bool:
+    low = PurePosixPath(name.replace("\\", "/")).name.lower()
+    return any(low.endswith(sfx) for sfx in _TAR_SUFFIXES)
 
 
 def check_target(
@@ -114,14 +141,106 @@ def check_target(
     return PayloadVerdict(True)
 
 
-def _detect_magic(header: bytes) -> str | None:
+_ZIP_MAGIC: tuple[bytes, ...] = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+_COMPRESSED_TAR_MAGIC: tuple[bytes, ...] = (b"\x1f\x8b", b"BZh", b"\xfd7zXZ\x00")
+
+
+def _has_pe_signature(blob: bytes) -> bool:
+    """Return True when `blob` carries a valid Windows PE (`MZ` -> `PE\\0\\0`) header."""
+    if len(blob) < 64 or not blob.startswith(b"MZ"):
+        return False
+    pe_off = int.from_bytes(blob[60:64], "little")
+    return 0x40 <= pe_off <= len(blob) - 4 and blob[pe_off:pe_off + 4] == b"PE\x00\x00"
+
+
+def _is_mz_executable(blob: bytes) -> bool:
+    """Confirm a genuine Windows PE / DOS MZ executable rather than an accidental 2-byte 'MZ'."""
+    if len(blob) < 64 or not blob.startswith(b"MZ"):
+        return False
+    pe_off = int.from_bytes(blob[60:64], "little")
+    if 0x40 <= pe_off <= len(blob) - 4 and blob[pe_off:pe_off + 4] == b"PE\x00\x00":
+        return True
+    if b"This program" in blob[:256] or b"DOS mode" in blob[:256] or (0x40 <= pe_off <= 0x400):
+        return True
+    return False
+
+
+def _detect_magic(header: bytes, *, full_head: bytes = b"") -> str | None:
     if not header:
         return None
+    sample = full_head or header
+    if _has_pe_signature(sample):
+        return "Windows PE executable"
     for sig, label in _BINARY_MAGIC_SIGNATURES:
         if header.startswith(sig):
+            if sig == b"MZ" and not _is_mz_executable(sample):
+                continue
             return label
     if header.startswith(b"#!"):
         return "executable shell script (#!)"
+    return None
+
+
+def _magic_allowed_for_member(
+    magic: str,
+    *,
+    member_ext: str,
+    plat_low: str,
+    allow_pc: bool,
+    inside_archive: bool,
+) -> bool:
+    if allow_pc:
+        return True
+    if magic == "ELF executable" and plat_low in ELF_NATIVE_CONSOLE_PLATFORMS:
+        return member_ext not in BLOCKED_EXECUTABLE_EXTENSIONS
+    if plat_low in DOS_PLATFORMS:
+        # Windows PE binaries disguised as an archive (.zip) are NEVER allowed;
+        # classic 16-bit DOS MZ headers inside native DOS archive members (.exe/.com)
+        # or non-PE DOS binary payloads are allowed.
+        if magic == "Windows PE executable":
+            return inside_archive and member_ext in DOS_NATIVE_ARCHIVE_EXTENSIONS
+        if magic == "Windows PE/MZ executable":
+            if inside_archive:
+                return member_ext in DOS_NATIVE_ARCHIVE_EXTENSIONS
+            return True
+    return False
+
+
+def _check_archive_member(
+    archive_name: str,
+    member_name: str,
+    header: bytes,
+    *,
+    platform: str | None,
+    plat_low: str,
+    allow_pc: bool,
+) -> tuple[str, str] | None:
+    disguised = _has_disguised_double_ext(member_name)
+    if disguised:
+        return (
+            f"Blocked archive {archive_name!r}: member {member_name!r} has {disguised}.",
+            "disguised_executable",
+        )
+    mext = PurePosixPath(member_name.replace("\\", "/").lower()).suffix
+    if mext in BLOCKED_EXECUTABLE_EXTENSIONS and not allow_pc:
+        if not (plat_low in DOS_PLATFORMS and mext in DOS_NATIVE_ARCHIVE_EXTENSIONS):
+            return (
+                f"Blocked archive {archive_name!r}: unexpected executable member {member_name!r} "
+                f"for platform {platform or 'unknown'}.",
+                "archive_executable",
+            )
+    mmagic = _detect_magic(header)
+    if mmagic and not _magic_allowed_for_member(
+        mmagic,
+        member_ext=mext,
+        plat_low=plat_low,
+        allow_pc=allow_pc,
+        inside_archive=True,
+    ):
+        return (
+            f"Blocked archive {archive_name!r}: member {member_name!r} contains {mmagic}.",
+            "archive_executable_magic",
+        )
     return None
 
 
@@ -132,7 +251,7 @@ def inspect_downloaded_file(
     plugin_slug: str | None = None,
     unlink_on_block: bool = True,
 ) -> PayloadVerdict:
-    """Post-download inspection of filename, magic bytes, and archive members."""
+    """Post-download inspection of filename, outer magic bytes, and archive members."""
     target = Path(path)
     name_verdict = check_target(filename=target.name, platform=platform, plugin_slug=plugin_slug)
     if not name_verdict.allowed:
@@ -147,76 +266,90 @@ def inspect_downloaded_file(
     plat_low = (platform or "").strip().lower()
     ext = target.suffix.lower()
 
-    if ext not in _ARCHIVE_EXTENSIONS and not allow_pc:
-        try:
-            with target.open("rb") as fh:
-                head = fh.read(16)
-        except OSError:
-            head = b""
-        magic = _detect_magic(head)
-        if magic and not (magic.startswith("Windows PE") and plat_low in _NON_EXEC_MZ_PLATFORMS):
-            if unlink_on_block:
-                target.unlink(missing_ok=True)
-            return PayloadVerdict(
-                False,
-                f"Blocked {target.name!r}: detected {magic} inside non-installer ROM payload.",
-                "executable_magic",
-            )
+    # ALWAYS inspect outer file magic BEFORE trusting an archive suffix (CWE-646).
+    try:
+        with target.open("rb") as fh:
+            full_head = fh.read(4096)
+    except OSError as exc:
+        if unlink_on_block:
+            target.unlink(missing_ok=True)
+        return PayloadVerdict(False, f"Blocked unreadable file {target.name!r}: {exc}", "unreadable_file")
+
+    head = full_head[:16]
+    outer_magic = _detect_magic(head, full_head=full_head)
+    if outer_magic and not _magic_allowed_for_member(
+        outer_magic,
+        member_ext=ext,
+        plat_low=plat_low,
+        allow_pc=allow_pc,
+        inside_archive=False,
+    ):
+        if unlink_on_block:
+            target.unlink(missing_ok=True)
+        return PayloadVerdict(
+            False,
+            f"Blocked {target.name!r}: detected {outer_magic} inside non-installer ROM payload.",
+            "executable_magic",
+        )
 
     block_reason: str | None = None
     block_code = "ok"
-    if ext == ".zip" and zipfile.is_zipfile(target):
+
+    is_zip_bytes = head.startswith(_ZIP_MAGIC) or zipfile.is_zipfile(target)
+    if ext == ".zip" and is_zip_bytes:
         try:
             with zipfile.ZipFile(target, "r") as zf:
                 for info in zf.infolist():
                     if info.is_dir():
                         continue
-                    member = info.filename
-                    disguised = _has_disguised_double_ext(member)
-                    if disguised:
-                        block_reason = f"Blocked archive {target.name!r}: member {member!r} has {disguised}."
-                        block_code = "disguised_executable"
-                        break
-                    mext = PurePosixPath(member.lower()).suffix
-                    if mext in BLOCKED_EXECUTABLE_EXTENSIONS and not allow_pc and plat_low not in _NON_EXEC_MZ_PLATFORMS:
-                        block_reason = (
-                            f"Blocked archive {target.name!r}: unexpected executable member {member!r} "
-                            f"for platform {platform or 'unknown'}."
-                        )
-                        block_code = "archive_executable"
-                        break
-                    if not allow_pc and plat_low not in _NON_EXEC_MZ_PLATFORMS and info.file_size > 0:
+                    mhead = b""
+                    if info.file_size > 0:
                         with zf.open(info, "r") as mf:
-                            mhead = mf.read(16)
-                        mmagic = _detect_magic(mhead)
-                        if mmagic:
-                            block_reason = (
-                                f"Blocked archive {target.name!r}: member {member!r} contains {mmagic}."
-                            )
-                            block_code = "archive_executable_magic"
-                            break
-        except (zipfile.BadZipFile, OSError):
-            pass
-    elif ext in (".tar", ".tgz", ".tbz2", ".txz"):
+                            mhead = mf.read(512)
+                    hit = _check_archive_member(
+                        target.name,
+                        info.filename,
+                        mhead,
+                        platform=platform,
+                        plat_low=plat_low,
+                        allow_pc=allow_pc,
+                    )
+                    if hit:
+                        block_reason, block_code = hit
+                        break
+        except (zipfile.BadZipFile, OSError, RuntimeError, ValueError) as exc:
+            block_reason = f"Blocked {target.name!r}: could not inspect ZIP archive ({exc})."
+            block_code = "corrupt_archive"
+    elif _is_tar_name(target.name) and (
+        head.startswith(_COMPRESSED_TAR_MAGIC) or full_head[257:262] == b"ustar" or tarfile.is_tarfile(target)
+    ):
         try:
             with tarfile.open(target, "r:*") as tf:
                 for member in tf.getmembers():
                     if not member.isfile():
                         continue
-                    disguised = _has_disguised_double_ext(member.name)
-                    if disguised:
-                        block_reason = f"Blocked archive {target.name!r}: member {member.name!r} has {disguised}."
-                        block_code = "disguised_executable"
+                    mhead = b""
+                    if member.size > 0:
+                        extracted = tf.extractfile(member)
+                        if extracted is not None:
+                            try:
+                                mhead = extracted.read(512)
+                            finally:
+                                extracted.close()
+                    hit = _check_archive_member(
+                        target.name,
+                        member.name,
+                        mhead,
+                        platform=platform,
+                        plat_low=plat_low,
+                        allow_pc=allow_pc,
+                    )
+                    if hit:
+                        block_reason, block_code = hit
                         break
-                    mext = PurePosixPath(member.name.lower()).suffix
-                    if mext in BLOCKED_EXECUTABLE_EXTENSIONS and not allow_pc and plat_low not in _NON_EXEC_MZ_PLATFORMS:
-                        block_reason = (
-                            f"Blocked archive {target.name!r}: unexpected executable member {member.name!r}."
-                        )
-                        block_code = "archive_executable"
-                        break
-        except (tarfile.TarError, OSError):
-            pass
+        except (tarfile.TarError, OSError, EOFError, ValueError) as exc:
+            block_reason = f"Blocked {target.name!r}: could not inspect TAR archive ({exc})."
+            block_code = "corrupt_archive"
 
     if block_reason:
         if unlink_on_block:

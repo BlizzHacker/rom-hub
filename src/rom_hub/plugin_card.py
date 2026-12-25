@@ -43,7 +43,7 @@ CAPABILITY_GUIDE: dict[str, tuple[str, list[str]]] = {
     ]),
     "importer": ("Downloads what it finds", [
         "Grabbing a result imports safely through ROM Hub (executables and disguised installers are automatically blocked for console ROMs).",
-        "You can also hand resolved links to JDownloader 2 or open them in your Browser.",
+        "Copy or hand off resolved links in your host app (such as ROMarr's JDownloader 2 or Browser handoff) when you prefer manual downloading.",
         "Needs a ROM Hub download client. Use \"Set up ROM Hub downloads\" on the plugins page if you have none.",
     ]),
     "metadata": ("Adds details to games already in your library", [
@@ -196,13 +196,22 @@ def build(*, slug: str, manifest=None, entry=None, readme: str = "",
     repository = str(entry_d.get("repository") or "")
     delivery_modes: list[str] = []
     if "importer" in capabilities:
-        delivery_modes.extend(["import", "jdownloader"])
+        delivery_modes.append("import")
     if "torrent" in capabilities:
         delivery_modes.append("torrent")
-    if "stream" in capabilities or "search" in capabilities:
+    if "stream" in capabilities:
         delivery_modes.append("browser")
     from .safety import INSTALLER_CAPABLE_PLUGINS
+    has_importer = "importer" in capabilities
     allows_installers = slug.strip().lower() in INSTALLER_CAPABLE_PLUGINS
+    if has_importer and allows_installers:
+        safety_mode = "pc-installer-scanned"
+    elif has_importer:
+        safety_mode = "strict-rom-only"
+    elif "cores" in capabilities or "assets" in capabilities or "firmware" in capabilities:
+        safety_mode = "tool-or-asset-unscanned"
+    else:
+        safety_mode = "no-direct-import"
     return {
         "slug": slug,
         "name": getattr(manifest, "name", "") or entry_d.get("name") or slug,
@@ -215,9 +224,10 @@ def build(*, slug: str, manifest=None, entry=None, readme: str = "",
         "capabilities": capabilities,
         "delivery_modes": delivery_modes,
         "safety": {
-            "mode": "pc-installer-scanned" if allows_installers else "strict-rom-only",
+            "mode": safety_mode,
+            "inspects_imports": has_importer,
             "allows_installers": allows_installers,
-            "blocks_executables": not allows_installers,
+            "blocks_executables": has_importer and not allows_installers,
         },
         "guide": [{"capability": c, "title": CAPABILITY_GUIDE[c][0], "steps": CAPABILITY_GUIDE[c][1]}
                   for c in capabilities if c in CAPABILITY_GUIDE],
