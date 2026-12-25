@@ -42,7 +42,8 @@ CAPABILITY_GUIDE: dict[str, tuple[str, list[str]]] = {
         "Eligible downloads can appear in Interactive Search and be grabbed from Wanted.",
     ]),
     "importer": ("Downloads what it finds", [
-        "Grabbing one of its results downloads through ROM Hub, then ROMarr imports it into your library.",
+        "Grabbing a result imports safely through ROM Hub (executables and disguised installers are automatically blocked for console ROMs).",
+        "You can also hand resolved links to JDownloader 2 or open them in your Browser.",
         "Needs a ROM Hub download client. Use \"Set up ROM Hub downloads\" on the plugins page if you have none.",
     ]),
     "metadata": ("Adds details to games already in your library", [
@@ -193,6 +194,15 @@ def build(*, slug: str, manifest=None, entry=None, readme: str = "",
     version = getattr(manifest, "version", "") or ""
     listed = str(entry_d.get("version") or "")
     repository = str(entry_d.get("repository") or "")
+    delivery_modes: list[str] = []
+    if "importer" in capabilities:
+        delivery_modes.extend(["import", "jdownloader"])
+    if "torrent" in capabilities:
+        delivery_modes.append("torrent")
+    if "stream" in capabilities or "search" in capabilities:
+        delivery_modes.append("browser")
+    from .safety import INSTALLER_CAPABLE_PLUGINS
+    allows_installers = slug.strip().lower() in INSTALLER_CAPABLE_PLUGINS
     return {
         "slug": slug,
         "name": getattr(manifest, "name", "") or entry_d.get("name") or slug,
@@ -203,6 +213,12 @@ def build(*, slug: str, manifest=None, entry=None, readme: str = "",
         "catalogue_version": listed,
         "update_available": bool(installed) and update_available(version, listed),
         "capabilities": capabilities,
+        "delivery_modes": delivery_modes,
+        "safety": {
+            "mode": "pc-installer-scanned" if allows_installers else "strict-rom-only",
+            "allows_installers": allows_installers,
+            "blocks_executables": not allows_installers,
+        },
         "guide": [{"capability": c, "title": CAPABILITY_GUIDE[c][0], "steps": CAPABILITY_GUIDE[c][1]}
                   for c in capabilities if c in CAPABILITY_GUIDE],
         "settings": settings,

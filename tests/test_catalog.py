@@ -502,7 +502,16 @@ def test_a_plugin_that_can_import_nothing_playable_says_so_in_the_directory():
         for e in load_catalog(CATALOG_PATH)
         if playability_fit(e).verdict == "catalogue-only"
     ]
-    assert sorted(catalogue_only) == ["if-archive", "itch-io", "scummvm-freeware"]
+    assert sorted(catalogue_only) == [
+        "arduboy-collection",
+        "hb-app-store",
+        "if-archive",
+        "itch-io",
+        "msxdev",
+        "pico8-bbs",
+        "scummvm-freeware",
+        "wasm4",
+    ]
     assert "**none** — catalogue only" in md
 
 

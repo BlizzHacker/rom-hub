@@ -373,6 +373,11 @@ NO_EQUIVALENT: dict[str, str] = {
         "`videopac-g7400`, which is the *later* machine and equally "
         "coreless, so there is not even a wrong answer available here"
     ),
+    "pico-8": (
+        "a fantasy console by Lexaloffle. Its .p8.png cartridges run on "
+        "PICO-8 or FAKE-08 rather than an EmulatorJS core, though BBS entries "
+        "expose direct web play via stream"
+    ),
     "pokemon-mini": (
         "the Pokemon mini. Its cartridges are not Game Boy cartridges and "
         "no Game Boy core reads them"
@@ -423,6 +428,7 @@ NO_EQUIVALENT: dict[str, str] = {
         "runtime, and no hardware to substitute"
     ),
     "wii": "the Wii. No core in the map, and no other Nintendo slug is one",
+    "wiiu": "the Wii U. No core in the map, and no other Nintendo slug is one",
     "win": "a Windows executable, not a console or home-computer ROM",
     "xbox": "the original Xbox. No core in the map",
     "xbox360": "the Xbox 360. No core in the map",
