@@ -167,16 +167,20 @@ and neither can this directory change it for you.
 | Source | Author (Repository) | Version | Last update | Install | Capabilities | Backends | Playable | Flags | Network |
 |---|---|---|---|---|---|---|---|---|---|
 | ❗ [Aminet (Amiga)](https://git.romarr.app/romarr/rom-hub-aminet) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-aminet)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-aminet/archive/v0.2.1.tar.gz) | `importer`, `search` | Gaseous* · Retrom* · RomM | all 1 | — | `aminet.net` |
-| ✔ [Archive.org](https://git.romarr.app/romarr/rom-hub-archive-org) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-archive-org)) | 0.4.1 | 2026-12-06 | [`v0.4.1` tarball](https://git.romarr.app/romarr/rom-hub-archive-org/archive/v0.4.1.tar.gz) | `search`, `importer`, `metadata`, `stream`, `census` | Gaseous! · Retrom* · RomM | 37 of 64, 1 needs netplay | — | `archive.org`, `*.archive.org` |
+| ✔ [Archive.org](https://git.romarr.app/romarr/rom-hub-archive-org) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-archive-org)) | 0.6.0 | 2026-12-24 | [`v0.6.0` tarball](https://git.romarr.app/romarr/rom-hub-archive-org/archive/v0.6.0.tar.gz) | `search`, `importer`, `metadata`, `stream`, `census` | Gaseous! · Retrom* · RomM | 37 of 64, 1 needs netplay | — | `archive.org`, `*.archive.org` |
+| ✔ [Arduboy Community Collection](https://git.romarr.app/romarr/rom-hub-arduboy-collection) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-arduboy-collection)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-arduboy-collection/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | **none** — catalogue only (1) | — | `arduboy.ried.cl`, `raw.githubusercontent.com` |
 | ✔ [Compressatorium (batch decompression)](https://git.romarr.app/romarr/rom-hub-compressatorium) | BlizzHacker (Compressatorium by pacnpal) ([repo](https://git.romarr.app/romarr/rom-hub-compressatorium)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-compressatorium/archive/v0.1.0.tar.gz) | `cores` | Gaseous · Retrom · RomM | — | — | `api.github.com`, `raw.githubusercontent.com` |
 | ✔ [CurseForge Mods & Addons](https://git.romarr.app/romarr/rom-hub-curseforge) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-curseforge)) | 0.1.0 | 2026-12-21 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-curseforge/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | **API key required** (kept out of the Hub's plain config as a `secret`; `rom-hub plugin secret list` says what that protects on your host) | `api.curseforge.com`, `www.curseforge.com`, `edge.forgecdn.net`, `mediafilez.forgecdn.net`, `*.forgecdn.net` |
 | ❗ [Demozoo (demoscene)](https://git.romarr.app/romarr/rom-hub-demozoo) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-demozoo)) | 0.3.0 | 2026-12-21 | [`v0.3.0` tarball](https://git.romarr.app/romarr/rom-hub-demozoo/archive/v0.3.0.tar.gz) | `importer`, `metadata`, `search` | Gaseous! · Retrom* · RomM | 27 of 46, 2 need netplay | **API key required** (kept out of the Hub's plain config as a `secret`; `rom-hub plugin secret list` says what that protects on your host) | `demozoo.org`, `media.demozoo.org`, `files.scene.org`, `archive.scene.org`, `fujiology.org` |
 | ✔ [Discover Discords](https://git.romarr.app/romarr/rom-hub-discover-discords) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-discover-discords)) | 1.2.1 | 2026-12-07 | [`v1.2.1` tarball](https://git.romarr.app/romarr/rom-hub-discover-discords/archive/v1.2.1.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `www.speedrun.com`, `discord.com` |
+| ✔ [DOSGames.com (Freeware & Shareware)](https://git.romarr.app/romarr/rom-hub-dosgames) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-dosgames)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-dosgames/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | all 1 | — | `dosgames.com` |
 | ✔ [eXo2romm (eXoDOS to RomM Repackager)](https://git.romarr.app/romarr/rom-hub-exo2romm) | derkommutator / BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-exo2romm)) | 0.2.0 | 2026-12-21 | [`v0.2.0` tarball](https://git.romarr.app/romarr/rom-hub-exo2romm/archive/v0.2.0.tar.gz) | `cores` | Gaseous · Retrom · RomM | n/a (imports nothing) | — | `api.github.com`, `github.com`, `raw.githubusercontent.com` |
+| ✔ [ForTheUsers Homebrew App Store](https://git.romarr.app/romarr/rom-hub-hb-app-store) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-hb-app-store)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-hb-app-store/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | **none** — catalogue only (2) | — | `switch.cdn.fortheusers.org`, `wiiu.cdn.fortheusers.org` |
 | ✔ [Game Communities](https://git.romarr.app/romarr/rom-hub-game-communities) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-communities)) | 1.1.0 | 2026-12-21 | [`v1.1.0` tarball](https://git.romarr.app/romarr/rom-hub-game-communities/archive/v1.1.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `www.pcgamingwiki.com`, `strategywiki.org`, `store.steampowered.com`, `www.speedrun.com` |
 | ✔ [Game Manuals & Strategy Guides (Archive.org)](https://git.romarr.app/romarr/rom-hub-game-manuals) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-manuals)) | 0.2.0 | 2026-12-21 | [`v0.2.0` tarball](https://git.romarr.app/romarr/rom-hub-game-manuals/archive/v0.2.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `archive.org`, `*.archive.org` |
 | ✔ [Game Trailers](https://git.romarr.app/romarr/rom-hub-game-trailers) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-game-trailers)) | 1.0.0 | 2026-12-07 | [`v1.0.0` tarball](https://git.romarr.app/romarr/rom-hub-game-trailers/archive/v1.0.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `store.steampowered.com`, `archive.org` |
 | ✔ [GameBanana Mods, Skins & Tools](https://git.romarr.app/romarr/rom-hub-gamebanana) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamebanana)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-gamebanana/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `gamebanana.com`, `*.gamebanana.com` |
+| ✔ [GameBrew Homebrew Wiki](https://git.romarr.app/romarr/rom-hub-gamebrew) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamebrew)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-gamebrew/archive/v0.1.0.tar.gz) | `search`, `stream` | Gaseous · Retrom · RomM | n/a (imports nothing) | **cannot import** (every import is refused) | `www.gamebrew.org` |
 | ❗ [GameFAQs Guides & FAQs](https://git.romarr.app/romarr/rom-hub-gamefaqs) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamefaqs)) | 0.1.1 | 2026-12-06 | [`v0.1.1` tarball](https://git.romarr.app/romarr/rom-hub-gamefaqs/archive/v0.1.1.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `gamefaqs.gamespot.com` |
 | ✔ [gamesgamesgamesgamesgames (Video Game Lexicons, HappyView & Cartridge Studio)](https://git.romarr.app/romarr/rom-hub-gamesgames) | gamesgamesgamesgamesgames / BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-gamesgames)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-gamesgames/archive/v0.1.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `api.github.com`, `raw.githubusercontent.com`, `bsky.social` |
 | ✔ [GitHub Open-Source Games, Engines & Bots](https://git.romarr.app/romarr/rom-hub-github-games) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-github-games)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-github-games/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `api.github.com`, `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `codeload.github.com` |
@@ -194,17 +198,23 @@ and neither can this directory change it for you.
 | ❗ [Ludusavi (save locations)](https://git.romarr.app/romarr/rom-hub-ludusavi) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-ludusavi)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-ludusavi/archive/v0.2.1.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | n/a (imports nothing) | — | `raw.githubusercontent.com` |
 | ❗ [ModDB Mods, Addons & Total Conversions](https://git.romarr.app/romarr/rom-hub-moddb) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-moddb)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-moddb/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `www.moddb.com`, `moddb.com`, `media.moddb.com`, `*.moddb.com` |
 | ✔ [Modrinth Mods, Modpacks & Shaders](https://git.romarr.app/romarr/rom-hub-modrinth) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-modrinth)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-modrinth/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `api.modrinth.com`, `cdn.modrinth.com`, `modrinth.com` |
+| ✔ [MSXdev Homebrew Contest](https://git.romarr.app/romarr/rom-hub-msxdev) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-msxdev)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-msxdev/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | **none** — catalogue only (1) | — | `www.msxdev.org` |
 | ❗ [Nexus Mods](https://git.romarr.app/romarr/rom-hub-nexusmods) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-nexusmods)) | 0.1.0 | 2026-12-21 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-nexusmods/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `api.nexusmods.com`, `www.nexusmods.com`, `cf-files.nexusmods.com`, `*.nexusmods.com` |
 | ✔ [Open BIOS](https://git.romarr.app/romarr/rom-hub-open-bios) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-open-bios)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-open-bios/archive/v0.2.1.tar.gz) | `firmware` | Gaseous* · Retrom* · RomM | n/a (imports nothing) | — | `raw.githubusercontent.com`, `github.com`, `release-assets.githubusercontent.com` |
 | ✔ [OpenVGDB](https://git.romarr.app/romarr/rom-hub-openvgdb) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-openvgdb)) | 0.3.1 | 2026-12-06 | [`v0.3.1` tarball](https://git.romarr.app/romarr/rom-hub-openvgdb/archive/v0.3.1.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | n/a (imports nothing) | — | `raw.githubusercontent.com`, `gamefaqs.gamespot.com`, `github.com`, `release-assets.githubusercontent.com` |
+| ✔ [PCGamingWiki Fixes & Guides](https://git.romarr.app/romarr/rom-hub-pcgamingwiki) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-pcgamingwiki)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-pcgamingwiki/archive/v0.1.0.tar.gz) | `search`, `stream` | Gaseous · Retrom · RomM | n/a (imports nothing) | **cannot import** (every import is refused) | `www.pcgamingwiki.com` |
+| ✔ [PICO-8 Lexaloffle BBS](https://git.romarr.app/romarr/rom-hub-pico8-bbs) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-pico8-bbs)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-pico8-bbs/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | **none** — catalogue only (1) | — | `www.lexaloffle.com` |
+| ✔ [Pouët.net Demoscene](https://git.romarr.app/romarr/rom-hub-pouet) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-pouet)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-pouet/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | 9 of 13 | — | `api.pouet.net`, `www.pouet.net`, `files.scene.org`, `archive.scene.org` |
 | ✔ [RecompLauncher Bridge](https://git.romarr.app/romarr/rom-hub-recomplauncher) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-recomplauncher)) | 1.1.0 | 2026-12-08 | [`v1.1.0` tarball](https://git.romarr.app/romarr/rom-hub-recomplauncher/archive/v1.1.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | — | — | `recomplauncher.com` |
 | ❗ [RetroAchievements](https://git.romarr.app/romarr/rom-hub-retroachievements) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-retroachievements)) | 0.4.0 | 2026-12-21 | [`v0.4.0` tarball](https://git.romarr.app/romarr/rom-hub-retroachievements/archive/v0.4.0.tar.gz) | `metadata` | ~~Gaseous~~ · Retrom · RomM | n/a (imports nothing) | **API key required** (kept out of the Hub's plain config as a `secret`; `rom-hub plugin secret list` says what that protects on your host) | `retroachievements.org` |
 | ✔ [RetroArch controller profiles](https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig)) | 0.3.0 | 2026-12-21 | [`v0.3.0` tarball](https://git.romarr.app/romarr/rom-hub-retroarch-autoconfig/archive/v0.3.0.tar.gz) | `assets` | Gaseous · Retrom · RomM | — | — | `api.github.com`, `raw.githubusercontent.com` |
 | ✔ [ScummVM freeware games](https://git.romarr.app/romarr/rom-hub-scummvm-freeware) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-scummvm-freeware)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-scummvm-freeware/archive/v0.2.1.tar.gz) | `importer`, `metadata`, `search` | Gaseous! · Retrom* · RomM | **none** — catalogue only (1) | — | `downloads.scummvm.org` |
+| ✔ [SMW Central Patches](https://git.romarr.app/romarr/rom-hub-smwcentral) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-smwcentral)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-smwcentral/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | all 3 | — | `www.smwcentral.net`, `dl.smwcentral.net` |
 | ✔ [Standalone emulators (GitHub releases)](https://git.romarr.app/romarr/rom-hub-emulators) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-emulators)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-emulators/archive/v0.2.1.tar.gz) | `cores` | Gaseous · Retrom · RomM | — | — | `api.github.com`, `github.com`, `release-assets.githubusercontent.com` |
 | ✔ [StrategyWiki Walkthroughs](https://git.romarr.app/romarr/rom-hub-strategywiki) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-strategywiki)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-strategywiki/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `strategywiki.org` |
 | ✔ [Thunderstore Game Mods (100+ Games)](https://git.romarr.app/romarr/rom-hub-thunderstore) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-thunderstore)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-thunderstore/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `thunderstore.io`, `cdn.thunderstore.io`, `*.thunderstore.io` |
 | ✔ [Universal-DB (3DS/DS homebrew)](https://git.romarr.app/romarr/rom-hub-universal-db) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-universal-db)) | 0.2.1 | 2026-12-06 | [`v0.2.1` tarball](https://git.romarr.app/romarr/rom-hub-universal-db/archive/v0.2.1.tar.gz) | `importer`, `metadata`, `search` | Gaseous! · Retrom* · RomM | 1 of 2, 1 needs netplay | — | `db.universal-team.net`, `github.com`, `*.githubusercontent.com`, `gitlab.com`, `codeberg.org`, `gbatemp.net`, `cdn.classicube.net`, `apotrisstorage.blob.core.windows.net` |
+| ✔ [WASM-4 Fantasy Console](https://git.romarr.app/romarr/rom-hub-wasm4) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-wasm4)) | 0.1.0 | 2026-12-25 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-wasm4/archive/v0.1.0.tar.gz) | `importer`, `search`, `stream` | Gaseous* · Retrom* · RomM | **none** — catalogue only (1) | — | `wasm4.org` |
 | ✔ [YouTube Game Tutorials & Walkthroughs](https://git.romarr.app/romarr/rom-hub-youtube-tutorials) | BlizzHacker ([repo](https://git.romarr.app/romarr/rom-hub-youtube-tutorials)) | 0.1.0 | 2026-12-06 | [`v0.1.0` tarball](https://git.romarr.app/romarr/rom-hub-youtube-tutorials/archive/v0.1.0.tar.gz) | `search`, `importer`, `stream` | Gaseous* · Retrom* · RomM | — | — | `www.youtube.com`, `www.googleapis.com`, `i.ytimg.com` |
 
 **Reading the Playable column.** A ROM is only playable if the library's web player has an emulator core for its platform, and the player's list of those is shorter than the library's list of platforms. A ROM filed under a platform with no core imports cleanly, appears in the library with its cover and metadata, and does nothing at all when clicked — so this column says, per plugin, how many of the platforms it can import to will actually start. `none — catalogue only` is not a broken plugin: interactive fiction, ScummVM games and PC downloads are real things to keep in a library, and the Hub warns at import rather than refusing. `n/a (imports nothing)` is a metadata, asset, core or firmware plugin, which files no ROM and therefore cannot file an unplayable one.
@@ -242,6 +252,20 @@ Searches Internet Archive software collections and individual files/ZIP members 
 **Backends.** Fully usable against RomM. *Gaseous:* `metadata` cannot run — the backend does not write metadata, so the Hub refuses up front rather than doing the work and discarding it; `importer` runs without collections — the operation completes and the skip is reported; `census`, `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `census`, `search`, `stream` are unaffected.
 
 **Network requested.** `archive.org`, `*.archive.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ Arduboy Community Collection — `arduboy-collection`
+
+Searches Erwin's curated Arduboy Community Collection (300+ free Arduboy homebrew games) with direct .hex ROM import, JDownloader 2 handoff, and browser links.
+
+**Source terms.** Public community-curated directory of free Arduboy homebrew titles published by their authors on arduboy.ried.cl and GitHub. Each game retains its own listed licence (MIT, GPL, CC, or freeware).
+
+**Comments.** Zero API key required. Supports optional genre filtering and strict ROM-only payload checking (.hex binaries only).
+
+**Playability.** **Nothing this plugin imports can be played in the web player.** `arduboy` has no EmulatorJS core in RomM 4.9.2. A ROM filed there imports, appears in the library and does nothing when played — which is a fine thing to want from a catalogue, and the reason the Hub warns rather than refuses.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `arduboy.ried.cl`, `raw.githubusercontent.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ✔ Compressatorium (batch decompression) — `compressatorium`
 
@@ -303,6 +327,20 @@ Discover 1,200+ curated & live-verified Discord communities for any game or your
 
 **Network requested.** `www.speedrun.com`, `discord.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
+### ✔ DOSGames.com (Freeware & Shareware) — `dosgames`
+
+Searches classic freeware and shareware MS-DOS games hosted on DOSGames.com, resolving direct .zip archives and browser play pages.
+
+**Source terms.** DOSGames.com hosts freeware, shareware, and legally free classic MS-DOS titles with publisher/author permission for free distribution.
+
+**Comments.** Zero API key required. Resolves direct dosgames.com/files/*.zip downloads for ROM Hub import, JDownloader 2, or browser play.
+
+**Playability.** Everything this plugin imports can be played: its one platform has an EmulatorJS core in RomM 4.9.2.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `dosgames.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
 ### ✔ eXo2romm (eXoDOS to RomM Repackager) — `exo2romm`
 
 Repackages eXoDOS game zips for standalone RomM / ROMarr playback by rewriting pack-root .\eXoDOS\<game> dosbox.conf mounts cleanly. Credits derkommutator (inspired to assist with more users having this).
@@ -316,6 +354,20 @@ Repackages eXoDOS game zips for standalone RomM / ROMarr playback by rewriting p
 **Backends.** Everything this plugin declares works against all 3 supported library servers (Gaseous, Retrom, RomM).
 
 **Network requested.** `api.github.com`, `github.com`, `raw.githubusercontent.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ ForTheUsers Homebrew App Store — `hb-app-store`
+
+Searches the ForTheUsers public Homebrew App Store repositories for open-source Nintendo Switch and Wii U homebrew packages, supporting direct import, JDownloader 2, and browser handoff.
+
+**Source terms.** ForTheUsers publishes open-source Nintendo Switch and Wii U homebrew packages via public repo.json feeds with author permission; each package carries its own licence.
+
+**Comments.** Zero API key required. Supports filtering consoles to switch, wiiu, or both.
+
+**Playability.** **Nothing this plugin imports can be played in the web player.** `switch`, `wiiu` have no EmulatorJS core in RomM 4.9.2. ROMs filed there import, appear in the library and do nothing when played — which is a fine thing to want from a catalogue, and the reason the Hub warns rather than refuses.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `switch.cdn.fortheusers.org`, `wiiu.cdn.fortheusers.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ✔ Game Communities — `game-communities`
 
@@ -372,6 +424,22 @@ Searches GameBanana API v11 for game mods, skins, maps, bots, and modding tools,
 **Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
 
 **Network requested.** `gamebanana.com`, `*.gamebanana.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ GameBrew Homebrew Wiki — `gamebrew`
+
+> **cannot import** (every import is refused)
+
+Searches the GameBrew Homebrew Wiki MediaWiki API for Nintendo DS, 3DS, Switch, Wii, Wii U, GBA, and PSP homebrew documentation and release pages.
+
+**Source terms.** GameBrew is a public community homebrew wiki serving MediaWiki OpenSearch JSON; this plugin opens documentation pages in the browser and never downloads third-party binaries directly.
+
+**Comments.** Browser-handoff reference catalog across Nintendo and PlayStation homebrew wikis.
+
+**Playability.** This plugin imports nothing — it covers 9 platforms to enrich or equip ROMs that reached the library some other way, so a platform with no emulator core costs nothing here. Whether those ROMs play is decided by whichever plugin imported them.
+
+**Backends.** Everything this plugin declares works against all 3 supported library servers (Gaseous, Retrom, RomM).
+
+**Network requested.** `www.gamebrew.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ❗ GameFAQs Guides & FAQs — `gamefaqs`
 
@@ -613,6 +681,20 @@ Searches Modrinth open API v2 for Minecraft mods, modpacks, shaders, and plugins
 
 **Network requested.** `api.modrinth.com`, `cdn.modrinth.com`, `modrinth.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
+### ✔ MSXdev Homebrew Contest — `msxdev`
+
+Searches the annual MSXdev homebrew game contest via its public WordPress REST API, resolving official .zip and .rom downloads for MSX systems.
+
+**Source terms.** MSXdev publishes free homebrew contest entries submitted by their authors for public download via msxdev.org.
+
+**Comments.** Zero API key required. Extracts direct .zip/.rom/.dsk release downloads hosted on msxdev.org.
+
+**Playability.** **Nothing this plugin imports can be played in the web player.** `msx` has no EmulatorJS core in RomM 4.9.2. A ROM filed there imports, appears in the library and does nothing when played — which is a fine thing to want from a catalogue, and the reason the Hub warns rather than refuses.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `www.msxdev.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
 ### ❗ Nexus Mods — `nexusmods`
 
 Searches Nexus Mods anonymously via GraphQL v2, one game per search: prefix the query with the game's Nexus domain (skyrimspecialedition:SkyUI) or set game_domain (default Diablo II: Resurrected). Downloads use v1 API files for Premium keys or a browser stream fallback.
@@ -654,6 +736,50 @@ Proposes a curated title — `Tetris`, not `Tetris (World) (Rev A)` — the rele
 **Backends.** Fully usable against Retrom, RomM. *Gaseous:* `metadata` cannot run — the backend does not write metadata, so the Hub refuses up front rather than doing the work and discarding it.
 
 **Network requested.** `raw.githubusercontent.com`, `gamefaqs.gamespot.com`, `github.com`, `release-assets.githubusercontent.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ PCGamingWiki Fixes & Guides — `pcgamingwiki`
+
+> **cannot import** (every import is refused)
+
+Searches PCGamingWiki via MediaWiki OpenSearch API for PC game fixes, widescreen patches, save-file paths, and controller guides.
+
+**Source terms.** PCGamingWiki content is published under CC BY-NC-SA 3.0; this read-only plugin opens verified wiki articles in your browser.
+
+**Comments.** Browser-handoff reference catalog for PC and DOS compatibility guides.
+
+**Playability.** This plugin imports nothing — it covers 4 platforms to enrich or equip ROMs that reached the library some other way, so a platform with no emulator core costs nothing here. Whether those ROMs play is decided by whichever plugin imported them.
+
+**Backends.** Everything this plugin declares works against all 3 supported library servers (Gaseous, Retrom, RomM).
+
+**Network requested.** `www.pcgamingwiki.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ PICO-8 Lexaloffle BBS — `pico8-bbs`
+
+Searches public community PICO-8 cartridges on the Lexaloffle BBS, resolving direct .p8.png cart downloads and instant browser play links.
+
+**Source terms.** Lexaloffle BBS hosts public community-published PICO-8 cartridges (CC4-BY-NC-SA unless noted by the author) with official .p8.png cart downloads and browser play.
+
+**Comments.** Zero API key required. Imports .p8.png cartridges directly or launches instant play in the browser.
+
+**Playability.** **Nothing this plugin imports can be played in the web player.** `pico-8` has no EmulatorJS core in RomM 4.9.2. A ROM filed there imports, appears in the library and does nothing when played — which is a fine thing to want from a catalogue, and the reason the Hub warns rather than refuses.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `www.lexaloffle.com` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ Pouët.net Demoscene — `pouet`
+
+Searches the Pouët.net public demoscene API for free retro demos, intros, and minigames across C64, Amiga, Atari ST, DOS, NES, SNES, GBA, and PlayStation.
+
+**Source terms.** Pouët.net and Scene.org host free non-commercial demoscene productions published by their creators via public APIs.
+
+**Comments.** Zero API key required. Imports Scene.org archives directly (or sends to JDownloader 2) and hands external mirrors cleanly to Browser.
+
+**Playability.** 9 of 13 platforms play out of the box. `atari-st`, `msx`, `pico-8`, `tic-80` have no EmulatorJS core in RomM 4.9.2. ROMs filed there import, appear in the library and do nothing when played — which is a fine thing to want from a catalogue, and the reason the Hub warns rather than refuses.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `api.pouet.net`, `www.pouet.net`, `files.scene.org`, `archive.scene.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ✔ RecompLauncher Bridge — `recomplauncher`
 
@@ -713,6 +839,20 @@ Offers the 28 freeware adventure games ScummVM publishes on its own downloads pa
 
 **Network requested.** `downloads.scummvm.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
+### ✔ SMW Central Patches — `smwcentral`
+
+Searches SMW Central's public API for community-authored Super Mario World, Super Mario 64, and Yoshi's Island patch files (.bps/.ips) — patches only, never commercial ROMs.
+
+**Source terms.** SMW Central distributes user-authored binary patch files (.bps/.ips) under community rules and hosts no commercial ROMs. Apply patches only to your own legally dumped ROMs.
+
+**Comments.** Zero API key required. Supports section selection (smwhacks, sm64hacks, yihacks) and strict ROM/patch-only payload checks. Note: imports community .bps/.ips patch archives rather than complete ROMs — apply each patch to a compatible legally dumped ROM before playing on those three platforms' cores.
+
+**Playability.** Everything this plugin imports can be played: all 3 of its platforms have an EmulatorJS core in RomM 4.9.2.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `www.smwcentral.net`, `dl.smwcentral.net` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
 ### ✔ Standalone emulators (GitHub releases) — `emulators`
 
 Lists and installs standalone emulator builds — twelve projects, from DuckStation and mGBA to ares, MAME, xemu and Cemu — from each project's own GitHub releases.
@@ -768,6 +908,20 @@ Filters the whole 400-entry Universal-DB catalogue in one request, imports the a
 **Backends.** Fully usable against RomM. *Gaseous:* `metadata` cannot run — the backend does not write metadata, so the Hub refuses up front rather than doing the work and discarding it; `importer` runs without collections — the operation completes and the skip is reported; `search` is unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search` is unaffected.
 
 **Network requested.** `db.universal-team.net`, `github.com`, `*.githubusercontent.com`, `gitlab.com`, `codeberg.org`, `gbatemp.net`, `cdn.classicube.net`, `apotrisstorage.blob.core.windows.net` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
+
+### ✔ WASM-4 Fantasy Console — `wasm4`
+
+Searches open-source WASM-4 fantasy console cartridges on wasm4.org, resolving direct .wasm cart imports and instant browser play.
+
+**Source terms.** WASM-4 showcases community-submitted open-source/free fantasy console cartridges published at wasm4.org with direct .wasm downloads and web play.
+
+**Comments.** Zero API key required. Imports .wasm carts directly, hands off to JDownloader 2, or launches instant browser play.
+
+**Playability.** **Nothing this plugin imports can be played in the web player.** `wasm-4` has no EmulatorJS core in RomM 4.9.2. A ROM filed there imports, appears in the library and does nothing when played — which is a fine thing to want from a catalogue, and the reason the Hub warns rather than refuses.
+
+**Backends.** Fully usable against RomM. *Gaseous:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected. *Retrom:* `importer` runs without collections — the operation completes and the skip is reported; `search`, `stream` are unaffected.
+
+**Network requested.** `wasm4.org` — declared in this plugin's own `manifest.toml`, which is what the broker enforces. The line above is a copy for reading, not the thing that grants it.
 
 ### ✔ YouTube Game Tutorials & Walkthroughs — `youtube-tutorials`
 

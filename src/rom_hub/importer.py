@@ -78,6 +78,7 @@ from rom_hub.paths import (
     flat_destination_only,
 )
 from rom_hub.playability import import_warning
+from rom_hub.safety import check_target as check_payload_target, inspect_downloaded_file
 from rom_hub.types import FetchPlan, SearchResult
 
 USER_AGENT = "rom-hub/0.1 (+https://github.com/rommapp/romm)"
@@ -653,6 +654,14 @@ def _import(
             # Same job outcome as before this check moved: FAILED, with the
             # containment message verbatim in the job's error column.
             raise _ImportFailure(str(exc)) from exc
+        pre = check_payload_target(
+            filename=entry.filename,
+            url=entry.url,
+            platform=plan.platform,
+            plugin_slug=slug,
+        )
+        if not pre.allowed:
+            raise _ImportFailure(pre.reason)
         try:
             downloader.download(
                 entry.url,
@@ -664,6 +673,14 @@ def _import(
             raise _ImportFailure(
                 f"download of {entry.filename!r} from {entry.url!r} failed: {exc}"
             ) from exc
+        post = inspect_downloaded_file(
+            dest,
+            platform=plan.platform,
+            plugin_slug=slug,
+            unlink_on_block=True,
+        )
+        if not post.allowed:
+            raise _ImportFailure(post.reason)
         paths.append(dest)
 
     # 4. The exact check: content hash, against the same listing. Catches

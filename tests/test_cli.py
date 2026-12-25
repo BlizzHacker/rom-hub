@@ -1315,7 +1315,7 @@ def test_platforms_counts_only_importers(capsys):
     out = capsys.readouterr().out
     assert "libretro-thumbnails" not in out
     # A platform only the thumbnail plugin covers must not appear at all.
-    assert "wiiu" not in out
+    assert "vsmile" not in out
 
 
 def test_platforms_says_what_an_unplayable_import_will_do(capsys):
